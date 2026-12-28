@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-page="products">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mining &amp; Aggregate Equipment | DIANZAN Machinery</title>
+  <meta name="description" content="Explore DIANZAN Machinery's 6 clearly separated equipment series: Crushing, Sand Making & Washing, Mobile Plants, Mineral Processing, Grinding Mills, and Auxiliary Feeding & Screening." />
+  <link rel="icon" type="image/png" href="assets/logo-dianzan.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=1228n" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-tag">
+        <span class="top-bar-dot"></span>
+        <span data-i18n="topBarTag">Direct China Mining &amp; Aggregate Equipment Supply | Integrated Henan Manufacturing + In-House Foundry</span>
+      </div>
+      <div class="top-bar-right">
+        <a class="top-contact-link" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WA: +86 158 3808 8899</a>
+        <a class="top-contact-link top-contact-email" href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glassmorphic Sticky Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo-dianzan.png" alt="DIANZAN Machinery Logo" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">DIANZAN</span>
+          <span class="brand-sub">MACHINERY</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <div class="nav-item"><a href="index.html" class="nav-link" data-i18n="navHome">Home</a></div>
+        <div class="nav-item has-mega">
+          <a href="products.html" class="nav-link active" data-i18n="navProducts">Products</a>
+          <div class="mega-menu" id="megaMenu">
+            <div class="mega-grid" id="megaGrid"></div>
+            <div class="mega-footer">
+              <span style="font-size:12px;color:#94a3b8;font-family:var(--font-mono);">6 SERIES · 42 PRODUCT ENTRIES</span>
+              <a href="products.html" class="mega-all-link" data-i18n="megaViewAll">Explore Full 6-Series Product Center →</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item"><a href="solutions.html" class="nav-link" data-i18n="navSolutions">Plant Solutions</a></div>
+        <div class="nav-item"><a href="index.html#applications" class="nav-link" data-i18n="navApplications">Applications</a></div>
+        <div class="nav-item"><a href="index.html#configurations" class="nav-link" data-i18n="navCases">Configurations</a></div>
+        <div class="nav-item"><a href="index.html#service" class="nav-link" data-i18n="navService">EPC &amp; Wear Parts</a></div>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="index.html#rfq" class="btn btn-primary btn-sm btn-desktop-only" data-i18n="navContact">Get Quote</a>
+        <button type="button" class="mobile-toggle" id="mobileMenuOpen" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-head">
+      <span class="brand-name">DIANZAN MACHINERY</span>
+      <button type="button" class="modal-close" id="mobileMenuClose" aria-label="Close menu">×</button>
+    </div>
+    <div class="mobile-nav-list">
+      <a href="index.html" data-i18n="navHome">Home</a>
+      <a href="products.html" data-i18n="navProducts">Products</a>
+      <a href="solutions.html" data-i18n="navSolutions">Plant Solutions</a>
+      <a href="index.html#rfq" data-i18n="navContact">Get Quote</a>
+    </div>
+  </div>
+
+  <!-- Subpage Hero -->
+  <section class="page-hero blueprint-bg">
+    <div class="container">
+      <div class="section-eyebrow" data-i18n="secProductsEyebrow">PRODUCT CENTER</div>
+      <h1 data-i18n="productsPageTitle">Mining &amp; Aggregate Equipment</h1>
+      <p data-i18n="productsPageSub">6 series and 44 product entries. Search by model or material. Images and data are indicative. Confirm specifications before ordering.</p>
+    </div>
+  </section>
+
+  <!-- Sticky Series Filter & Search Toolbar -->
+  <div class="catalog-toolbar-wrap">
+    <div class="container">
+      <div class="catalog-toolbar">
+        <div class="filter-pills" id="catalogFilterPills"></div>
+        <div class="catalog-search-box">
+          <span class="catalog-search-icon">⌕</span>
+          <input type="search" id="catalogSearchInput" class="catalog-search-input" placeholder="Search machine, model, or material..." />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full 6-Series Catalog Matrix -->
+  <main class="container" style="padding-bottom:84px;">
+    <div class="catalog-count-bar" id="catalogCountBar"></div>
+    <div id="catalogContainer"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link" style="margin-bottom:14px;">
+            <img src="assets/logo-dianzan.png" alt="DIANZAN Machinery" class="brand-logo" />
+            <span class="brand-text">
+              <span class="brand-name">DIANZAN</span>
+              <span class="brand-sub">MACHINERY</span>
+            </span>
+          </a>
+          <p style="font-size:13.5px;line-height:1.65;margin:0;" data-i18n="footerAbout">China-based supplier of complete stone crushing, sand making, mobile crushing, and mineral processing equipment backed by direct wear-casting foundry support.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading" data-i18n="footerSeries">Equipment Series</h4>
+          <ul class="footer-links" id="footerSeriesLinks"></ul>
+        </div>
+        <div>
+          <h4 class="footer-heading" data-i18n="footerQuick">Quick Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="navHome">Home</a></li>
+            <li><a href="products.html" data-i18n="navProducts">Products</a></li>
+            <li><a href="solutions.html" data-i18n="navSolutions">Plant Solutions</a></li>
+            <li><a href="index.html#rfq" data-i18n="navContact">Get Quote</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading" data-i18n="footerContact">Direct Contact</h4>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp: +86 158 3808 8899</a></li>
+            <li><a href="mailto:sales@dianzanmachinery.com">Email: sales@dianzanmachinery.com</a></li>
+            <li><a href="https://t.me/ChinaDianzan" target="_blank" rel="noopener">Telegram: @ChinaDianzan</a></li>
+            <li id="footerAddress" style="color:#64748b;">Dugou Industrial Park, Gongyi, Zhengzhou, Henan, China</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footerCopy">© 2026 DIANZAN Machinery. All rights reserved. Complete Mining &amp; Aggregate Equipment Supply.</span>
+        <span style="font-family:var(--font-mono);font-size:11.5px;">EN · RU · ES · ZH</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Contact Dock -->
+  <div class="floating-dock">
+    <a href="https://wa.me/8615838088899" target="_blank" rel="noopener" class="dock-btn dock-wa" data-i18n="dockWa">WhatsApp</a>
+    <a href="index.html#rfq" class="dock-btn dock-quote" data-i18n="dockQuote">Quote</a>
+    <button type="button" class="dock-btn dock-top" id="backToTopBtn" data-i18n="dockTop">Top</button>
+  </div>
+
+  <!-- Technical Spec Modal -->
+  <div class="modal-backdrop" id="specModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-header-meta" id="modalSeriesBadge">SERIES</div>
+          <h3 id="modalTitle">Equipment Model</h3>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <a href="#" target="_blank" rel="noopener" class="btn btn-wa btn-sm" id="modalWaBtn" data-i18n="modalAskWa">Ask on WhatsApp</a>
+        <button type="button" class="btn btn-primary btn-sm" id="modalQuoteBtn" data-i18n="modalAskForm">Fill Plant Configurator</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js?v=1228n"></script>
+  <script src="app.js?v=1228n"></script>
+</body>
+</html>
