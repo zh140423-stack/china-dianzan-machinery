@@ -21,7 +21,7 @@ window.DIANZAN_DATA = {
       "metaTitleHome": "Crushing, Sand Making & Mineral Processing | DIANZAN Machinery",
       "metaTitleProducts": "Mining & Aggregate Equipment | DIANZAN Machinery",
       "metaTitleSolutions": "Plant Layouts & Equipment Selection | DIANZAN Machinery",
-      "topBarTag": "Direct China Mining & Aggregate Equipment Supply | Integrated Henan Manufacturing + In-House Foundry",
+      "topBarTag": "Direct China Mining & Aggregate Equipment Supply | Complete Plant Engineering + OEM Wear Parts",
       "navHome": "Home",
       "navProducts": "Products",
       "navSolutions": "Plant Solutions",
@@ -34,7 +34,7 @@ window.DIANZAN_DATA = {
         {
           "eyebrow": "COMPLETE QUARRY & MINING EQUIPMENT",
           "title": "Crushing, Sand Making & Mineral Processing",
-          "subtitle": "Complete crushing, sand-making, and mineral processing equipment from Henan — backed by our in-house wear-parts foundry.",
+          "subtitle": "Complete crushing, sand-making, and mineral processing equipment from Henan — backed by factory-matched OEM wear parts.",
           "ctaPrimary": "Browse 6 Product Series",
           "ctaSecondary": "Configure Your Plant"
         },
@@ -90,7 +90,7 @@ window.DIANZAN_DATA = {
       "secCasesSub": "Examples use feed rates. Images illustrate equipment and processes.",
       "caseBadge": "Illustration",
       "secServiceEyebrow": "WHY DIANZAN MACHINERY",
-      "secServiceTitle": "Integrated Complete-Plant Supply + Direct Foundry Wear Parts",
+      "secServiceTitle": "Integrated Complete-Plant Supply + Factory-Matched OEM Wear Parts",
       "secServiceSub": "From turnkey equipment configuration to lifelong spare-parts continuity — one engineering team supporting your full plant lifecycle.",
       "services": [
         {
@@ -106,7 +106,7 @@ window.DIANZAN_DATA = {
         {
           "num": "03",
           "title": "In-House Wear Castings Supply",
-          "desc": "Direct foundry casting of Mn13Cr2/Mn18Cr2 jaw plates, cone mantles, blow bars, and ball mill liners matched strictly to equipment drawings."
+          "desc": "Factory-matched Mn13Cr2/Mn18Cr2 jaw plates, cone mantles, blow bars, and ball mill liners built strictly to equipment drawings."
         },
         {
           "num": "04",
@@ -158,7 +158,7 @@ window.DIANZAN_DATA = {
       "dockWa": "WhatsApp",
       "dockQuote": "Quote",
       "dockTop": "Top",
-      "footerAbout": "China-based supplier of complete stone crushing, sand making, mobile crushing, and mineral processing equipment backed by direct wear-casting foundry support.",
+      "footerAbout": "China-based supplier of complete stone crushing, sand making, mobile crushing, and mineral processing equipment backed by factory-matched OEM wear parts support.",
       "footerSeries": "Equipment Series",
       "footerQuick": "Quick Navigation",
       "footerContact": "Direct Contact",
@@ -262,7 +262,7 @@ window.DIANZAN_DATA = {
       "metaTitleHome": "Дробление, песок и обогащение | DIANZAN Machinery",
       "metaTitleProducts": "Горное и дробильное оборудование | DIANZAN Machinery",
       "metaTitleSolutions": "Схемы и подбор оборудования | DIANZAN Machinery",
-      "topBarTag": "Прямые поставки горного оборудования из Китая | Производство в Хэнани + собственное литье брони",
+      "topBarTag": "Прямые поставки горного оборудования из Китая | Производство в Хэнани + заводские изнашиваемые ЗИП",
       "navHome": "Главная",
       "navProducts": "Каталог",
       "navSolutions": "Линии под ключ",
@@ -275,7 +275,7 @@ window.DIANZAN_DATA = {
         {
           "eyebrow": "КОМПЛЕКСНОЕ ГОРНО-ДРОБИЛЬНОЕ ОБОРУДОВАНИЕ",
           "title": "Дробление, песок и обогащение",
-          "subtitle": "Комплектные линии дробления, производства песка и обогащения из Хэнани с поддержкой собственного литейного производства ЗИП.",
+          "subtitle": "Комплектные линии дробления, производства песка и обогащения из Хэнани с поддержкой заводских изнашиваемых запчастей.",
           "ctaPrimary": "Смотреть 6 серий",
           "ctaSecondary": "Подобрать линию"
         },
@@ -331,7 +331,7 @@ window.DIANZAN_DATA = {
       "secCasesSub": "Примеры по подаче сырья. Изображения иллюстративные.",
       "caseBadge": "Иллюстрация",
       "secServiceEyebrow": "ПРЕИМУЩЕСТВА DIANZAN MACHINERY",
-      "secServiceTitle": "Комплектные линии оборудования + собственное литье броней",
+      "secServiceTitle": "Комплектные линии оборудования + заводские изнашиваемые запчасти",
       "secServiceSub": "От подбора технологической схемы до бесперебойной поставки сменных износостойких запчастей на весь срок службы линии.",
       "services": [
         {
@@ -346,8 +346,8 @@ window.DIANZAN_DATA = {
         },
         {
           "num": "03",
-          "title": "Собственное литье износостойких запчастей",
-          "desc": "Прямое литье щек Mn13Cr2/Mn18Cr2, броней конусов, бил и футеровок шаровых мельниц точно по чертежам оборудования."
+          "title": "Заводские износостойкие запчасти OEM",
+          "desc": "Щеки Mn13Cr2/Mn18Cr2, брони конусов, била и футеровки шаровых мельниц точно по чертежам оборудования."
         },
         {
           "num": "04",
@@ -399,7 +399,7 @@ window.DIANZAN_DATA = {
       "dockWa": "WhatsApp",
       "dockQuote": "Запрос КП",
       "dockTop": "Вверх",
-      "footerAbout": "Поставка комплектного дробильно-сортировочного, пескопроизводящего и обогатительного оборудования из Китая с поддержкой собственного литейного производства ЗИП.",
+      "footerAbout": "Поставка комплектного дробильно-сортировочного, пескопроизводящего и обогатительного оборудования из Китая с поддержкой заводских изнашиваемых запчастей.",
       "footerSeries": "Серии оборудования",
       "footerQuick": "Навигация",
       "footerContact": "Контакты",
@@ -503,7 +503,7 @@ window.DIANZAN_DATA = {
       "metaTitleHome": "Trituración, arena y procesamiento de minerales | DIANZAN Machinery",
       "metaTitleProducts": "Equipos para minería y áridos | DIANZAN Machinery",
       "metaTitleSolutions": "Procesos y selección de equipos | DIANZAN Machinery",
-      "topBarTag": "Suministro Directo desde China | Maquinaria Minera de Henan + Fundición Propia de Desgaste",
+      "topBarTag": "Suministro Directo desde China | Maquinaria Minera de Henan + Repuestos OEM de Desgaste",
       "navHome": "Inicio",
       "navProducts": "Productos",
       "navSolutions": "Plantas",
@@ -516,7 +516,7 @@ window.DIANZAN_DATA = {
         {
           "eyebrow": "EQUIPOS COMPLETOS DE MINERÍA Y CANTERAS",
           "title": "Trituración, arena y procesamiento de minerales",
-          "subtitle": "Líneas completas de trituración, arena y beneficio mineral desde Henan, respaldadas por nuestra propia fundición de repuestos.",
+          "subtitle": "Líneas completas de trituración, arena y beneficio mineral desde Henan, respaldadas por repuestos de desgaste OEM de fábrica.",
           "ctaPrimary": "Explorar 6 Series",
           "ctaSecondary": "Configurar Planta"
         },
@@ -572,7 +572,7 @@ window.DIANZAN_DATA = {
       "secCasesSub": "Ejemplos según la alimentación. Imágenes ilustrativas.",
       "caseBadge": "Ilustración",
       "secServiceEyebrow": "POR QUÉ DIANZAN MACHINERY",
-      "secServiceTitle": "Suministro Integral de Plantas + Fundición Propia de Repuestos",
+      "secServiceTitle": "Suministro Integral de Plantas + Repuestos OEM de Desgaste",
       "secServiceSub": "Desde el diseño del diagrama de flujo hasta la continuidad permanente de repuestos de desgaste para toda la vida útil de su planta.",
       "services": [
         {
@@ -587,8 +587,8 @@ window.DIANZAN_DATA = {
         },
         {
           "num": "03",
-          "title": "Fundición Propia de Piezas de Desgaste",
-          "desc": "Fundición directa de mandíbulas Mn13Cr2/Mn18Cr2, mantos de cono, barras de impacto y revestimientos de molino exactos según plano."
+          "title": "Repuestos OEM de Desgaste de Fábrica",
+          "desc": "Mandíbulas Mn13Cr2/Mn18Cr2, mantos de cono, barras de impacto y revestimientos de molino fabricados exactamente según plano."
         },
         {
           "num": "04",
@@ -640,7 +640,7 @@ window.DIANZAN_DATA = {
       "dockWa": "WhatsApp",
       "dockQuote": "Cotizar",
       "dockTop": "Subir",
-      "footerAbout": "Proveedor chino de plantas completas de trituración, arena manufacturada, equipos móviles y procesamiento de minerales con respaldo propio de fundición de repuestos.",
+      "footerAbout": "Proveedor chino de plantas completas de trituración, arena manufacturada, equipos móviles y procesamiento de minerales con respaldo de repuestos OEM de desgaste.",
       "footerSeries": "Series de Equipos",
       "footerQuick": "Enlaces Rápidos",
       "footerContact": "Contacto Directo",
@@ -744,7 +744,7 @@ window.DIANZAN_DATA = {
       "metaTitleHome": "矿山破碎、机制砂与选矿设备 | DIANZAN Machinery",
       "metaTitleProducts": "矿山与砂石设备目录 | DIANZAN Machinery",
       "metaTitleSolutions": "生产线工艺与设备选型 | DIANZAN Machinery",
-      "topBarTag": "中国源头矿山与砂石成套设备出口 | 河南一体化整机供应 + 自有铸造厂耐磨件保障",
+      "topBarTag": "中国源头矿山与砂石成套设备出口 | 河南一体化整机供应 + 原厂耐磨备件配套",
       "navHome": "首页",
       "navProducts": "产品中心",
       "navSolutions": "生产线方案",
@@ -757,7 +757,7 @@ window.DIANZAN_DATA = {
         {
           "eyebrow": "矿山破碎 · 机制砂 · 选矿成套设备",
           "title": "矿山破碎、机制砂与选矿设备",
-          "subtitle": "覆盖破碎、机制砂与选矿全系列成套设备，背靠自有重型铸造厂实现整机与耐磨件一体化供应。",
+          "subtitle": "覆盖破碎、机制砂与选矿全系列成套设备，提供整机与原厂耐磨备件一体化交付保障。",
           "ctaPrimary": "查看六大产品系列",
           "ctaSecondary": "在线配置生产线"
         },
@@ -813,7 +813,7 @@ window.DIANZAN_DATA = {
       "secCasesSub": "以下示例按原料处理量标注，图片用于说明设备与工艺。",
       "caseBadge": "产品示意图",
       "secServiceEyebrow": "WHY DIANZAN MACHINERY · 核心优势",
-      "secServiceTitle": "一体化整机成套供应 + 自有铸造厂耐磨件保障",
+      "secServiceTitle": "一体化整机成套供应 + 原厂耐磨备件配套",
       "secServiceSub": "从前期工艺选型、整线交付到后期全生命周期耐磨备件供应，一站式保障矿山与石料厂稳定运转。",
       "services": [
         {
@@ -828,8 +828,8 @@ window.DIANZAN_DATA = {
         },
         {
           "num": "03",
-          "title": "自有铸造厂直供耐磨备件",
-          "desc": "自有铸造厂按整机图纸直供 Mn13Cr2/Mn18Cr2 颚板、圆锥衬板、高铬板锤与球磨机衬板，随车配齐且后期复购成本低。"
+          "title": "原厂规格耐磨备件配套",
+          "desc": "按整机图纸配套供应 Mn13Cr2/Mn18Cr2 颚板、圆锥衬板、高铬板锤与球磨机衬板，随车配齐且后期复购成本低。"
         },
         {
           "num": "04",
@@ -881,7 +881,7 @@ window.DIANZAN_DATA = {
       "dockWa": "WhatsApp",
       "dockQuote": "快速报价",
       "dockTop": "回顶部",
-      "footerAbout": "专注海外矿山破碎、机制砂生产线、移动破碎站与选矿成套设备出口，结合自有耐磨铸造体系提供长期备件保障。",
+      "footerAbout": "专注海外矿山破碎、机制砂生产线、移动破碎站与选矿成套设备出口，提供整机与长期原厂耐磨备件配套保障。",
       "footerSeries": "六大产品系列",
       "footerQuick": "快捷导航",
       "footerContact": "联系方式",
@@ -1060,19 +1060,19 @@ window.DIANZAN_DATA = {
           "highlights": {
             "en": [
               "Deep symmetrical V-chamber with high reduction ratio and simple maintenance",
-              "Mn13Cr2 / Mn18Cr2 replaceable jaw plates from our own foundry"
+              "Factory-matched Mn13Cr2 / Mn18Cr2 replaceable jaw plates"
             ],
             "ru": [
               "Глубокая симметричная V-камера и простое обслуживание",
-              "Сменные щеки Mn13Cr2 / Mn18Cr2 собственного литья"
+              "Заводские сменные щеки Mn13Cr2 / Mn18Cr2"
             ],
             "es": [
               "Cámara en V profunda con alta reducción y mantenimiento sencillo",
-              "Mandíbulas Mn13Cr2 / Mn18Cr2 de fundición propia"
+              "Mandíbulas reemplazables Mn13Cr2 / Mn18Cr2 de especificación OEM"
             ],
             "zh": [
               "深 V 破碎腔设计，结构成熟、维修成本低",
-              "自有铸造厂直供 Mn13Cr2/Mn18Cr2 耐磨颚板"
+              "原厂配套 Mn13Cr2/Mn18Cr2 耐磨颚板"
             ]
           },
           "specTable": [
@@ -1120,22 +1120,22 @@ window.DIANZAN_DATA = {
             "en": [
               "Non-welded bolted modular frame resists fatigue cracking in hard rock",
               "Hydraulic wedge CSS adjustment enables rapid discharge changes",
-              "Oversized spherical roller bearings & Mn18Cr2 foundry jaw plates"
+              "Oversized spherical roller bearings & Mn18Cr2 OEM jaw plates"
             ],
             "ru": [
               "Болтовая рама устойчива к усталостным трещинам на твердых породах",
               "Быстрая гидравлическая регулировка разгрузочной щели",
-              "Усиленные подшипники и брони Mn18Cr2 собственного литья"
+              "Усиленные подшипники и заводские брони Mn18Cr2"
             ],
             "es": [
               "Bastidor modular atornillado resistente a fatiga en roca dura",
               "Ajuste rápido de descarga mediante cuñas hidráulicas",
-              "Rodamientos reforzados y mandíbulas Mn18Cr2 de fundición propia"
+              "Rodamientos reforzados y mandíbulas OEM Mn18Cr2"
             ],
             "zh": [
               "非焊接螺栓拼装机架，抗硬岩高冲击不易开裂",
               "液压楔块快速调节排料口，大幅减少停机维护时间",
-              "加大调心滚子轴承 + 自有铸造厂高锰 Mn18Cr2 颚板"
+              "加大调心滚子轴承 + 原厂规格高锰 Mn18Cr2 颚板"
             ]
           },
           "specTable": [
