@@ -3959,4 +3959,171 @@ button, input, select, textarea {
   .quick-rfq-btn {
     width: 100%;
   }
+  .lang-switcher {
+    padding: 2px;
+    gap: 1px;
+  }
+  .lang-btn {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  .top-contact-link {
+    font-size: 11.5px;
+  }
+}
+
+/* ==========================================================================
+   Downloadable Technical Brochures Strip (solutions.html)
+   ========================================================================== */
+.brochure-strip {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  padding: 40px 0;
+}
+
+.brochure-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.brochure-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.brochure-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.brochure-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.brochure-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.brochure-title {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-primary);
+  margin: 0 0 6px;
+}
+
+.brochure-meta {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.brochure-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-obsidian);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.15s var(--ease);
+}
+
+.brochure-card:hover .brochure-dl-btn {
+  background: var(--accent);
+}
+
+@media (max-width: 1024px) {
+  .brochure-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .brochure-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   RTL Support ([dir="rtl"] for Arabic /ar/ Hub)
+   ========================================================================== */
+[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+  font-family: "Cairo", "Noto Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[dir="rtl"] .seo-h1,
+[dir="rtl"] .seo-card h2,
+[dir="rtl"] .seo-card h3 {
+  font-family: "Cairo", "Noto Sans Arabic", "Space Grotesk", sans-serif;
+}
+
+[dir="rtl"] .top-bar-inner,
+[dir="rtl"] .top-bar-right,
+[dir="rtl"] .nav-inner,
+[dir="rtl"] .main-nav,
+[dir="rtl"] .nav-actions,
+[dir="rtl"] .seo-crumb,
+[dir="rtl"] .seo-cta-row,
+[dir="rtl"] .quick-rfq-actions,
+[dir="rtl"] .footer-bottom {
+  direction: rtl;
+}
+
+[dir="rtl"] .top-contact-link,
+[dir="rtl"] .brand-text {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] .seo-list {
+  padding-left: 0;
+  padding-right: 20px;
+}
+
+[dir="rtl"] .seo-table th,
+[dir="rtl"] .seo-table td,
+[dir="rtl"] .quick-rfq-field label,
+[dir="rtl"] .quick-rfq-field input,
+[dir="rtl"] .quick-rfq-field select,
+[dir="rtl"] .quick-rfq-field textarea,
+[dir="rtl"] .seo-faq summary,
+[dir="rtl"] .seo-faq p {
+  text-align: right;
+}
+
+[dir="rtl"] .seo-arrow {
+  display: inline-block;
+  transform: scaleX(-1);
 }

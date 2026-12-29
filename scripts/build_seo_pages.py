@@ -5,8 +5,9 @@ Static SEO Page & Sitemap Generator for DIANZAN Machinery (https://dianzanmachin
 Reads data.js (single source of truth) and generates:
   - 44 individual equipment landing pages:   equipment/<model-id>.html
   - 12 turnkey plant solution landing pages: solutions/<solution-id>.html
-  - 2 multilingual native SEO hubs:          ru/index.html, es/index.html
-  - Updated sitemap.xml (61 canonical HTTPS URLs with xhtml:link hreflang)
+    (with deepened engineering matrices, checklists, 4 FAQs, & PDF CTAs on 4 flagships)
+  - 4 multilingual native SEO hubs:          ru/, es/, id/, ar/ (RTL)
+  - Updated sitemap.xml (63 canonical HTTPS URLs with 5-way reciprocal xhtml:link hreflang)
   - Clean collapsible static SEO link index inside index.html
 """
 
@@ -22,7 +23,234 @@ DATA_JS = ROOT / "data.js"
 INDEX_HTML = ROOT / "index.html"
 SITEMAP_XML = ROOT / "sitemap.xml"
 BASE_URL = "https://dianzanmachinery.com"
+ASSET_VER = "1230b"
 LASTMOD = date.today().isoformat()
+
+BROCHURE_CATALOG = [
+    {
+        "solution_id": "granite-200",
+        "slug": "200tph-granite-crushing-plant",
+        "file": "dianzan-200tph-granite-crushing-plant.pdf",
+        "code": "DZ-FS-GR200",
+        "en_title": "200 TPH Granite & Basalt Crushing Plant (PDF)",
+        "en_meta": "2-page A4 flowsheet · PE jaw + HPT cone + 4YZS screen + VSI option",
+        "id_title": "Flowsheet Stone Crusher Granit 200 TPH (PDF)",
+        "id_meta": "Brosur teknis 2 halaman · PE Jaw + HPT Cone + Screen + checklist lokasi",
+        "ar_title": "مخطط مصنع كسارة جرانيت وبازلت 200 طن/ساعة (PDF)",
+        "ar_meta": "كتيب فني من صفحتين · كسارة فكية PE + مخروطية HPT + غربال اهتزازي",
+    },
+    {
+        "solution_id": "mobile-150",
+        "slug": "150tph-mobile-crushing-plant",
+        "file": "dianzan-150tph-mobile-crushing-plant.pdf",
+        "code": "DZ-FS-MB150",
+        "en_title": "150 TPH Mobile Hard Rock Crushing Plant (PDF)",
+        "en_meta": "2-page A4 flowsheet · Tracked jaw + mobile cone + 3-deck screen",
+        "id_title": "Flowsheet Mobile Crusher Crawler 150 TPH (PDF)",
+        "id_meta": "Brosur teknis 2 halaman · Tracked jaw + mobile cone + unit screen",
+        "ar_title": "مخطط كسارة حجر متنقلة مجنزرة 150 طن/ساعة (PDF)",
+        "ar_meta": "كتيب فني من صفحتين · وحدة فكية مجنزرة + وحدة مخروطية + غربال متنقل",
+    },
+    {
+        "solution_id": "sand-150",
+        "slug": "150tph-sand-making-plant",
+        "file": "dianzan-150tph-sand-making-plant.pdf",
+        "code": "DZ-FS-SD150",
+        "en_title": "150 TPH Manufactured Sand Making Plant (PDF)",
+        "en_meta": "2-page A4 flowsheet · VSI6X sand maker + wheel washer + fines recovery",
+        "id_title": "Flowsheet Pabrik Pasir Buatan VSI 150 TPH (PDF)",
+        "id_meta": "Brosur teknis 2 halaman · VSI6X + sand washer + fine sand recovery",
+        "ar_title": "مخطط مصنع إنتاج الرمل الصناعي 150 طن/ساعة (PDF)",
+        "ar_meta": "كتيب فني من صفحتين · صانعة رمل VSI6X + غسالة رمل + استرجاع الناعم",
+    },
+    {
+        "solution_id": "gold-100",
+        "slug": "100tpd-gold-processing-plant",
+        "file": "dianzan-100tpd-gold-processing-plant.pdf",
+        "code": "DZ-FS-AU100",
+        "en_title": "100 TPD Hard-Rock Gold Processing Plant (PDF)",
+        "en_meta": "2-page A4 flowsheet · Ball mill + spiral classifier + gravity recovery",
+        "id_title": "Flowsheet Pabrik Pengolahan Bijih Emas 100 TPD (PDF)",
+        "id_meta": "Brosur teknis 2 halaman · Ball mill MQG + classifier + konsentrator emas",
+        "ar_title": "مخطط مصنع معالجة خام الذهب 100 طن/يوم (PDF)",
+        "ar_meta": "كتيب فني من صفحتين · مطحنة كرات MQG + مصنف حلزوني + فصل بالجاذبية",
+    },
+]
+
+BROCHURE_BY_SOLUTION = {b["solution_id"]: b for b in BROCHURE_CATALOG}
+
+
+FLAGSHIP_ENRICHMENTS = {
+    "granite-200": {
+        "matrix_title": "Engineering Selection Matrix: 2-Stage vs. 3-Stage & Cone vs. Impact Wear Cost",
+        "matrix_intro": (
+            "Granite, basalt, and diabase carry high silica content (typically 60–75% SiO2) and uniaxial compressive strength "
+            "above 180 MPa. Selecting the correct crushing stages and secondary crusher chamber directly governs liner wear cost per ton, "
+            "flakiness index, and plant uptime."
+        ),
+        "matrix_headers": ["Comparison Criterion", "2-Stage (Jaw + HPT Cone)", "3-Stage (Jaw + Cone + VSI6X)", "Impact Secondary (PF / CI5X)"],
+        "matrix_rows": [
+            ("Target Product Shape", "Standard roadbase & structural stone (0–31.5 mm)", "High-spec cubical asphalt & concrete chips (<10% flakiness)", "Cubical stone, suited only to low-silica rock"),
+            ("Best Rock Hardness", "Hard & abrasive granite, basalt, quartzite", "Hard abrasive rock requiring shaping + 0–5 mm sand", "Soft-to-medium limestone (<150 MPa, low SiO2)"),
+            ("Wear Cost per Ton (Hard Rock)", "Lowest — laminated compression on manganese liners", "Low-to-moderate — VSI shapes only sized <40 mm feed", "High — rapid high-chrome blow-bar wear in granite"),
+            ("Installed Power & CAPEX", "Compact footprint (~560–620 kW); lowest CAPEX", "Adds 180–264 kW VSI6X + return screen for premium spec", "Lower initial purchase price, higher OPEX on hard rock"),
+            ("Recommended Quarry Duty", "Bulk roadbase, railway ballast, ready-mix aggregate", "Expressway asphalt, precast concrete, manufactured sand", "Limestone quarry & concrete recycling lines"),
+        ],
+        "checklist_title": "Site Pre-Design & Utility Checklist (200 TPH Granite Line)",
+        "checklist_intro": "Confirm these five quarry parameters before finalizing general arrangement (GA) drawings and foundation loads:",
+        "checklist": [
+            ("Max Feed Lump Size", "Confirm blasted quarry boulder size (PE-750×1060 accepts up to 630 mm; specify PE-900×1200 or CJ-106 if blasting yields >700 mm lumps)."),
+            ("Rock Moisture & Clay Content", "Report topsoil/clay percentage and seasonal rain moisture so grizzly bar spacing and scalping bypass conveyors prevent screen blinding."),
+            ("Power Supply & Transformer kVA", "Verify 3-phase grid voltage/frequency (380V/50Hz or 440V/60Hz) and dedicate an 800–1,000 kVA transformer with soft-start MCC panels."),
+            ("Dust Control & Water Points", "Specify pulse-jet baghouse dust collectors at transfer chutes, cone discharge, and screens, or enclosed spray-bar suppression where permitted."),
+            ("Target Output Gradation", "Define exact finished fractions (e.g., 0–5, 5–13, 13–19, 19–25 mm) and tonnage split needed to balance closed-circuit return load."),
+        ],
+        "faqs": [
+            (
+                "Why is an HPT hydraulic cone crusher recommended over an impact crusher for 200 TPH granite?",
+                "Granite and basalt are highly abrasive hard rocks. An HPT hydraulic cone crusher uses laminated inter-particle compression with manganese mantles and concaves, cutting wear-part consumption dramatically compared to impact blow bars while maintaining consistent throughput at tight closed-side settings.",
+            ),
+            (
+                "When should I add a VSI6X tertiary shaper to a 200 TPH granite crushing plant?",
+                "Add a VSI6X shaper in the third stage when your quarry supplies highway asphalt wearing courses, high-strength precast concrete, or manufactured sand that requires low flakiness index (<10%) and cubical 5–13 mm / 13–19 mm chips.",
+            ),
+            (
+                "How much power and land area does a 150–250 TPH granite crushing line require?",
+                "A standard 2-stage PE-750×1060 + HPT-300 + 4YZS-2160 closed circuit draws roughly 560–680 kW (requiring an 800–1,000 kVA transformer) and fits on a level quarry pad of approximately 65 × 35 meters, excluding raw stockpiles.",
+            ),
+            (
+                "What details are needed for a complete 200 TPH granite plant layout and factory quote?",
+                "Share your rock type, maximum blasted feed lump size (mm), target finished aggregate sizes, power supply voltage/frequency, dust control preference, and destination port so our engineers can size every conveyor, screen deck, and surge bin.",
+            ),
+        ],
+    },
+    "mobile-150": {
+        "matrix_title": "Engineering Selection Matrix: Tracked Mobile vs. Stationary Plant Trade-Offs",
+        "matrix_intro": (
+            "Choosing between a tracked mobile hard-rock train (DZ-MJ106 + DZ-MC200 + mobile screen), a tire-mounted station, "
+            "and a fixed quarry plant depends on project duration, civil foundation permits, haulage distance, and relocation frequency."
+        ),
+        "matrix_headers": ["Engineering Factor", "Tracked Mobile Train (Crawler)", "Tire-Type Mobile Station", "Stationary Quarry Plant"],
+        "matrix_rows": [
+            ("Civil Foundation & Permits", "Zero poured concrete; deploys directly on compacted pad", "Minimal pad leveling; hydraulic support legs", "Full concrete foundations, retaining walls & steelwork"),
+            ("Commissioning Lead Time", "1–3 days from unloading to first crushed stone", "3–7 days including inter-unit belt alignment", "4–10 weeks civil curing, erection & wiring"),
+            ("Relocation Mobility", "Self-propelled wireless remote across quarry benches", "Towed by prime mover tractor between road sites", "Fixed; relocation requires full dismantling"),
+            ("Power Architecture", "Dual-power diesel-electric genset or direct grid plug-in", "Grid electric or external diesel generator set", "Dedicated utility transformer (lowest kWh cost)"),
+            ("Best Project Fit", "Highway corridors, multi-bench quarries, rental contractors", "Urban aggregate hubs & paved-road contract jobs", "Permanent 10+ year quarries with 300+ TPH demand"),
+        ],
+        "checklist_title": "Site Pre-Design & Utility Checklist (150 TPH Mobile Plant)",
+        "checklist_intro": "Provide these five operational parameters so our engineers match chassis tonnage, power pack, and return conveyors:",
+        "checklist": [
+            ("Max Feed Lump Size", "Match excavator bucket width and rock lump size to the primary mobile jaw (DZ-MJ106 accepts up to 630 mm; DZ-MJ116 up to 720 mm)."),
+            ("Moisture, Clay & Scalping", "Indicate clay or wet fines content so an integrated grizzly pre-screen and side dirt conveyor remove waste before secondary cone crushing."),
+            ("Power & Fuel Configuration", "Specify on-board diesel-electric generator (standalone remote operation), direct 380V/440V grid plug-in, or dual-power hybrid drive."),
+            ("Dust Suppression & Site Access", "Confirm water tank/spray-bar requirements, noise limits near roads, and low-loader transport weight/width limits for site entry."),
+            ("Target Output Gradation", "Define required stockpiles (e.g., 0–5, 5–15, 15–32 mm) and whether closed-circuit +32 mm oversize returns directly to the mobile cone."),
+        ],
+        "faqs": [
+            (
+                "How fast can a 100–200 TPH tracked mobile crushing plant start production on site?",
+                "Because crawler mobile units arrive pre-wired on heavy tracked chassis with folding conveyors and hydraulic leveling legs, a 2-unit or 3-unit train typically unfolds, aligns, and begins crushing within 1 to 3 days on a compacted level pad.",
+            ),
+            (
+                "Can the 150 TPH mobile hard rock plant run on both diesel and grid electricity?",
+                "Yes. Our tracked mobile jaw (DZ-MJ106) and tracked cone (DZ-MC200) units can be configured with dual-power diesel-electric drives so you can start immediately on diesel at remote sites and switch to lower-cost grid power whenever a transformer is connected.",
+            ),
+            (
+                "When should I choose a tire-type mobile station instead of crawler tracks?",
+                "Choose crawler tracks when moving frequently inside active quarry benches or unpaved construction corridors. Choose tire-type mobile stations (DZ-TW200) when towing between separate project sites over paved highways with lower capital cost.",
+            ),
+            (
+                "What information do you need to configure a 150 TPH mobile crushing train?",
+                "Share your rock hardness (granite, basalt, river stone), maximum feed size (mm), target output sizes, preferred chassis (tracked vs. tire), power preference (diesel-electric vs. grid), and destination port.",
+            ),
+        ],
+    },
+    "sand-150": {
+        "matrix_title": "Engineering Selection Matrix: Wet Sand Washing vs. Dry Air-Classification",
+        "matrix_intro": (
+            "Producing specification-grade 0–5 mm concrete sand from river pebble or granite chips requires controlling both particle cubicity "
+            "(via VSI6X) and ultra-fine stone powder (<0.075 mm). Compare wet washing against dry air-classification before finalizing site utilities."
+        ),
+        "matrix_headers": ["Process Parameter", "Wet Washing (XS Wheel + Fine Recovery)", "Dry Air-Classification (Dry Sand Tower)", "Hybrid (Dry Scalping + Partial Wash)"],
+        "matrix_rows": [
+            ("Water Consumption", "Moderate (~80–150 m³/h loop; >85% recycled with thickener)", "Zero process water — ideal for arid & GCC desert sites", "Reduced water draw; washes only muddy natural fines"),
+            ("Stone Powder (<0.075 mm) Control", "Washes silt & clay to <3%; hydrocyclone recovers 0.075–0.3 mm", "Adjustable air classifier holds exact 5–10% stone powder", "Balances clean concrete sand with low sludge volume"),
+            ("Feed Clay & Moisture Tolerance", "Handles muddy river pebble and high-moisture quarry feed", "Requires dry feed (<3–5% moisture) and low clay content", "Suitable for seasonal wet quarries with pre-scalping"),
+            ("Product Moisture & Storage", "12–15% moisture off dewatering screen; drains on stockpile", "Dry bagged/silo-ready sand (0.5–2% moisture), zero freezing", "Low-moisture blended concrete sand"),
+            ("Environmental & Tailings", "Requires settling pond or thickener + filter press cake", "Closed pulse-jet baghouse collects dry marketable filler", "Compact sludge handling with dust enclosure"),
+        ],
+        "checklist_title": "Site Pre-Design & Utility Checklist (150 TPH Sand Making Plant)",
+        "checklist_intro": "Review these five site inputs so we balance VSI6X rotor speed, washer sizing, and water or dust handling:",
+        "checklist": [
+            ("Raw Feed Size & Abrasion", "Specify whether feed is raw 0–200 mm river pebble (requiring primary/secondary cone crushing) or pre-crushed 5–35 mm quarry chips."),
+            ("Clay, Silt & Feed Moisture", "Estimate mud/clay percentage and feed moisture to select between wet XS/XL washing, dry air-classification, or pre-washing screens."),
+            ("Power Supply & Transformer kVA", "Confirm industrial 3-phase power (typically 750–900 kVA transformer for cone crusher, dual-motor VSI6X-9026, screens, and slurry pumps)."),
+            ("Water Availability & Tailings", "State available make-up water (m³/h) and whether closed-loop thickener + recessed filter press is required for zero-discharge water reuse."),
+            ("Target Concrete Sand Standard", "Confirm local grading standard (ASTM C33, BS 882, or EN 12620), target fineness modulus (2.4–2.9), and max allowable silt percentage."),
+        ],
+        "faqs": [
+            (
+                "Why must feed size to the VSI6X-9026 sand maker be kept at or below 35 mm?",
+                "Feeding oversized stone (>35–40 mm) into a VSI6X rotor accelerates tungsten-carbide tip wear, increases vibration, and reduces sand yield. Screening HPT cone discharge to 5–35 mm before the VSI keeps rotor wear low and sand gradation consistent.",
+            ),
+            (
+                "Why is a fine sand recovery unit paired with the XS-3020 wheel sand washer?",
+                "Standard bucket wheel washers naturally flush 10–20% of valuable 0.075–0.3 mm fine sand into overflow wastewater. Adding a hydrocyclone fine sand recovery unit recaptures those fines, improving concrete workability and cutting settling pond sludge.",
+            ),
+            (
+                "Should I choose wet washing or a dry sand making tower for 150 TPH output?",
+                "Choose wet washing (XS wheel washer + fine sand recovery) if your feed contains natural clay/mud and water is available. Choose a dry air-classification sand tower in arid regions, cold climates, or sites without tailings pond permits.",
+            ),
+            (
+                "What parameters do you need to quote a 100–200 TPH sand making line?",
+                "Share your raw material (river pebble, granite, basalt, limestone), initial lump size, clay/moisture level, water availability, target sand standard (0–5 mm plus aggregate fractions), and destination port.",
+            ),
+        ],
+    },
+    "gold-100": {
+        "matrix_title": "Engineering Selection Matrix: Gravity vs. Flotation vs. CIL Ore-Type Guide",
+        "matrix_intro": (
+            "Hard-rock gold metallurgy varies sharply by gold grain size and sulfide association. Use this selection matrix to evaluate "
+            "when standalone gravity concentration suffices and when sulfide flotation or CIL cyanidation should follow gravity recovery."
+        ),
+        "matrix_headers": ["Selection Criterion", "Gravity Concentration (Centrifuge + Table)", "Gravity + Sulfide Flotation", "Gravity + CIL Cyanidation"],
+        "matrix_rows": [
+            ("Best Ore Mineralogy", "Free-milling coarse gold (>0.074 mm) in quartz veins", "Gold locked in pyrite, chalcopyrite, or arsenopyrite", "Fine disseminated gold (<0.037 mm) in oxidized/sulfide ore"),
+            ("Chemical / Reagent Use", "100% chemical-free — water only (easiest permitting)", "Standard flotation collectors, frothers & pH modifiers", "Sodium cyanide, lime, activated carbon & elution circuit"),
+            ("Target Grind Fineness", "Coarser grind (60–70% passing -200 mesh / 0.074 mm)", "Medium-fine grind (70–80% passing -200 mesh)", "Fine grind (80–90% passing -200 mesh for leach kinetics)"),
+            ("CAPEX & Commissioning Speed", "Lowest CAPEX; fastest modular installation & startup", "Moderate CAPEX; yields high-grade sulfide concentrate", "Higher CAPEX; produces direct doré bullion on site"),
+            ("Typical Gold Recovery", "50–85% on free-milling coarse-gold ores", "80–92% combined gravity + sulfide concentrate recovery", "88–95% on free-milling & leachable fine-gold ores"),
+        ],
+        "checklist_title": "Site Pre-Design & Utility Checklist (100 TPD Gold Processing Plant)",
+        "checklist_intro": "Share these five metallurgical and site inputs so our mineral processing engineers size crushing, milling, and tailings:",
+        "checklist": [
+            ("Ore Grade & Mineralogy", "Provide head grade (g/t Au), free-gold vs. sulfide association, and any lab gravity/flotation/leach test report or Bond Work Index (BWi)."),
+            ("Feed Lump Size & Shift Schedule", "Confirm run-of-mine lump size (≤340 mm for PE-400×600) and daily schedule (e.g., crushing 8–12 hours/day, ball mill 24 hours/day)."),
+            ("Power Supply & Continuous kVA", "Verify stable 24-hour grid or diesel genset capacity (~350–450 kVA) to handle MQG-1500×3000 ball mill starting torque and slurry pumps."),
+            ("Process Water & Tailings Dewatering", "Confirm freshwater make-up supply (m³/h) and whether NZS thickener + recessed filter press is required for dry-stack tailings and >80% water reuse."),
+            ("Final Product & Downstream Route", "Specify whether you want high-grade gravity concentrate for direct smelting, sulfide concentrate for toll sale, or downstream CIL leaching."),
+        ],
+        "faqs": [
+            (
+                "Why use two-stage closed crushing before the MQG-1500×3000 ball mill?",
+                "Crushing hard gold ore down to ≤15–20 mm with a PE-400×600 jaw, PEX-250×1000 fine jaw, and closed-circuit vibrating screen lowers ball mill specific energy consumption and grinding media wear significantly compared to feeding coarser ore.",
+            ),
+            (
+                "Can a 100 TPD gold gravity plant be expanded later to flotation or CIL?",
+                "Yes. Gravity recovery (STLB centrifugal concentrator + 6S shaking table) is positioned right after ball mill grinding and spiral classification. You can route gravity tailings directly into a future SF/JJF flotation bank or CIL leach tanks without replacing the crushing or grinding circuit.",
+            ),
+            (
+                "How much water and power does a 50–150 TPD hard-rock gold gravity plant use?",
+                "A 100 TPD circuit draws roughly 220–290 kW continuously (350–450 kVA genset or transformer). Adding an NZS-6/NZS-9 thickener and recessed plate filter press recycles over 80% of process water and produces low-moisture dry-stack tailings.",
+            ),
+            (
+                "What test data should I send to get a tailored 100 TPD gold plant proposal?",
+                "Send your ore type (quartz vein, oxide, or sulfide), gold grain size or lab metallurgical test summary, target daily tonnage (TPD), power source, water availability, and destination port.",
+            ),
+        ],
+    },
+}
 
 
 def load_data():
@@ -73,7 +301,6 @@ def smart_desc(text, max_len=155):
     if len(s) <= max_len:
         return s
     cut = s[: max_len - 1]
-    # Prefer ending at a sentence boundary if reasonable
     last_dot = cut.rfind(". ")
     if last_dot >= 85:
         return cut[: last_dot + 1].strip()
@@ -141,6 +368,7 @@ def common_styles_inline():
     .seo-table-wrap{overflow-x:auto;}
     .seo-table{width:100%;border-collapse:collapse;font-size:13.5px;}
     .seo-table th,.seo-table td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:left;white-space:nowrap;}
+    .seo-table.seo-matrix-table th,.seo-table.seo-matrix-table td{white-space:normal;vertical-align:top;min-width:150px;line-height:1.55;}
     .seo-table th{background:#f8fafc;color:#0f172a;font-weight:700;}
     .seo-table tr:hover td{background:#f8fafc;}
     .seo-related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
@@ -148,6 +376,12 @@ def common_styles_inline():
     .seo-rel-card:hover{border-color:#c85a17;transform:translateY(-2px);}
     .seo-rel-title{font-weight:700;font-size:14.5px;margin-bottom:4px;}
     .seo-rel-meta{font-size:12.5px;color:#64748b;}
+    .seo-brochure-cta{display:inline-flex;align-items:center;gap:8px;background:#08101c;color:#ffffff;border:1.5px solid #08101c;}
+    .seo-brochure-cta:hover{background:#c83b08;border-color:#c83b08;color:#ffffff;}
+    .seo-checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px;}
+    .seo-checklist-item{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:3px solid #c83b08;border-radius:10px;padding:13px 15px;}
+    .seo-checklist-item strong{display:block;font-size:13.5px;color:#0f172a;margin-bottom:4px;}
+    .seo-checklist-item p{margin:0;font-size:13.2px;line-height:1.6;color:#334155;}
     .seo-steps{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 0;}
     .seo-step{background:#0f172a;color:#f8fafc;padding:8px 14px;border-radius:8px;font-size:13.5px;font-weight:600;}
     .seo-arrow{color:#c85a17;font-weight:700;}
@@ -177,6 +411,11 @@ def common_styles_inline():
     .quick-rfq-status.is-sending{color:#1d4ed8;}
     .quick-rfq-status.is-error{color:#b91c1c;}
     .quick-rfq-status.is-ok{color:#15803d;}
+    [dir="rtl"] .seo-wrap,[dir="rtl"] .seo-card,[dir="rtl"] .seo-faq summary,[dir="rtl"] .seo-faq p{text-align:right;}
+    [dir="rtl"] .seo-list{padding-left:0;padding-right:20px;}
+    [dir="rtl"] .seo-table th,[dir="rtl"] .seo-table td{text-align:right;}
+    [dir="rtl"] .seo-crumb,[dir="rtl"] .seo-cta-row,[dir="rtl"] .quick-rfq-actions{direction:rtl;}
+    [dir="rtl"] .seo-arrow{display:inline-block;transform:scaleX(-1);}
     @media (max-width:860px){.seo-hero-grid{grid-template-columns:1fr;}}
     @media (max-width:640px){.seo-card{padding:18px 16px;}.seo-h1{overflow-wrap:break-word;}.quick-rfq-grid{grid-template-columns:1fr;}.quick-rfq-actions{flex-direction:column;align-items:stretch;}.quick-rfq-btn{width:100%;}}
   </style>"""
@@ -187,6 +426,8 @@ def page_header(prefix="../", lang="en", active="products"):
         "en": ("Home", "Products", "Plant Solutions", "Get Quote", "Direct China Mining & Aggregate Equipment Supply | Complete Plant Engineering & Commissioning"),
         "ru": ("Главная", "Оборудование", "Линии под ключ", "Запрос цены", "Прямые поставки дробильно-сортировочного и обогатительного оборудования из Китая"),
         "es": ("Inicio", "Equipos", "Plantas Completas", "Cotizar", "Suministro Directo desde China | Plantas de Trituración, Arena y Beneficio Mineral"),
+        "id": ("Beranda", "Produk", "Solusi Pabrik", "Minta Penawaran", "Pemasok Langsung Stone Crusher Plant & Pengolahan Mineral dari Tiongkok"),
+        "ar": ("الرئيسية", "المعدات", "حلول المصانع", "اطلب عرض سعر", "توريد مباشر من الصين لمصانع كسارات الحجر والرمال ومعالجة المعادن"),
     }[lang]
     return f"""  <div class="top-bar">
     <div class="container top-bar-inner">
@@ -201,6 +442,8 @@ def page_header(prefix="../", lang="en", active="products"):
           <a class="lang-btn{' active' if lang=='en' else ''}" href="{prefix}index.html" style="text-decoration:none;display:inline-flex;align-items:center;">EN</a>
           <a class="lang-btn{' active' if lang=='ru' else ''}" href="{prefix}ru/" style="text-decoration:none;display:inline-flex;align-items:center;">RU</a>
           <a class="lang-btn{' active' if lang=='es' else ''}" href="{prefix}es/" style="text-decoration:none;display:inline-flex;align-items:center;">ES</a>
+          <a class="lang-btn{' active' if lang=='id' else ''}" href="{prefix}id/" style="text-decoration:none;display:inline-flex;align-items:center;">ID</a>
+          <a class="lang-btn{' active' if lang=='ar' else ''}" href="{prefix}ar/" style="text-decoration:none;display:inline-flex;align-items:center;">AR</a>
         </div>
       </div>
     </div>
@@ -220,6 +463,8 @@ def page_header(prefix="../", lang="en", active="products"):
         <div class="nav-item"><a href="{prefix}solutions.html" class="nav-link{' active' if active=='solutions' else ''}">{esc(nav_labels[2])}</a></div>
         <div class="nav-item"><a href="{prefix}ru/" class="nav-link{' active' if active=='ru' else ''}">Русский</a></div>
         <div class="nav-item"><a href="{prefix}es/" class="nav-link{' active' if active=='es' else ''}">Español</a></div>
+        <div class="nav-item"><a href="{prefix}id/" class="nav-link{' active' if active=='id' else ''}">Indonesia</a></div>
+        <div class="nav-item"><a href="{prefix}ar/" class="nav-link{' active' if active=='ar' else ''}">العربية</a></div>
       </nav>
       <div class="nav-actions">
         <a class="nav-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp</a>
@@ -251,6 +496,8 @@ def page_footer(prefix="../"):
             <li><a href="{prefix}solutions.html">12 Turnkey Plant Solutions</a></li>
             <li><a href="{prefix}ru/">Оборудование (RU)</a></li>
             <li><a href="{prefix}es/">Equipos y Plantas (ES)</a></li>
+            <li><a href="{prefix}id/">Stone Crusher &amp; Tambang (ID)</a></li>
+            <li><a href="{prefix}ar/">كسارات الحجر والمناجم (AR)</a></li>
           </ul>
         </div>
         <div>
@@ -263,12 +510,12 @@ def page_footer(prefix="../"):
       </div>
       <div class="footer-bottom">
         <span>© 2026 DIANZAN Machinery. All rights reserved. Complete Mining &amp; Aggregate Equipment Supply.</span>
-        <span style="font-family:var(--font-mono);font-size:11.5px;"><a href="{prefix}index.html" style="color:inherit;">EN</a> · <a href="{prefix}ru/" style="color:inherit;">RU</a> · <a href="{prefix}es/" style="color:inherit;">ES</a></span>
+        <span style="font-family:var(--font-mono);font-size:11.5px;"><a href="{prefix}index.html" style="color:inherit;">EN</a> · <a href="{prefix}ru/" style="color:inherit;">RU</a> · <a href="{prefix}es/" style="color:inherit;">ES</a> · <a href="{prefix}id/" style="color:inherit;">ID</a> · <a href="{prefix}ar/" style="color:inherit;">AR</a></span>
       </div>
     </div>
   </footer>
-  <script defer src="{prefix}analytics.js?v=1230a"></script>
-  <script defer src="{prefix}quick-rfq.js?v=1230a"></script>"""
+  <script defer src="{prefix}analytics.js?v={ASSET_VER}"></script>
+  <script defer src="{prefix}quick-rfq.js?v={ASSET_VER}"></script>"""
 
 
 def quick_rfq_block(lang="en", item_name="", page_type="seo_landing"):
@@ -335,6 +582,48 @@ def quick_rfq_block(lang="en", item_name="", page_type="seo_landing"):
             "btn_wa": "WhatsApp",
             "btn_email": "Email",
             "btn_copy": "Copiar RFQ",
+        },
+        "id": {
+            "heading": "Permintaan Penawaran Teknik Cepat (RFQ)",
+            "sub": "Sampaikan jenis material, target kapasitas, dan kontak Anda agar tim teknik kami menyusun flowsheet dan daftar mesin yang sesuai.",
+            "item_lbl": "Mesin / Pabrik",
+            "item_ph": "Contoh: Stone Crusher Plant 200 TPH / Mobile Crusher Crawler",
+            "mat_lbl": "Material Baku",
+            "mat_opt0": "Pilih jenis material...",
+            "mats": ["Batu Andesit / Granit", "Basalt", "Batu Kapur (Limestone)", "Bijih Emas", "Bijih Nikel / Tembaga", "Batu Kali (River Pebble)", "Lainnya"],
+            "cap_lbl": "Target Kapasitas",
+            "cap_ph": "Contoh: 150 TPH / 200 TPH / 100 TPD",
+            "country_lbl": "Lokasi Proyek / Pelabuhan",
+            "country_ph": "Contoh: Jakarta / Surabaya / Makassar / Balikpapan",
+            "contact_lbl": "Email atau WhatsApp Anda",
+            "contact_ph": "nama@perusahaan.co.id atau +62 812...",
+            "notes_lbl": "Catatan Tambahan (Opsional)",
+            "notes_ph": "Ukuran umpan maks. (mm), fraksi output (0-5, 10-20 mm), tegangan listrik 380V/50Hz, atau kondisi lokasi...",
+            "btn_direct": "Kirim Permintaan Langsung",
+            "btn_wa": "WhatsApp",
+            "btn_email": "Email",
+            "btn_copy": "Salin RFQ",
+        },
+        "ar": {
+            "heading": "طلب عرض سعر وتصميم فني سريع (RFQ)",
+            "sub": "شاركنا نوع الصخر أو الخام، الطاقة الإنتاجية المطلوبة، وبيانات التواصل ليقوم مهندسونا بإعداد مخطط المصنع وقائمة المعدات المناسبة.",
+            "item_lbl": "المعدة / المصنع",
+            "item_ph": "مثال: مصنع كسارة حجر 200 طن/ساعة / كسارة متنقلة",
+            "mat_lbl": "المادة الخام",
+            "mat_opt0": "اختر نوع المادة الخام...",
+            "mats": ["جرانيت", "بازلت", "حجر جيري (كالسيت)", "خام الذهب", "خام النحاس / الحديد", "حصى وادي / رمل", "أخرى"],
+            "cap_lbl": "الطاقة الإنتاجية المطلوبة",
+            "cap_ph": "مثال: 200 طن/ساعة أو 150 طن/ساعة",
+            "country_lbl": "الدولة / ميناء الوصول",
+            "country_ph": "مثال: السعودية (جدة / الدمام) / الإمارات / عُمان",
+            "contact_lbl": "البريد الإلكتروني أو رقم واتساب",
+            "contact_ph": "name@company.com أو +966 5...",
+            "notes_lbl": "ملاحظات إضافية (اختياري)",
+            "notes_ph": "أقصى حجم للتغذية (مم)، المقاسات النهائية المطلوبة، الجهد الكهربائي (380V/60Hz)، أو تفاصيل الموقع...",
+            "btn_direct": "إرسال الطلب مباشرة",
+            "btn_wa": "واتساب",
+            "btn_email": "البريد الإلكتروني",
+            "btn_copy": "نسخ الطلب",
         },
     }[lang]
     mat_options = [f'<option value="">{esc(cfg["mat_opt0"])}</option>'] + [
@@ -429,7 +718,6 @@ def build_equipment_pages(data):
             canonical = f"{BASE_URL}/equipment/{mid}.html"
             urls.append((canonical, "0.8"))
 
-            # Spec table
             spec_rows = m.get("specTable") or []
             cols = m.get("columns") or ["modalColModel", "modalColFeed", "modalColCap", "modalColPower"]
             if spec_rows:
@@ -599,7 +887,7 @@ def build_equipment_pages(data):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1230a" />
+  <link rel="stylesheet" href="../styles.css?v={ASSET_VER}" />
   {common_styles_inline()}
   {jsonld_script(jsonld)}
 </head>
@@ -679,17 +967,23 @@ def build_solution_pages(data):
         flow_kw = f"{cap} plant flowsheet" if cap else "turnkey plant flowsheet"
         keywords = f"{title_en}, {mats_en} crushing plant, {flow_kw}, {title_ru}, {title_es}, DIANZAN Machinery"
 
+        flagship = FLAGSHIP_ENRICHMENTS.get(sid)
+        brochure = BROCHURE_BY_SOLUTION.get(sid)
+
         flow_summary = " → ".join(flow_en) if flow_en else "Feeding → Crushing → Screening"
-        faqs = [
-            (
-                f"What is the typical process flowsheet for the {title_en}?",
-                f"The reference circuit follows: {flow_summary}. Equipment sizing is adjusted to your feed lump size, material hardness, and target output gradation ({out_sizes or 'project specification'}).",
-            ),
-            (
-                f"How can I customize the {title_en} for my site capacity?",
-                f"Share your target throughput ({cap} reference), raw feed characteristics ({mats_en}), power availability, and destination port to receive a tailored equipment list and layout.",
-            ),
-        ]
+        if flagship:
+            faqs = flagship["faqs"]
+        else:
+            faqs = [
+                (
+                    f"What is the typical process flowsheet for the {title_en}?",
+                    f"The reference circuit follows: {flow_summary}. Equipment sizing is adjusted to your feed lump size, material hardness, and target output gradation ({out_sizes or 'project specification'}).",
+                ),
+                (
+                    f"How can I customize the {title_en} for my site capacity?",
+                    f"Share your target throughput ({cap} reference), raw feed characteristics ({mats_en}), power availability, and destination port to receive a tailored equipment list and layout.",
+                ),
+            ]
 
         jsonld = {
             "@context": "https://schema.org",
@@ -747,6 +1041,49 @@ def build_solution_pages(data):
                     f'<div class="seo-rel-meta">Auxiliary / Plant Integration Module</div></div>'
                 )
 
+        brochure_cta_html = ""
+        if brochure:
+            brochure_cta_html = (
+                f'\n        <a class="btn seo-brochure-cta" href="../assets/brochures/{esc(brochure["file"])}" '
+                f'download data-track-event="brochure_download" data-track-target="{esc(brochure["slug"])}">'
+                f'Download Technical Flowsheet (PDF)</a>'
+            )
+
+        flagship_sections_html = ""
+        if flagship:
+            m_th = "".join(f"<th>{esc(h)}</th>" for h in flagship["matrix_headers"])
+            m_trs = []
+            for row in flagship["matrix_rows"]:
+                cells = f"<td><strong>{esc(row[0])}</strong></td>" + "".join(
+                    f"<td>{esc(c)}</td>" for c in row[1:]
+                )
+                m_trs.append(f"            <tr>{cells}</tr>")
+            chk_items = "\n".join(
+                f'        <div class="seo-checklist-item"><strong>{esc(k)}</strong><p>{esc(v)}</p></div>'
+                for k, v in flagship["checklist"]
+            )
+            flagship_sections_html = f"""
+    <section class="seo-card">
+      <h2>{esc(flagship["matrix_title"])}</h2>
+      <p class="seo-lead" style="font-size:14.5px;margin-bottom:14px;">{esc(flagship["matrix_intro"])}</p>
+      <div class="seo-table-wrap">
+        <table class="seo-table seo-matrix-table">
+          <thead><tr>{m_th}</tr></thead>
+          <tbody>
+{chr(10).join(m_trs)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="seo-card">
+      <h2>{esc(flagship["checklist_title"])}</h2>
+      <p style="margin:0 0 8px;font-size:14px;color:#475569;line-height:1.6;">{esc(flagship["checklist_intro"])}</p>
+      <div class="seo-checklist-grid">
+{chk_items}
+      </div>
+    </section>"""
+
         other_sols = [s for s in data["PLANT_SOLUTIONS"] if s["id"] != sid][:6]
         other_cards = "".join(
             f'<a class="seo-rel-card" href="{esc(s["id"])}.html">'
@@ -779,7 +1116,7 @@ def build_solution_pages(data):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1230a" />
+  <link rel="stylesheet" href="../styles.css?v={ASSET_VER}" />
   {common_styles_inline()}
   {jsonld_script(jsonld)}
 </head>
@@ -801,7 +1138,7 @@ def build_solution_pages(data):
         <div class="seo-kpi"><div class="seo-kpi-label">Feed Materials</div><div class="seo-kpi-val">{esc(mats_en)}</div></div>
         <div class="seo-kpi"><div class="seo-kpi-label">Output Fractions</div><div class="seo-kpi-val">{esc(out_sizes)}</div></div>
       </div>
-      <div class="seo-cta-row">
+      <div class="seo-cta-row">{brochure_cta_html}
         <a class="btn btn-primary" href="../solutions.html#live-simulator">Open 3D Interactive Flowsheet</a>
         <a class="btn btn-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
         <a class="btn btn-outline-dark" href="#quick-rfq">Configure &amp; Request Quote</a>
@@ -818,6 +1155,7 @@ def build_solution_pages(data):
       <h2>Core Equipment Configuration</h2>
       <div class="seo-related-grid">{''.join(eq_cards)}</div>
     </section>
+{flagship_sections_html}
 
 {quick_rfq_block(lang="en", item_name=title_en, page_type="solution_detail")}
 
@@ -836,10 +1174,31 @@ def build_solution_pages(data):
     return urls
 
 
+SERIES_LOCALIZED = {
+    "id": {
+        "crushing": ("Seri Pemecah Batu Primer & Sekunder", "Jaw crusher PE/CJ, cone crusher hidrolik HPT/HST, dan impact crusher untuk batu andesit, granit, basalt, dan batu kapur."),
+        "sand": ("Seri Pembuatan & Pencucian Pasir Buatan", "Mesin pembuat pasir VSI6X/HVI, menara pasir kering, sand washer roda/spiral, dan unit fine sand recovery."),
+        "mobile": ("Seri Mobile Crusher Crawler & Roda Ban", "Unit mobile crusher crawler dan tipe ban untuk proyek jalan tol, tambang kuari berpindah, dan daur ulang beton."),
+        "mineral": ("Seri Pengolahan Bijih & Pertambangan", "Ball mill MQG/MQY, sel flotasi, konsentrator emas sentrifugal, shaking table, classifier, thickener, dan filter press."),
+        "grinding": ("Seri Penggilingan Bubuk & Pengering Industri", "MTW trapezium mill, Raymond mill, ultrafine mill, dan rotary drum dryer untuk kalsium karbonat dan mineral industri."),
+        "auxiliary": ("Seri Pengumpan, Ayakan & Pengendali Debu", "Grizzly feeder GZD/TSW, vibrating screen YZS/S5X, belt conveyor, bucket elevator, dan baghouse dust collector."),
+    },
+    "ar": {
+        "crushing": ("سلسلة الكسارات الأولية والثانوية", "كسارات فكية PE/CJ، كسارات مخروطية هيدروليكية HPT/HST، وكسارات تصادمية للجرانيت والبازلت والحجر الجيري."),
+        "sand": ("سلسلة صناعة وغسيل الرمل الصناعي", "صانعات الرمل VSI6X/HVI، أبراج الرمل الجاف للمناطق الصحراوية، غسالات الرمل، ووحدات استرجاع الرمل الناعم."),
+        "mobile": ("سلسلة الكسارات المتنقلة المجنزرة والمقطورة", "كسارات حجر متنقلة على جنازير وإطارات لمشاريع الطرق والمحاجر متعددة المواقع وإعادة تدوير الخرسانة."),
+        "mineral": ("سلسلة معالجة المعادن واستخلاص الخامات", "مطاحن الكرات MQG/MQY، خلايا التعويم، مركزات الذهب بالطرد المركزي، طاولات الهز، المصنفات، والمكثفات."),
+        "grinding": ("سلسلة الطحن الصناعي والتجفيف", "مطاحن MTW، مطاحن ريموند، مطاحن البودرة فائقة النعومة، ومجففات الأسطوانة الدوارة الصناعية."),
+        "auxiliary": ("سلسلة التغذية والغربلة ومكافحة الغبار", "مغذيات اهتزازية GZD/TSW، غرابيل اهتزازية YZS/S5X، سيور ناقلة، وفلاتر غبار كيسية للتحكم البيئي."),
+    },
+}
+
+
 def build_lang_hub(data, lang):
     out_dir = ROOT / lang
     out_dir.mkdir(exist_ok=True)
     canonical = f"{BASE_URL}/{lang}/"
+    is_rtl = lang == "ar"
 
     if lang == "ru":
         title = "Дробильные и обогатительные линии из Китая | DIANZAN"
@@ -849,9 +1208,13 @@ def build_lang_hub(data, lang):
         lead = "Комплектные линии дробления 50–600 т/ч, стационарные и мобильные ДСК, установки для гранита, базальта, известняка, речной гальки, а также линии обогащения золота и меди напрямую с заводов Китая."
         sec_eq = "Каталог оборудования — 6 серий (44 модели)"
         sec_sol = "Готовые технологические линии под ключ (12 решений)"
+        sec_pdf = "Технические брошюры и схемы линий (PDF)"
+        sec_faq = "Часто задаваемые вопросы"
         cta_sim = "Открыть 3D-симулятор линии"
         cta_rfq = "Запросить расчёт и КП"
-    else:
+        rfq_item = "Дробильно-сортировочный комплекс / Оборудование"
+        faqs = []
+    elif lang == "es":
         title = "Plantas de Trituración y Equipos Mineros | DIANZAN"
         desc = "Plantas completas de trituración (50–600 TPH), trituradoras de mandíbula PE/CJ, cono HPT, arena VSI, estaciones móviles y plantas de oro y cobre."
         keywords = "planta de trituración de piedra, trituradora de mandíbula PE, trituradora de cono HPT, máquina de arena VSI, planta móvil de trituración, molino de bolas, planta de procesamiento de oro, planta de flotación de cobre, maquinaria minera China"
@@ -859,13 +1222,83 @@ def build_lang_hub(data, lang):
         lead = "Líneas completas de trituración de 50 a 600 TPH, plantas móviles, fabricación de arena VSI y plantas de beneficio de oro, cobre y hierro directamente desde China con soporte técnico."
         sec_eq = "Catálogo de Equipos — 6 Series (44 Modelos)"
         sec_sol = "Soluciones de Plantas Completas (12 Configuraciones)"
+        sec_pdf = "Folletos Técnicos y Diagramas de Flujo (PDF)"
+        sec_faq = "Preguntas Frecuentes"
         cta_sim = "Abrir Simulador 3D"
         cta_rfq = "Solicitar Cotización"
+        rfq_item = "Planta de Trituración / Equipos Mineros"
+        faqs = []
+    elif lang == "id":
+        title = "Stone Crusher Plant 100–300 TPH & Tambang | DIANZAN"
+        desc = "Pabrik stone crusher 100–300 TPH, mobile crusher crawler, ball mill & pabrik pengolahan bijih emas langsung dari pabrik Tiongkok untuk kuari Indonesia."
+        keywords = "stone crusher plant 100-300 tph, mobile crusher crawler, ball mill, pabrik pengolahan bijih emas, jaw crusher PE, cone crusher HPT, mesin pembuat pasir VSI, pabrik pemecah batu andesit granit Indonesia"
+        h1 = "Stone Crusher Plant 100–300 TPH, Mobile Crusher Crawler & Pabrik Pengolahan Bijih Emas"
+        lead = "DIANZAN Machinery memasok lini stone crusher plant industri 50–600 TPH, mobile crusher crawler untuk batu andesit dan granit, mesin pasir buatan VSI6X, ball mill MQG, serta pabrik pengolahan bijih emas dan tembaga skala komersial lengkap dengan desain flowsheet dan dukungan komisioning."
+        sec_eq = "Katalog Mesin Industri — 6 Seri (44 Model)"
+        sec_sol = "12 Solusi Pabrik Lengkap Turnkey (Flowsheet & Daftar Mesin)"
+        sec_pdf = "Unduh Brosur Flowsheet Teknik (PDF)"
+        sec_faq = "Pertanyaan Umum (FAQ) — Stone Crusher & Pabrik Tambang"
+        cta_sim = "Buka Simulator 3D Pabrik"
+        cta_rfq = "Minta Proposal & Penawaran"
+        rfq_item = "Stone Crusher Plant 100-300 TPH / Mobile Crusher Crawler"
+        faqs = [
+            (
+                "Berapa kapasitas stone crusher plant industri yang tersedia di DIANZAN Machinery?",
+                "Kami merancang dan memasok stone crusher plant skala industri mulai dari 50 TPH hingga 600+ TPH, dengan konfigurasi paling populer di rentang 100–300 TPH untuk batu andesit, granit, basalt, dan batu kapur guna memenuhi kebutuhan proyek infrastruktur dan beton ready-mix.",
+            ),
+            (
+                "Kapan sebaiknya memilih mobile crusher crawler dibanding stone crusher stasioner?",
+                "Pilih mobile crusher crawler (seperti DZ-MJ106 dan DZ-MC200) jika lokasi tambang sering berpindah, memiliki kontur berbukit, atau proyek jalan tol yang membutuhkan instalasi cepat tanpa pondasi beton permanen. Untuk kuari tetap berkapasitas besar jangka panjang, lini stasioner memberikan efisiensi daya lebih optimal.",
+            ),
+            (
+                "Bagaimana konfigurasi pabrik pengolahan bijih emas dan ball mill yang direkomendasikan?",
+                "Untuk bijih emas batuan keras (hard-rock) 50–500 TPD, kami menyusun sirkuit tertutup jaw crusher + fine jaw/cone crusher, ball mill MQG dengan spiral classifier, lalu pemisahan konsentrator emas sentrifugal STLB dan shaking table 6S — dapat diperluas ke flotasi sulfida atau CIL sesuai uji mineralogi.",
+            ),
+            (
+                "Data apa yang dibutuhkan untuk mendapatkan desain flowsheet dan penawaran CIF pelabuhan Indonesia?",
+                "Kirimkan jenis batu atau bijih, ukuran umpan maksimum (mm), fraksi output yang diinginkan (misalnya 0–5, 10–20, 20–30 mm), target kapasitas (TPH atau TPD), ketersediaan listrik/genset, serta pelabuhan tujuan seperti Tanjung Priok, Tanjung Perak, Makassar, atau Balikpapan.",
+            ),
+        ]
+    else:  # ar (RTL)
+        title = "مصنع كسارة حجر 200 طن/ساعة وكسارات متنقلة | DIANZAN"
+        desc = "توريد مصانع كسارات الحجر 50–600 طن/ساعة، كسارة حجر متنقلة، خطوط الرمل الصناعي VSI، ومطاحن الكرات ومعالجة الذهب للسعودية والخليج."
+        keywords = "مصنع كسارة حجر 200 طن في الساعة, كسارة حجر متنقلة, كسارة فكية PE, كسارة مخروطية HPT, خط إنتاج رمل صناعي VSI, مطحنة كرات, مصنع معالجة خام الذهب, معدات محاجر وتعدين السعودية والخليج"
+        h1 = "مصنع كسارة حجر 200 طن في الساعة، كسارة حجر متنقلة وخطوط الرمل والتعدين"
+        lead = "توفر DIANZAN Machinery مصانع كسارات الحجر المتكاملة بطاقات 50 إلى 600 طن في الساعة للجرانيت والبازلت والحجر الجيري، وكسارات حجر متنقلة مجنزرة، وأنظمة إنتاج الرمل الصناعي الجاف والرطب VSI6X، ومصانع معالجة خامات الذهب والنحاس والحديد مباشرة من الصين مع التصميم الهندسي ودعم التشغيل."
+        sec_eq = "دليل المعدات الصناعية — 6 سلاسل رئيسية (44 موديلاً)"
+        sec_sol = "12 حلاً متكاملاً لمصانع التكسير والتعدين (مخططات التشغيل)"
+        sec_pdf = "تحميل الكتيبات الفنية ومخططات المصانع (PDF)"
+        sec_faq = "الأسئلة الشائعة حول مصانع الكسارات والكسارات المتنقلة"
+        cta_sim = "افتح المحاكي ثلاثي الأبعاد"
+        cta_rfq = "اطلب عرض سعر ومخططاً فنياً"
+        rfq_item = "مصنع كسارة حجر 200 طن في الساعة / كسارة حجر متنقلة"
+        faqs = [
+            (
+                "ما هي المكونات الأساسية لمصنع كسارة حجر 200 طن في الساعة للجرانيت والبازلت؟",
+                "يتكون مصنع كسارة حجر 200 طن في الساعة عادةً من مغذٍّ اهتزازي GZD، وكسارة فكية أولية PE-750×1060، وصومعة موازنة، وكسارة مخروطية هيدروليكية HPT-300 للجرانيت والبازلت الصلب، وغربال اهتزازي رباعي الطبقات 4YZS-2160 مع سيور ناقلة وفلاتر غبار، مع خيار إضافة صانعة رمل VSI6X لتشكيل البحص.",
+            ),
+            (
+                "متى يفضل اختيار كسارة حجر متنقلة مجنزرة مقارنة بالمصنع الثابت؟",
+                "تعد الكسارة المتنقلة المجنزرة (مثل DZ-MJ106 وDZ-MC200) الخيار الأمثل لمشاريع الطرق والبنية التحتية والمحاجر متعددة المواقع في السعودية والخليج لأنها لا تتطلب أساسات خرسانية وتبدأ الإنتاج خلال أيام مع خيار التشغيل المزدوج بالديزل والكهرباء.",
+            ),
+            (
+                "هل تتوفر خطوط إنتاج رمل صناعي بدون ماء للمناطق الصحراوية؟",
+                "نعم، نوفر أبراج الرمل الصناعي الجاف (Dry Sand Making Tower) بتقنية الفصل الهوائي وفلاتر الغبار الكيسية لإنتاج رمل خرساني مطابق للمواصفات بمحتوى بودرة مضبوط دون استهلاك مياه، بالإضافة إلى خطوط الغسيل الرطب مع استرجاع الرمل الناعم وتدوير المياه.",
+            ),
+            (
+                "ما البيانات المطلوبة لإعداد مخطط المصنع وعرض السعر إلى ميناء جدة أو الدمام أو جبل علي؟",
+                "يرجى تزويدنا بنوع الصخر أو الخام (جرانيت، بازلت، حجر جيري، خام ذهب)، وأقصى حجم للتغذية بالمليمتر، والمقاسات النهائية المطلوبة، والطاقة الإنتاجية (طن/ساعة أو طن/يوم)، ومواصفات الكهرباء (380V/60Hz أو مولد ديزل)، وميناء الوصول.",
+            ),
+        ]
 
     series_blocks = []
     for s in data["PRODUCT_SERIES"]:
-        sname = loc(s["name"], lang)
-        stag = loc(s.get("tagline"), lang)
+        sid = s["id"]
+        if lang in SERIES_LOCALIZED and sid in SERIES_LOCALIZED[lang]:
+            sname, stag = SERIES_LOCALIZED[lang][sid]
+        else:
+            sname = loc(s["name"], lang)
+            stag = loc(s.get("tagline"), lang)
         cards = "".join(
             f'<a class="seo-rel-card" href="../equipment/{esc(m["id"])}.html">'
             f'<div class="seo-rel-title">{esc(loc(m["name"], lang))}</div>'
@@ -885,18 +1318,59 @@ def build_lang_hub(data, lang):
         for sol in data["PLANT_SOLUTIONS"]
     )
 
-    jsonld = {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        "name": title,
-        "url": canonical,
-        "inLanguage": lang,
-        "description": desc,
-        "publisher": {"@type": "Organization", "name": "DIANZAN Machinery", "url": BASE_URL},
-    }
+    brochure_cards = []
+    for b in BROCHURE_CATALOG:
+        b_title = b.get(f"{lang}_title", b["en_title"])
+        b_meta = b.get(f"{lang}_meta", b["en_meta"])
+        brochure_cards.append(
+            f'<a class="seo-rel-card" href="../assets/brochures/{esc(b["file"])}" download '
+            f'data-track-event="brochure_download" data-track-target="{esc(b["slug"])}">'
+            f'<div class="seo-rel-title">{esc(b_title)}</div>'
+            f'<div class="seo-rel-meta">{esc(b_meta)}</div></a>'
+        )
+    brochure_section_html = f"""    <section class="seo-card">
+      <h2>{esc(sec_pdf)}</h2>
+      <div class="seo-related-grid">{''.join(brochure_cards)}</div>
+    </section>"""
+
+    faq_section_html = faq_html_block(faqs, heading=sec_faq) if faqs else ""
+
+    graph = [
+        {
+            "@type": "WebPage",
+            "name": title,
+            "url": canonical,
+            "inLanguage": lang,
+            "description": desc,
+            "publisher": {"@type": "Organization", "name": "DIANZAN Machinery", "url": BASE_URL},
+        }
+    ]
+    if faqs:
+        graph.append(
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": q,
+                        "acceptedAnswer": {"@type": "Answer", "text": a},
+                    }
+                    for q, a in faqs
+                ],
+            }
+        )
+    jsonld = {"@context": "https://schema.org", "@graph": graph}
+
+    html_open = f'<html lang="{lang}" dir="rtl">' if is_rtl else f'<html lang="{lang}">'
+    fonts_href = (
+        "https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+        if is_rtl
+        else "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    )
+    sim_lang = lang if lang in ("en", "ru", "es") else "en"
 
     doc = f"""<!DOCTYPE html>
-<html lang="{lang}">
+{html_open}
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -908,6 +1382,8 @@ def build_lang_hub(data, lang):
   <link rel="alternate" hreflang="en" href="{BASE_URL}/" />
   <link rel="alternate" hreflang="ru" href="{BASE_URL}/ru/" />
   <link rel="alternate" hreflang="es" href="{BASE_URL}/es/" />
+  <link rel="alternate" hreflang="id" href="{BASE_URL}/id/" />
+  <link rel="alternate" hreflang="ar" href="{BASE_URL}/ar/" />
   <link rel="alternate" hreflang="x-default" href="{BASE_URL}/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DIANZAN Machinery" />
@@ -920,8 +1396,8 @@ def build_lang_hub(data, lang):
   <link rel="icon" type="image/png" href="../assets/logo-dianzan.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1230a" />
+  <link href="{fonts_href}" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v={ASSET_VER}" />
   {common_styles_inline()}
   {jsonld_script(jsonld)}
 </head>
@@ -934,13 +1410,15 @@ def build_lang_hub(data, lang):
       <p class="seo-lead">{esc(lead)}</p>
       <div class="seo-cta-row">
         <a class="btn btn-primary" href="#quick-rfq">{esc(cta_rfq)}</a>
-        <a class="btn btn-outline-dark" href="../solutions.html?lang={lang}#live-simulator">{esc(cta_sim)}</a>
+        <a class="btn btn-outline-dark" href="../solutions.html?lang={sim_lang}#live-simulator">{esc(cta_sim)}</a>
         <a class="btn btn-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
         <a class="btn btn-outline-dark" href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>
       </div>
     </section>
 
-{quick_rfq_block(lang=lang, item_name=("Дробильно-сортировочный комплекс / Оборудование" if lang == "ru" else "Planta de Trituración / Equipos Mineros"), page_type=f"lang_hub_{lang}")}
+{quick_rfq_block(lang=lang, item_name=rfq_item, page_type=f"lang_hub_{lang}")}
+
+{brochure_section_html}
 
     <section class="seo-card">
       <h2>{esc(sec_sol)}</h2>
@@ -951,6 +1429,8 @@ def build_lang_hub(data, lang):
       <h2>{esc(sec_eq)}</h2>
       {''.join(series_blocks)}
     </section>
+
+{faq_section_html}
   </main>
 {page_footer(prefix="../")}
 </body>
@@ -974,8 +1454,8 @@ def inject_index_directory(data):
     block = (
         '<!-- SEO_STATIC_INDEX_START -->\n'
         '      <details style="margin-top:16px;border-top:1px solid rgba(148,163,184,0.16);padding-top:12px;font-size:12px;color:#64748b;">\n'
-        '        <summary style="cursor:pointer;color:#94a3b8;font-family:var(--font-mono);">Full Equipment &amp; Plant Solutions Directory (44 Models · 12 Plants · EN / RU / ES)</summary>\n'
-        f'        <div style="margin-top:10px;line-height:1.8;"><strong>Languages:</strong> <a href="index.html" style="color:#cbd5e1;">English</a> · <a href="ru/" style="color:#cbd5e1;">Русский (RU)</a> · <a href="es/" style="color:#cbd5e1;">Español (ES)</a></div>\n'
+        '        <summary style="cursor:pointer;color:#94a3b8;font-family:var(--font-mono);">Full Equipment &amp; Plant Solutions Directory (44 Models · 12 Plants · EN / RU / ES / ID / AR)</summary>\n'
+        '        <div style="margin-top:10px;line-height:1.8;"><strong>Languages:</strong> <a href="index.html" style="color:#cbd5e1;">English</a> · <a href="ru/" style="color:#cbd5e1;">Русский (RU)</a> · <a href="es/" style="color:#cbd5e1;">Español (ES)</a> · <a href="id/" style="color:#cbd5e1;">Bahasa Indonesia (ID)</a> · <a href="ar/" style="color:#cbd5e1;">العربية (AR)</a></div>\n'
         f'        <div style="margin-top:8px;line-height:1.8;"><strong>Plant Solutions (12):</strong> {sol_links}</div>\n'
         f'        <div style="margin-top:8px;line-height:1.8;"><strong>Equipment Models (44):</strong> {eq_links}</div>\n'
         '      </details>\n'
@@ -993,7 +1473,13 @@ def inject_index_directory(data):
 
 
 def write_sitemap(url_entries):
-    hub_urls = {f"{BASE_URL}/", f"{BASE_URL}/ru/", f"{BASE_URL}/es/"}
+    hub_urls = {
+        f"{BASE_URL}/",
+        f"{BASE_URL}/ru/",
+        f"{BASE_URL}/es/",
+        f"{BASE_URL}/id/",
+        f"{BASE_URL}/ar/",
+    }
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
@@ -1008,6 +1494,8 @@ def write_sitemap(url_entries):
             lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{BASE_URL}/"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="ru" href="{BASE_URL}/ru/"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="es" href="{BASE_URL}/es/"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="id" href="{BASE_URL}/id/"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="ar" href="{BASE_URL}/ar/"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE_URL}/"/>')
         lines.append("  </url>")
     lines.append("</urlset>")
@@ -1021,15 +1509,15 @@ def main():
         (f"{BASE_URL}/products.html", "0.9"),
         (f"{BASE_URL}/solutions.html", "0.9"),
     ]
-    all_urls.append(build_lang_hub(data, "ru"))
-    all_urls.append(build_lang_hub(data, "es"))
+    for lang in ("ru", "es", "id", "ar"):
+        all_urls.append(build_lang_hub(data, lang))
     eq_urls = build_equipment_pages(data)
     sol_urls = build_solution_pages(data)
     all_urls.extend(eq_urls)
     all_urls.extend(sol_urls)
     inject_index_directory(data)
     write_sitemap(all_urls)
-    print(f"Generated {len(eq_urls)} equipment pages, {len(sol_urls)} solution pages, 2 language hubs.")
+    print(f"Generated {len(eq_urls)} equipment pages, {len(sol_urls)} solution pages, 4 language hubs (ru/es/id/ar).")
     print(f"Updated sitemap.xml with {len(all_urls)} canonical HTTPS URLs.")
 
 

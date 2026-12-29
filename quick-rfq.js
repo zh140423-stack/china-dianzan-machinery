@@ -83,6 +83,48 @@
       notes: "Notas",
       page: "Página",
       subjectPrefix: "Cotización"
+    },
+    id: {
+      needContact: "Masukkan Email atau WhatsApp Anda agar tim teknik kami dapat membalas.",
+      sendingBtn: "Mengirim...",
+      sendingStatus: "Mengirim permintaan langsung ke sales@dianzanmachinery.com...",
+      directSent: "Permintaan berhasil dikirim ke sales@dianzanmachinery.com. Tim teknik kami akan meninjau parameter proyek Anda dan segera menghubungi Anda.",
+      directFailed: "Pengiriman online belum dapat diselesaikan saat ini. Silakan klik WhatsApp, Email, atau Salin RFQ di samping agar permintaan segera terkirim.",
+      waOpened: "WhatsApp dibuka. Jika tidak terbuka otomatis, klik lagi atau gunakan Email / Salin RFQ.",
+      emailOpened: "Draf email dibuka di aplikasi email Anda. Anda juga dapat menyalin ringkasan RFQ.",
+      copied: "Tersalin! Tempelkan ringkasan RFQ ini ke WhatsApp, Email, atau WeChat.",
+      copyFailed: "Tidak dapat menyalin otomatis. Silakan gunakan tombol WhatsApp atau Email.",
+      copiedBtn: "Tersalin!",
+      header: "DIANZAN Machinery — Permintaan Penawaran Teknik (RFQ)",
+      item: "Mesin / Pabrik",
+      material: "Material Baku",
+      capacity: "Target Kapasitas",
+      country: "Negara / Pelabuhan",
+      contact: "Kontak Pembeli",
+      notes: "Catatan",
+      page: "Halaman Sumber",
+      subjectPrefix: "Permintaan Penawaran"
+    },
+    ar: {
+      needContact: "يرجى إدخال البريد الإلكتروني أو رقم واتساب ليتمكن فريقنا الهندسي من الرد عليكم.",
+      sendingBtn: "جارٍ الإرسال...",
+      sendingStatus: "جارٍ إرسال طلبكم مباشرة إلى sales@dianzanmachinery.com...",
+      directSent: "تم إرسال الطلب مباشرة إلى sales@dianzanmachinery.com. سيراجع فريقنا الهندسي مواصفات مشروعكم ويتواصل معكم قريباً.",
+      directFailed: "تعذّر الإرسال الإلكتروني المباشر حالياً. يرجى الضغط على واتساب أو البريد الإلكتروني أو نسخ الطلب بجانب هذا الزر لإرسال طلبكم فوراً.",
+      waOpened: "تم فتح واتساب. إذا لم يفتح تلقائياً، اضغط مرة أخرى أو استخدم البريد الإلكتروني أو النسخ.",
+      emailOpened: "تم فتح مسودة البريد الإلكتروني. يمكنك أيضاً نسخ ملخص الطلب أدناه.",
+      copied: "تم النسخ! الصق ملخص الطلب في واتساب أو البريد الإلكتروني أو ويتشات.",
+      copyFailed: "تعذّر النسخ التلقائي. يرجى استخدام زر واتساب أو البريد الإلكتروني.",
+      copiedBtn: "تم النسخ!",
+      header: "DIANZAN Machinery — طلب عرض فني وسعر (RFQ)",
+      item: "المعدة / المصنع",
+      material: "المادة الخام",
+      capacity: "الطاقة الإنتاجية المطلوبة",
+      country: "الدولة / الميناء",
+      contact: "بيانات التواصل",
+      notes: "ملاحظات إضافية",
+      page: "صفحة المصدر",
+      subjectPrefix: "طلب عرض سعر"
     }
   };
 
@@ -102,6 +144,8 @@
     if (p.endsWith("/products.html") || p.endsWith("products.html")) return "products_catalog";
     if (p.includes("/ru/")) return "lang_hub_ru";
     if (p.includes("/es/")) return "lang_hub_es";
+    if (p.includes("/id/")) return "lang_hub_id";
+    if (p.includes("/ar/")) return "lang_hub_ar";
     return "seo_landing";
   }
 

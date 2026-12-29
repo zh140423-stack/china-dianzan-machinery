@@ -8,6 +8,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dianzanmachinery.com/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dianzanmachinery.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://dianzanmachinery.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dianzanmachinery.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dianzanmachinery.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dianzanmachinery.com/"/>
   </url>
   <url>
@@ -27,6 +29,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dianzanmachinery.com/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dianzanmachinery.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://dianzanmachinery.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dianzanmachinery.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dianzanmachinery.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dianzanmachinery.com/"/>
   </url>
   <url>
@@ -36,6 +40,30 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://dianzanmachinery.com/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dianzanmachinery.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://dianzanmachinery.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dianzanmachinery.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dianzanmachinery.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dianzanmachinery.com/"/>
+  </url>
+  <url>
+    <loc>https://dianzanmachinery.com/id/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dianzanmachinery.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dianzanmachinery.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dianzanmachinery.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dianzanmachinery.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dianzanmachinery.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dianzanmachinery.com/"/>
+  </url>
+  <url>
+    <loc>https://dianzanmachinery.com/ar/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dianzanmachinery.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dianzanmachinery.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dianzanmachinery.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dianzanmachinery.com/id/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://dianzanmachinery.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://dianzanmachinery.com/"/>
   </url>
   <url>
