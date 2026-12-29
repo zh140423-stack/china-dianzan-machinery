@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1228n" />
+  <link rel="stylesheet" href="../styles.css?v=1229a" />
   <style>
     .seo-wrap{padding:44px 0 76px;}
     .seo-crumb{font-size:13px;color:#64748b;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -60,7 +60,28 @@
     .seo-faq details{border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;background:#f8fafc;}
     .seo-faq summary{cursor:pointer;font-weight:700;color:#0f172a;font-size:14.5px;}
     .seo-faq p{margin:8px 0 0;color:#334155;font-size:14px;line-height:1.65;}
+    .seo-rfq-card{border-top:3px solid #c83b08;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);scroll-margin-top:84px;}
+    .seo-rfq-head{margin-bottom:16px;}
+    .seo-rfq-sub{margin:0;font-size:14px;color:#475569;line-height:1.6;}
+    .quick-rfq-form{display:block;max-width:100%;}
+    .quick-rfq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+    .quick-rfq-field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+    .quick-rfq-field-full{grid-column:1 / -1;}
+    .quick-rfq-field label{font-size:12.5px;font-weight:700;color:#0f172a;letter-spacing:.01em;}
+    .quick-rfq-req{color:#c83b08;}
+    .quick-rfq-field input,.quick-rfq-field select,.quick-rfq-field textarea{width:100%;max-width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;color:#0f172a;font-size:14px;line-height:1.45;transition:border-color .15s,box-shadow .15s;}
+    .quick-rfq-field input:focus,.quick-rfq-field select:focus,.quick-rfq-field textarea:focus{outline:none;border-color:#c83b08;box-shadow:0 0 0 3px rgba(200,59,8,.14);}
+    .quick-rfq-field input.is-invalid{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.14);}
+    .quick-rfq-field textarea{resize:vertical;min-height:68px;}
+    .quick-rfq-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center;}
+    .quick-rfq-btn{cursor:pointer;border-radius:8px;font-weight:700;font-size:14px;padding:11px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;}
+    .btn-outline-dark{background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;}
+    .btn-outline-dark:hover{background:#f8fafc;border-color:#0f172a;color:#0f172a;}
+    .quick-rfq-status{margin-top:12px;font-size:13.5px;font-weight:600;min-height:20px;line-height:1.5;}
+    .quick-rfq-status.is-error{color:#b91c1c;}
+    .quick-rfq-status.is-ok{color:#15803d;}
     @media (max-width:860px){.seo-hero-grid{grid-template-columns:1fr;}}
+    @media (max-width:640px){.seo-card{padding:18px 16px;}.seo-h1{overflow-wrap:break-word;}.quick-rfq-grid{grid-template-columns:1fr;}.quick-rfq-actions{flex-direction:column;align-items:stretch;}.quick-rfq-btn{width:100%;}}
   </style>
   <script type="application/ld+json">
 {
@@ -114,7 +135,7 @@
       </nav>
       <div class="nav-actions">
         <a class="nav-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="../index.html#rfq" class="btn btn-primary btn-sm">Cotizar</a>
+        <a href="#quick-rfq" class="btn btn-primary btn-sm btn-desktop-only">Cotizar</a>
       </div>
     </div>
   </header>
@@ -124,12 +145,55 @@
       <h1 class="seo-h1">Plantas de Trituración, Producción de Arena y Procesamiento de Minerales</h1>
       <p class="seo-lead">Líneas completas de trituración de 50 a 600 TPH, plantas móviles, fabricación de arena VSI y plantas de beneficio de oro, cobre y hierro directamente desde China con soporte técnico.</p>
       <div class="seo-cta-row">
-        <a class="btn btn-primary" href="../index.html?lang=es#rfq">Solicitar Cotización</a>
+        <a class="btn btn-primary" href="#quick-rfq">Solicitar Cotización</a>
         <a class="btn btn-outline-dark" href="../solutions.html?lang=es#live-simulator">Abrir Simulador 3D</a>
         <a class="btn btn-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
         <a class="btn btn-outline-dark" href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>
       </div>
     </section>
+
+      <section class="seo-card seo-rfq-card" id="quick-rfq">
+        <div class="seo-rfq-head">
+          <h2>Solicitud Rápida de Cotización</h2>
+          <p class="seo-rfq-sub">Indique el material, la capacidad objetivo y su contacto para recibir una propuesta técnica y configuración de equipos.</p>
+        </div>
+        <form class="quick-rfq-form" data-lang="es" data-item-name="Planta de Trituración / Equipos Mineros" data-page-type="lang_hub_es" novalidate>
+          <div class="quick-rfq-grid">
+            <div class="quick-rfq-field">
+              <label for="qrfq-item">Equipo / Planta</label>
+              <input id="qrfq-item" name="item" type="text" value="Planta de Trituración / Equipos Mineros" placeholder="Ej.: Trituradora de Mandíbula PE / Planta 200 TPH" />
+            </div>
+            <div class="quick-rfq-field">
+              <label for="qrfq-material">Material</label>
+              <select id="qrfq-material" name="material">
+                <option value="">Seleccione el material...</option><option value="Granito">Granito</option><option value="Basalto">Basalto</option><option value="Piedra Caliza">Piedra Caliza</option><option value="Mineral de Oro">Mineral de Oro</option><option value="Mineral de Cobre">Mineral de Cobre</option><option value="Canto Rodado">Canto Rodado</option><option value="Otro">Otro</option>
+              </select>
+            </div>
+            <div class="quick-rfq-field">
+              <label for="qrfq-capacity">Capacidad Objetivo</label>
+              <input id="qrfq-capacity" name="capacity" type="text" placeholder="Ej.: 150 TPH / 200 TPD" />
+            </div>
+            <div class="quick-rfq-field">
+              <label for="qrfq-country">País / Puerto de Destino</label>
+              <input id="qrfq-country" name="country" type="text" placeholder="Ej.: Perú / Puerto del Callao" />
+            </div>
+            <div class="quick-rfq-field quick-rfq-field-full">
+              <label for="qrfq-contact">Su Email o WhatsApp <span class="quick-rfq-req">*</span></label>
+              <input id="qrfq-contact" name="contact" type="text" required placeholder="nombre@empresa.com o +51..." />
+            </div>
+            <div class="quick-rfq-field quick-rfq-field-full">
+              <label for="qrfq-notes">Notas Opcionales</label>
+              <textarea id="qrfq-notes" name="notes" rows="2" placeholder="Tamaño máx. de alimentación (mm), granulometría requerida, voltaje o detalles del sitio..."></textarea>
+            </div>
+          </div>
+          <div class="quick-rfq-actions">
+            <button type="submit" class="btn btn-wa quick-rfq-btn" data-rfq-action="whatsapp">Enviar por WhatsApp</button>
+            <button type="button" class="btn btn-primary quick-rfq-btn" data-rfq-action="email">Enviar por Email</button>
+            <button type="button" class="btn btn-outline-dark quick-rfq-btn" data-rfq-action="copy">Copiar Resumen RFQ</button>
+          </div>
+          <div class="quick-rfq-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>
 
     <section class="seo-card">
       <h2>Soluciones de Plantas Completas (12 Configuraciones)</h2>
@@ -179,5 +243,6 @@
     </div>
   </footer>
   <script defer src="../analytics.js?v=1229a"></script>
+  <script defer src="../quick-rfq.js?v=1229a"></script>
 </body>
 </html>

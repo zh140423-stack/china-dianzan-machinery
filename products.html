@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1228n" />
+  <link rel="stylesheet" href="styles.css?v=1229a" />
 </head>
 <body>
   <!-- Top Utility Bar -->
@@ -141,6 +141,56 @@
   <main class="container" style="padding-bottom:84px;">
     <div class="catalog-count-bar" id="catalogCountBar"></div>
     <div id="catalogContainer"></div>
+
+    <section class="seo-card seo-rfq-card" id="quick-rfq" style="margin-top:40px;">
+      <div class="seo-rfq-head">
+        <h2>Quick Engineering Quote Request</h2>
+        <p class="seo-rfq-sub">Share your raw material, target capacity, and contact details to receive a tailored equipment sizing proposal from our engineers.</p>
+      </div>
+      <form class="quick-rfq-form" data-lang="en" data-item-name="Mining &amp; Aggregate Equipment Inquiry" data-page-type="products_catalog" novalidate>
+        <div class="quick-rfq-grid">
+          <div class="quick-rfq-field">
+            <label for="qrfq-item">Equipment / Plant</label>
+            <input id="qrfq-item" name="item" type="text" value="Mining &amp; Aggregate Equipment Inquiry" placeholder="e.g. PE Jaw Crusher / 200 TPH Crushing Line" />
+          </div>
+          <div class="quick-rfq-field">
+            <label for="qrfq-material">Raw Material</label>
+            <select id="qrfq-material" name="material">
+              <option value="">Select raw material...</option>
+              <option value="Granite">Granite</option>
+              <option value="Basalt">Basalt</option>
+              <option value="Limestone">Limestone</option>
+              <option value="Gold Ore">Gold Ore</option>
+              <option value="Copper Ore">Copper Ore</option>
+              <option value="River Pebble">River Pebble</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="quick-rfq-field">
+            <label for="qrfq-capacity">Target Capacity</label>
+            <input id="qrfq-capacity" name="capacity" type="text" placeholder="e.g. 150 TPH / 200 TPD" />
+          </div>
+          <div class="quick-rfq-field">
+            <label for="qrfq-country">Project Country / Port</label>
+            <input id="qrfq-country" name="country" type="text" placeholder="e.g. Chile / Callao Port" />
+          </div>
+          <div class="quick-rfq-field quick-rfq-field-full">
+            <label for="qrfq-contact">Your Email or WhatsApp <span class="quick-rfq-req">*</span></label>
+            <input id="qrfq-contact" name="contact" type="text" required placeholder="name@company.com or +1 555..." />
+          </div>
+          <div class="quick-rfq-field quick-rfq-field-full">
+            <label for="qrfq-notes">Optional Notes</label>
+            <textarea id="qrfq-notes" name="notes" rows="2" placeholder="Max feed size (mm), target output sizes, voltage/frequency, or site notes..."></textarea>
+          </div>
+        </div>
+        <div class="quick-rfq-actions">
+          <button type="submit" class="btn btn-wa quick-rfq-btn" data-rfq-action="whatsapp">Send via WhatsApp</button>
+          <button type="button" class="btn btn-primary quick-rfq-btn" data-rfq-action="email">Send via Email</button>
+          <button type="button" class="btn btn-outline-dark quick-rfq-btn" data-rfq-action="copy">Copy RFQ Summary</button>
+        </div>
+        <div class="quick-rfq-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
   </main>
 
   <!-- Footer -->
@@ -213,5 +263,6 @@
   <script src="data.js?v=1229c"></script>
   <script src="app.js?v=1228n"></script>
   <script defer src="analytics.js?v=1229a"></script>
+  <script defer src="quick-rfq.js?v=1229a"></script>
 </body>
 </html>

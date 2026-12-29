@@ -155,7 +155,28 @@ def common_styles_inline():
     .seo-faq details{border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;background:#f8fafc;}
     .seo-faq summary{cursor:pointer;font-weight:700;color:#0f172a;font-size:14.5px;}
     .seo-faq p{margin:8px 0 0;color:#334155;font-size:14px;line-height:1.65;}
+    .seo-rfq-card{border-top:3px solid #c83b08;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);scroll-margin-top:84px;}
+    .seo-rfq-head{margin-bottom:16px;}
+    .seo-rfq-sub{margin:0;font-size:14px;color:#475569;line-height:1.6;}
+    .quick-rfq-form{display:block;max-width:100%;}
+    .quick-rfq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+    .quick-rfq-field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+    .quick-rfq-field-full{grid-column:1 / -1;}
+    .quick-rfq-field label{font-size:12.5px;font-weight:700;color:#0f172a;letter-spacing:.01em;}
+    .quick-rfq-req{color:#c83b08;}
+    .quick-rfq-field input,.quick-rfq-field select,.quick-rfq-field textarea{width:100%;max-width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;color:#0f172a;font-size:14px;line-height:1.45;transition:border-color .15s,box-shadow .15s;}
+    .quick-rfq-field input:focus,.quick-rfq-field select:focus,.quick-rfq-field textarea:focus{outline:none;border-color:#c83b08;box-shadow:0 0 0 3px rgba(200,59,8,.14);}
+    .quick-rfq-field input.is-invalid{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.14);}
+    .quick-rfq-field textarea{resize:vertical;min-height:68px;}
+    .quick-rfq-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center;}
+    .quick-rfq-btn{cursor:pointer;border-radius:8px;font-weight:700;font-size:14px;padding:11px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;}
+    .btn-outline-dark{background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;}
+    .btn-outline-dark:hover{background:#f8fafc;border-color:#0f172a;color:#0f172a;}
+    .quick-rfq-status{margin-top:12px;font-size:13.5px;font-weight:600;min-height:20px;line-height:1.5;}
+    .quick-rfq-status.is-error{color:#b91c1c;}
+    .quick-rfq-status.is-ok{color:#15803d;}
     @media (max-width:860px){.seo-hero-grid{grid-template-columns:1fr;}}
+    @media (max-width:640px){.seo-card{padding:18px 16px;}.seo-h1{overflow-wrap:break-word;}.quick-rfq-grid{grid-template-columns:1fr;}.quick-rfq-actions{flex-direction:column;align-items:stretch;}.quick-rfq-btn{width:100%;}}
   </style>"""
 
 
@@ -200,7 +221,7 @@ def page_header(prefix="../", lang="en", active="products"):
       </nav>
       <div class="nav-actions">
         <a class="nav-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="{prefix}index.html#rfq" class="btn btn-primary btn-sm">{esc(nav_labels[3])}</a>
+        <a href="#quick-rfq" class="btn btn-primary btn-sm btn-desktop-only">{esc(nav_labels[3])}</a>
       </div>
     </div>
   </header>"""
@@ -244,7 +265,118 @@ def page_footer(prefix="../"):
       </div>
     </div>
   </footer>
-  <script defer src="{prefix}analytics.js?v=1229a"></script>"""
+  <script defer src="{prefix}analytics.js?v=1229a"></script>
+  <script defer src="{prefix}quick-rfq.js?v=1229a"></script>"""
+
+
+def quick_rfq_block(lang="en", item_name="", page_type="seo_landing"):
+    cfg = {
+        "en": {
+            "heading": "Quick Engineering Quote Request",
+            "sub": "Share your raw material, target capacity, and contact details to receive a tailored equipment sizing proposal from our engineers.",
+            "item_lbl": "Equipment / Plant",
+            "item_ph": "e.g. PE Jaw Crusher / 200 TPH Crushing Line",
+            "mat_lbl": "Raw Material",
+            "mat_opt0": "Select raw material...",
+            "mats": ["Granite", "Basalt", "Limestone", "Gold Ore", "Copper Ore", "River Pebble", "Other"],
+            "cap_lbl": "Target Capacity",
+            "cap_ph": "e.g. 150 TPH / 200 TPD",
+            "country_lbl": "Project Country / Port",
+            "country_ph": "e.g. Chile / Callao Port",
+            "contact_lbl": "Your Email or WhatsApp",
+            "contact_ph": "name@company.com or +1 555...",
+            "notes_lbl": "Optional Notes",
+            "notes_ph": "Max feed size (mm), target output sizes, voltage/frequency, or site notes...",
+            "btn_wa": "Send via WhatsApp",
+            "btn_email": "Send via Email",
+            "btn_copy": "Copy RFQ Summary",
+        },
+        "ru": {
+            "heading": "Быстрый запрос расчёта и КП",
+            "sub": "Укажите сырьё, требуемую производительность и контакт — наши инженеры подготовят подбор оборудования и технологическую схему.",
+            "item_lbl": "Оборудование / Линия",
+            "item_ph": "Напр.: Щековая дробилка PE / ДСК 200 т/ч",
+            "mat_lbl": "Сырьё / Материал",
+            "mat_opt0": "Выберите материал...",
+            "mats": ["Гранит", "Базальт", "Известняк", "Золотая руда", "Медная руда", "Речная галька", "Другое"],
+            "cap_lbl": "Производительность",
+            "cap_ph": "Напр.: 150 т/ч / 200 т/сут",
+            "country_lbl": "Страна / Порт доставки",
+            "country_ph": "Напр.: Казахстан / Новороссийск",
+            "contact_lbl": "Ваш Email или WhatsApp",
+            "contact_ph": "name@company.com или +7...",
+            "notes_lbl": "Примечания (необязательно)",
+            "notes_ph": "Макс. крупность питания (мм), требуемые фракции, напряжение или особенности площадки...",
+            "btn_wa": "Отправить в WhatsApp",
+            "btn_email": "Отправить на Email",
+            "btn_copy": "Копировать заявку",
+        },
+        "es": {
+            "heading": "Solicitud Rápida de Cotización",
+            "sub": "Indique el material, la capacidad objetivo y su contacto para recibir una propuesta técnica y configuración de equipos.",
+            "item_lbl": "Equipo / Planta",
+            "item_ph": "Ej.: Trituradora de Mandíbula PE / Planta 200 TPH",
+            "mat_lbl": "Material",
+            "mat_opt0": "Seleccione el material...",
+            "mats": ["Granito", "Basalto", "Piedra Caliza", "Mineral de Oro", "Mineral de Cobre", "Canto Rodado", "Otro"],
+            "cap_lbl": "Capacidad Objetivo",
+            "cap_ph": "Ej.: 150 TPH / 200 TPD",
+            "country_lbl": "País / Puerto de Destino",
+            "country_ph": "Ej.: Perú / Puerto del Callao",
+            "contact_lbl": "Su Email o WhatsApp",
+            "contact_ph": "nombre@empresa.com o +51...",
+            "notes_lbl": "Notas Opcionales",
+            "notes_ph": "Tamaño máx. de alimentación (mm), granulometría requerida, voltaje o detalles del sitio...",
+            "btn_wa": "Enviar por WhatsApp",
+            "btn_email": "Enviar por Email",
+            "btn_copy": "Copiar Resumen RFQ",
+        },
+    }[lang]
+    mat_options = [f'<option value="">{esc(cfg["mat_opt0"])}</option>'] + [
+        f'<option value="{esc(m)}">{esc(m)}</option>' for m in cfg["mats"]
+    ]
+    return f"""      <section class="seo-card seo-rfq-card" id="quick-rfq">
+        <div class="seo-rfq-head">
+          <h2>{esc(cfg["heading"])}</h2>
+          <p class="seo-rfq-sub">{esc(cfg["sub"])}</p>
+        </div>
+        <form class="quick-rfq-form" data-lang="{esc(lang)}" data-item-name="{esc(item_name)}" data-page-type="{esc(page_type)}" novalidate>
+          <div class="quick-rfq-grid">
+            <div class="quick-rfq-field">
+              <label for="qrfq-item">{esc(cfg["item_lbl"])}</label>
+              <input id="qrfq-item" name="item" type="text" value="{esc(item_name)}" placeholder="{esc(cfg["item_ph"])}" />
+            </div>
+            <div class="quick-rfq-field">
+              <label for="qrfq-material">{esc(cfg["mat_lbl"])}</label>
+              <select id="qrfq-material" name="material">
+                {"".join(mat_options)}
+              </select>
+            </div>
+            <div class="quick-rfq-field">
+              <label for="qrfq-capacity">{esc(cfg["cap_lbl"])}</label>
+              <input id="qrfq-capacity" name="capacity" type="text" placeholder="{esc(cfg["cap_ph"])}" />
+            </div>
+            <div class="quick-rfq-field">
+              <label for="qrfq-country">{esc(cfg["country_lbl"])}</label>
+              <input id="qrfq-country" name="country" type="text" placeholder="{esc(cfg["country_ph"])}" />
+            </div>
+            <div class="quick-rfq-field quick-rfq-field-full">
+              <label for="qrfq-contact">{esc(cfg["contact_lbl"])} <span class="quick-rfq-req">*</span></label>
+              <input id="qrfq-contact" name="contact" type="text" required placeholder="{esc(cfg["contact_ph"])}" />
+            </div>
+            <div class="quick-rfq-field quick-rfq-field-full">
+              <label for="qrfq-notes">{esc(cfg["notes_lbl"])}</label>
+              <textarea id="qrfq-notes" name="notes" rows="2" placeholder="{esc(cfg["notes_ph"])}"></textarea>
+            </div>
+          </div>
+          <div class="quick-rfq-actions">
+            <button type="submit" class="btn btn-wa quick-rfq-btn" data-rfq-action="whatsapp">{esc(cfg["btn_wa"])}</button>
+            <button type="button" class="btn btn-primary quick-rfq-btn" data-rfq-action="email">{esc(cfg["btn_email"])}</button>
+            <button type="button" class="btn btn-outline-dark quick-rfq-btn" data-rfq-action="copy">{esc(cfg["btn_copy"])}</button>
+          </div>
+          <div class="quick-rfq-status" role="status" aria-live="polite"></div>
+        </form>
+      </section>"""
 
 
 def faq_html_block(faqs, heading="Frequently Asked Questions"):
@@ -461,7 +593,7 @@ def build_equipment_pages(data):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1228n" />
+  <link rel="stylesheet" href="../styles.css?v=1229a" />
   {common_styles_inline()}
   {jsonld_script(jsonld)}
 </head>
@@ -488,7 +620,7 @@ def build_equipment_pages(data):
           <div class="seo-kpi"><div class="seo-kpi-label">Suitable Materials</div><div class="seo-kpi-val">{esc(mats_en)}</div></div>
         </div>
         <div class="seo-cta-row">
-          <a class="btn btn-primary" href="../index.html?item={esc(mid)}#rfq">Request Factory Quote</a>
+          <a class="btn btn-primary" href="#quick-rfq">Request Factory Quote</a>
           <a class="btn btn-wa" href="{wa_href}" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
           <a class="btn btn-outline-dark" href="mailto:sales@dianzanmachinery.com?subject=Quote%20Request%20-%20{esc(name_en)}">Email Engineering Team</a>
         </div>
@@ -498,6 +630,7 @@ def build_equipment_pages(data):
 
 {hl_html}
 {table_html}
+{quick_rfq_block(lang="en", item_name=name_en, page_type="equipment_detail")}
 {sol_html}
 {faq_html_block(faqs)}
 {sib_html}
@@ -640,7 +773,7 @@ def build_solution_pages(data):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1228n" />
+  <link rel="stylesheet" href="../styles.css?v=1229a" />
   {common_styles_inline()}
   {jsonld_script(jsonld)}
 </head>
@@ -665,7 +798,7 @@ def build_solution_pages(data):
       <div class="seo-cta-row">
         <a class="btn btn-primary" href="../solutions.html#live-simulator">Open 3D Interactive Flowsheet</a>
         <a class="btn btn-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
-        <a class="btn btn-outline-dark" href="../index.html#rfq">Configure &amp; Request Quote</a>
+        <a class="btn btn-outline-dark" href="#quick-rfq">Configure &amp; Request Quote</a>
       </div>
       <p style="font-size:12.5px;color:#64748b;margin-top:14px;">Multilingual Reference: <strong>RU:</strong> {esc(title_ru)} · <strong>ES:</strong> {esc(title_es)}</p>
     </section>
@@ -679,6 +812,8 @@ def build_solution_pages(data):
       <h2>Core Equipment Configuration</h2>
       <div class="seo-related-grid">{''.join(eq_cards)}</div>
     </section>
+
+{quick_rfq_block(lang="en", item_name=title_en, page_type="solution_detail")}
 
 {faq_html_block(faqs)}
 
@@ -780,7 +915,7 @@ def build_lang_hub(data, lang):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1228n" />
+  <link rel="stylesheet" href="../styles.css?v=1229a" />
   {common_styles_inline()}
   {jsonld_script(jsonld)}
 </head>
@@ -792,12 +927,14 @@ def build_lang_hub(data, lang):
       <h1 class="seo-h1">{esc(h1)}</h1>
       <p class="seo-lead">{esc(lead)}</p>
       <div class="seo-cta-row">
-        <a class="btn btn-primary" href="../index.html?lang={lang}#rfq">{esc(cta_rfq)}</a>
+        <a class="btn btn-primary" href="#quick-rfq">{esc(cta_rfq)}</a>
         <a class="btn btn-outline-dark" href="../solutions.html?lang={lang}#live-simulator">{esc(cta_sim)}</a>
         <a class="btn btn-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
         <a class="btn btn-outline-dark" href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>
       </div>
     </section>
+
+{quick_rfq_block(lang=lang, item_name=("Дробильно-сортировочный комплекс / Оборудование" if lang == "ru" else "Planta de Trituración / Equipos Mineros"), page_type=f"lang_hub_{lang}")}
 
     <section class="seo-card">
       <h2>{esc(sec_sol)}</h2>

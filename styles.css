@@ -3757,3 +3757,170 @@ button, input, select, textarea {
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   Inline Quick RFQ Form Card (products.html & static SEO pages)
+   ========================================================================== */
+.seo-card {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.seo-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  margin: 0 0 10px;
+  color: var(--ink-primary);
+}
+
+.seo-rfq-card {
+  border-top: 3px solid var(--accent);
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  scroll-margin-top: 84px;
+}
+
+.seo-rfq-head {
+  margin-bottom: 16px;
+}
+
+.seo-rfq-sub {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.quick-rfq-form {
+  display: block;
+  max-width: 100%;
+}
+
+.quick-rfq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quick-rfq-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.quick-rfq-field-full {
+  grid-column: 1 / -1;
+}
+
+.quick-rfq-field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: 0.01em;
+}
+
+.quick-rfq-req {
+  color: var(--accent);
+}
+
+.quick-rfq-field input,
+.quick-rfq-field select,
+.quick-rfq-field textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  color: var(--ink-primary);
+  font-size: 14px;
+  line-height: 1.45;
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.quick-rfq-field input:focus,
+.quick-rfq-field select:focus,
+.quick-rfq-field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.quick-rfq-field input.is-invalid {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
+.quick-rfq-field textarea {
+  resize: vertical;
+  min-height: 68px;
+}
+
+.quick-rfq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  align-items: center;
+}
+
+.quick-rfq-btn {
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 11px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.btn-outline-dark {
+  background: #ffffff;
+  color: var(--ink-primary);
+  border: 1.5px solid var(--border-strong);
+}
+
+.btn-outline-dark:hover {
+  background: #f8fafc;
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+.quick-rfq-status {
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  min-height: 20px;
+  line-height: 1.5;
+}
+
+.quick-rfq-status.is-error {
+  color: #b91c1c;
+}
+
+.quick-rfq-status.is-ok {
+  color: #15803d;
+}
+
+@media (max-width: 640px) {
+  .seo-card {
+    padding: 18px 16px;
+  }
+  .quick-rfq-grid {
+    grid-template-columns: 1fr;
+  }
+  .quick-rfq-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .quick-rfq-btn {
+    width: 100%;
+  }
+}

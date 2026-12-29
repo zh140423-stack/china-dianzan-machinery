@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1228n" />
+  <link rel="stylesheet" href="../styles.css?v=1229a" />
   <style>
     .seo-wrap{padding:44px 0 76px;}
     .seo-crumb{font-size:13px;color:#64748b;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -58,7 +58,28 @@
     .seo-faq details{border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;background:#f8fafc;}
     .seo-faq summary{cursor:pointer;font-weight:700;color:#0f172a;font-size:14.5px;}
     .seo-faq p{margin:8px 0 0;color:#334155;font-size:14px;line-height:1.65;}
+    .seo-rfq-card{border-top:3px solid #c83b08;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);scroll-margin-top:84px;}
+    .seo-rfq-head{margin-bottom:16px;}
+    .seo-rfq-sub{margin:0;font-size:14px;color:#475569;line-height:1.6;}
+    .quick-rfq-form{display:block;max-width:100%;}
+    .quick-rfq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+    .quick-rfq-field{display:flex;flex-direction:column;gap:6px;min-width:0;}
+    .quick-rfq-field-full{grid-column:1 / -1;}
+    .quick-rfq-field label{font-size:12.5px;font-weight:700;color:#0f172a;letter-spacing:.01em;}
+    .quick-rfq-req{color:#c83b08;}
+    .quick-rfq-field input,.quick-rfq-field select,.quick-rfq-field textarea{width:100%;max-width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#ffffff;color:#0f172a;font-size:14px;line-height:1.45;transition:border-color .15s,box-shadow .15s;}
+    .quick-rfq-field input:focus,.quick-rfq-field select:focus,.quick-rfq-field textarea:focus{outline:none;border-color:#c83b08;box-shadow:0 0 0 3px rgba(200,59,8,.14);}
+    .quick-rfq-field input.is-invalid{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.14);}
+    .quick-rfq-field textarea{resize:vertical;min-height:68px;}
+    .quick-rfq-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center;}
+    .quick-rfq-btn{cursor:pointer;border-radius:8px;font-weight:700;font-size:14px;padding:11px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;}
+    .btn-outline-dark{background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;}
+    .btn-outline-dark:hover{background:#f8fafc;border-color:#0f172a;color:#0f172a;}
+    .quick-rfq-status{margin-top:12px;font-size:13.5px;font-weight:600;min-height:20px;line-height:1.5;}
+    .quick-rfq-status.is-error{color:#b91c1c;}
+    .quick-rfq-status.is-ok{color:#15803d;}
     @media (max-width:860px){.seo-hero-grid{grid-template-columns:1fr;}}
+    @media (max-width:640px){.seo-card{padding:18px 16px;}.seo-h1{overflow-wrap:break-word;}.quick-rfq-grid{grid-template-columns:1fr;}.quick-rfq-actions{flex-direction:column;align-items:stretch;}.quick-rfq-btn{width:100%;}}
   </style>
   <script type="application/ld+json">
 {
@@ -179,7 +200,7 @@
       </nav>
       <div class="nav-actions">
         <a class="nav-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="../index.html#rfq" class="btn btn-primary btn-sm">Get Quote</a>
+        <a href="#quick-rfq" class="btn btn-primary btn-sm btn-desktop-only">Get Quote</a>
       </div>
     </div>
   </header>
@@ -204,7 +225,7 @@
           <div class="seo-kpi"><div class="seo-kpi-label">Suitable Materials</div><div class="seo-kpi-val">Limestone, Talc, Barite, Marble, Bentonite</div></div>
         </div>
         <div class="seo-cta-row">
-          <a class="btn btn-primary" href="../index.html?item=raymond-mill#rfq">Request Factory Quote</a>
+          <a class="btn btn-primary" href="#quick-rfq">Request Factory Quote</a>
           <a class="btn btn-wa" href="https://wa.me/8615838088899?text=Hello%20DIANZAN%20Machinery,%20please%20send%20quotation%20and%20specs%20for%20R-Series%20Raymond%20Roller%20Mill." target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
           <a class="btn btn-outline-dark" href="mailto:sales@dianzanmachinery.com?subject=Quote%20Request%20-%20R-Series Raymond Roller Mill">Email Engineering Team</a>
         </div>
@@ -224,6 +245,48 @@
           </table>
         </div>
         <p style="font-size:12.5px;color:#64748b;margin:12px 0 0;">Data are indicative and vary by feed rock hardness, moisture, and closed-side setting. Contact our engineering team to confirm exact sizing.</p>
+      </section>
+      <section class="seo-card seo-rfq-card" id="quick-rfq">
+        <div class="seo-rfq-head">
+          <h2>Quick Engineering Quote Request</h2>
+          <p class="seo-rfq-sub">Share your raw material, target capacity, and contact details to receive a tailored equipment sizing proposal from our engineers.</p>
+        </div>
+        <form class="quick-rfq-form" data-lang="en" data-item-name="R-Series Raymond Roller Mill" data-page-type="equipment_detail" novalidate>
+          <div class="quick-rfq-grid">
+            <div class="quick-rfq-field">
+              <label for="qrfq-item">Equipment / Plant</label>
+              <input id="qrfq-item" name="item" type="text" value="R-Series Raymond Roller Mill" placeholder="e.g. PE Jaw Crusher / 200 TPH Crushing Line" />
+            </div>
+            <div class="quick-rfq-field">
+              <label for="qrfq-material">Raw Material</label>
+              <select id="qrfq-material" name="material">
+                <option value="">Select raw material...</option><option value="Granite">Granite</option><option value="Basalt">Basalt</option><option value="Limestone">Limestone</option><option value="Gold Ore">Gold Ore</option><option value="Copper Ore">Copper Ore</option><option value="River Pebble">River Pebble</option><option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="quick-rfq-field">
+              <label for="qrfq-capacity">Target Capacity</label>
+              <input id="qrfq-capacity" name="capacity" type="text" placeholder="e.g. 150 TPH / 200 TPD" />
+            </div>
+            <div class="quick-rfq-field">
+              <label for="qrfq-country">Project Country / Port</label>
+              <input id="qrfq-country" name="country" type="text" placeholder="e.g. Chile / Callao Port" />
+            </div>
+            <div class="quick-rfq-field quick-rfq-field-full">
+              <label for="qrfq-contact">Your Email or WhatsApp <span class="quick-rfq-req">*</span></label>
+              <input id="qrfq-contact" name="contact" type="text" required placeholder="name@company.com or +1 555..." />
+            </div>
+            <div class="quick-rfq-field quick-rfq-field-full">
+              <label for="qrfq-notes">Optional Notes</label>
+              <textarea id="qrfq-notes" name="notes" rows="2" placeholder="Max feed size (mm), target output sizes, voltage/frequency, or site notes..."></textarea>
+            </div>
+          </div>
+          <div class="quick-rfq-actions">
+            <button type="submit" class="btn btn-wa quick-rfq-btn" data-rfq-action="whatsapp">Send via WhatsApp</button>
+            <button type="button" class="btn btn-primary quick-rfq-btn" data-rfq-action="email">Send via Email</button>
+            <button type="button" class="btn btn-outline-dark quick-rfq-btn" data-rfq-action="copy">Copy RFQ Summary</button>
+          </div>
+          <div class="quick-rfq-status" role="status" aria-live="polite"></div>
+        </form>
       </section>
       <section class="seo-card">
         <h2>Complete Plant Lines Using R-Series Raymond Roller Mill</h2>
@@ -289,5 +352,6 @@
     </div>
   </footer>
   <script defer src="../analytics.js?v=1229a"></script>
+  <script defer src="../quick-rfq.js?v=1229a"></script>
 </body>
 </html>
