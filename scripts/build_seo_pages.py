@@ -170,9 +170,11 @@ def common_styles_inline():
     .quick-rfq-field textarea{resize:vertical;min-height:68px;}
     .quick-rfq-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center;}
     .quick-rfq-btn{cursor:pointer;border-radius:8px;font-weight:700;font-size:14px;padding:11px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;}
+    .quick-rfq-btn:disabled{opacity:.68;cursor:wait;}
     .btn-outline-dark{background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;}
     .btn-outline-dark:hover{background:#f8fafc;border-color:#0f172a;color:#0f172a;}
     .quick-rfq-status{margin-top:12px;font-size:13.5px;font-weight:600;min-height:20px;line-height:1.5;}
+    .quick-rfq-status.is-sending{color:#1d4ed8;}
     .quick-rfq-status.is-error{color:#b91c1c;}
     .quick-rfq-status.is-ok{color:#15803d;}
     @media (max-width:860px){.seo-hero-grid{grid-template-columns:1fr;}}
@@ -265,8 +267,8 @@ def page_footer(prefix="../"):
       </div>
     </div>
   </footer>
-  <script defer src="{prefix}analytics.js?v=1229a"></script>
-  <script defer src="{prefix}quick-rfq.js?v=1229a"></script>"""
+  <script defer src="{prefix}analytics.js?v=1230a"></script>
+  <script defer src="{prefix}quick-rfq.js?v=1230a"></script>"""
 
 
 def quick_rfq_block(lang="en", item_name="", page_type="seo_landing"):
@@ -287,9 +289,10 @@ def quick_rfq_block(lang="en", item_name="", page_type="seo_landing"):
             "contact_ph": "name@company.com or +1 555...",
             "notes_lbl": "Optional Notes",
             "notes_ph": "Max feed size (mm), target output sizes, voltage/frequency, or site notes...",
-            "btn_wa": "Send via WhatsApp",
-            "btn_email": "Send via Email",
-            "btn_copy": "Copy RFQ Summary",
+            "btn_direct": "Send Direct Enquiry",
+            "btn_wa": "WhatsApp",
+            "btn_email": "Email",
+            "btn_copy": "Copy RFQ",
         },
         "ru": {
             "heading": "Быстрый запрос расчёта и КП",
@@ -307,9 +310,10 @@ def quick_rfq_block(lang="en", item_name="", page_type="seo_landing"):
             "contact_ph": "name@company.com или +7...",
             "notes_lbl": "Примечания (необязательно)",
             "notes_ph": "Макс. крупность питания (мм), требуемые фракции, напряжение или особенности площадки...",
-            "btn_wa": "Отправить в WhatsApp",
-            "btn_email": "Отправить на Email",
-            "btn_copy": "Копировать заявку",
+            "btn_direct": "Отправить заявку",
+            "btn_wa": "WhatsApp",
+            "btn_email": "Email",
+            "btn_copy": "Копировать",
         },
         "es": {
             "heading": "Solicitud Rápida de Cotización",
@@ -327,9 +331,10 @@ def quick_rfq_block(lang="en", item_name="", page_type="seo_landing"):
             "contact_ph": "nombre@empresa.com o +51...",
             "notes_lbl": "Notas Opcionales",
             "notes_ph": "Tamaño máx. de alimentación (mm), granulometría requerida, voltaje o detalles del sitio...",
-            "btn_wa": "Enviar por WhatsApp",
-            "btn_email": "Enviar por Email",
-            "btn_copy": "Copiar Resumen RFQ",
+            "btn_direct": "Enviar Solicitud",
+            "btn_wa": "WhatsApp",
+            "btn_email": "Email",
+            "btn_copy": "Copiar RFQ",
         },
     }[lang]
     mat_options = [f'<option value="">{esc(cfg["mat_opt0"])}</option>'] + [
@@ -370,8 +375,9 @@ def quick_rfq_block(lang="en", item_name="", page_type="seo_landing"):
             </div>
           </div>
           <div class="quick-rfq-actions">
-            <button type="submit" class="btn btn-wa quick-rfq-btn" data-rfq-action="whatsapp">{esc(cfg["btn_wa"])}</button>
-            <button type="button" class="btn btn-primary quick-rfq-btn" data-rfq-action="email">{esc(cfg["btn_email"])}</button>
+            <button type="submit" class="btn btn-primary quick-rfq-btn" data-rfq-action="direct">{esc(cfg["btn_direct"])}</button>
+            <button type="button" class="btn btn-wa quick-rfq-btn" data-rfq-action="whatsapp">{esc(cfg["btn_wa"])}</button>
+            <button type="button" class="btn btn-outline-dark quick-rfq-btn" data-rfq-action="email">{esc(cfg["btn_email"])}</button>
             <button type="button" class="btn btn-outline-dark quick-rfq-btn" data-rfq-action="copy">{esc(cfg["btn_copy"])}</button>
           </div>
           <div class="quick-rfq-status" role="status" aria-live="polite"></div>
@@ -593,7 +599,7 @@ def build_equipment_pages(data):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1229a" />
+  <link rel="stylesheet" href="../styles.css?v=1230a" />
   {common_styles_inline()}
   {jsonld_script(jsonld)}
 </head>
@@ -773,7 +779,7 @@ def build_solution_pages(data):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1229a" />
+  <link rel="stylesheet" href="../styles.css?v=1230a" />
   {common_styles_inline()}
   {jsonld_script(jsonld)}
 </head>
@@ -915,7 +921,7 @@ def build_lang_hub(data, lang):
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1229a" />
+  <link rel="stylesheet" href="../styles.css?v=1230a" />
   {common_styles_inline()}
   {jsonld_script(jsonld)}
 </head>

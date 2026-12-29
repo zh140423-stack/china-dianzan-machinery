@@ -124,6 +124,9 @@ window.DIANZAN_DATA = {
       "rfqSendEmail": "Open in Email Client",
       "rfqCopy": "Copy RFQ Text",
       "rfqCopied": "RFQ copied to clipboard!",
+      "rfqDirectSending": "Sending your inquiry directly to sales@dianzanmachinery.com...",
+      "rfqDirectSent": "Inquiry sent directly to sales@dianzanmachinery.com. Our engineering team will review your project details and reply soon.",
+      "rfqDirectFallback": "Direct online delivery could not be completed right now. Please click WhatsApp, Email, or Copy below to send your prepared inquiry immediately.",
       "productsPageTitle": "Mining & Aggregate Equipment",
       "productsPageSub": "6 series and 44 product entries. Search by model or material. Images and data are indicative. Confirm specifications before ordering.",
       "filterAll": "All 6 Series",
@@ -365,6 +368,9 @@ window.DIANZAN_DATA = {
       "rfqSendEmail": "Открыть в почте",
       "rfqCopy": "Скопировать текст",
       "rfqCopied": "Текст запроса скопирован!",
+      "rfqDirectSending": "Отправка заявки напрямую на sales@dianzanmachinery.com...",
+      "rfqDirectSent": "Заявка успешно отправлена на sales@dianzanmachinery.com. Наши инженеры рассмотрят параметры проекта и свяжутся с вами.",
+      "rfqDirectFallback": "Не удалось выполнить прямую онлайн-отправку. Нажмите WhatsApp, Почта или Копировать ниже, чтобы сразу отправить готовый запрос.",
       "productsPageTitle": "Горное и дробильное оборудование",
       "productsPageSub": "6 серий и 42 позиции. Поиск по модели или сырью. Изображения и данные ориентировочные. Сверьте спецификацию до заказа.",
       "filterAll": "Все 6 серий",
@@ -606,6 +612,9 @@ window.DIANZAN_DATA = {
       "rfqSendEmail": "Abrir Correo",
       "rfqCopy": "Copiar Texto",
       "rfqCopied": "¡Solicitud copiada!",
+      "rfqDirectSending": "Enviando su solicitud directamente a sales@dianzanmachinery.com...",
+      "rfqDirectSent": "Solicitud enviada directamente a sales@dianzanmachinery.com. Nuestro equipo de ingeniería revisará su proyecto y responderá pronto.",
+      "rfqDirectFallback": "No se pudo completar el envío en línea en este momento. Use los botones de WhatsApp, Correo o Copiar abajo para enviar su solicitud de inmediato.",
       "productsPageTitle": "Equipos para minería y áridos",
       "productsPageSub": "6 series y 42 fichas. Busque por modelo o material. Imágenes y datos orientativos. Confirme la ficha antes de pedir.",
       "filterAll": "Todas las 6 Series",
@@ -847,6 +856,9 @@ window.DIANZAN_DATA = {
       "rfqSendEmail": "调用邮箱发送",
       "rfqCopy": "复制询价内容",
       "rfqCopied": "询价内容已复制！",
+      "rfqDirectSending": "正在将询价单直接发送至 sales@dianzanmachinery.com...",
+      "rfqDirectSent": "询价单已直接发送至 sales@dianzanmachinery.com，工程团队审核项目参数后将尽快与您联系。",
+      "rfqDirectFallback": "当前在线直发暂未成功，请点击下方 WhatsApp、邮箱或复制按钮立即发送已生成的询价单。",
       "productsPageTitle": "矿山与砂石设备目录",
       "productsPageSub": "6 大系列，44 个产品条目。可搜型号或物料。图片为设备示意，参数供初选，供货以技术协议为准。",
       "filterAll": "全部 6 大系列",
@@ -3720,7 +3732,7 @@ window.DIANZAN_DATA = {
     },
     {
       "id": "sand",
-      "image": "assets/products/vsi-sand-maker.jpg",
+      "image": "assets/products/vsi-sand-maker.webp",
       "title": {
         "en": "Manufactured Sand (M-Sand)",
         "ru": "Искусственный песок (M-Sand)",
@@ -3737,7 +3749,7 @@ window.DIANZAN_DATA = {
     },
     {
       "id": "mining",
-      "image": "assets/products/plant-mineral-processing.jpg",
+      "image": "assets/products/sim-plant-mineral.webp",
       "title": {
         "en": "Metallic Ore Beneficiation",
         "ru": "Обогащение металлических руд",
@@ -3754,7 +3766,7 @@ window.DIANZAN_DATA = {
     },
     {
       "id": "powder",
-      "image": "assets/products/mtw.jpg",
+      "image": "assets/products/mtw.webp",
       "title": {
         "zh": "石灰石工业制粉线",
         "en": "Limestone Powder Plant",
@@ -5042,7 +5054,7 @@ window.DIANZAN_DATA = {
         "zh": "日处理 100 吨岩金矿重选线"
       },
       "specs": "MQG-1500×3000 + FG-12 + STLB",
-      "image": "assets/products/centrifugal-gold.jpg",
+      "image": "assets/products/centrifugal-gold.webp",
       "line": "gold-100"
     },
     {
@@ -5059,7 +5071,7 @@ window.DIANZAN_DATA = {
         "zh": "时产 150 吨轮胎式移动破碎筛分站"
       },
       "specs": "DZ-TW200",
-      "image": "assets/products/tire-mobile.jpg",
+      "image": "assets/products/tire-mobile.webp",
       "line": "mobile-150"
     },
     {
@@ -5076,7 +5088,7 @@ window.DIANZAN_DATA = {
         "zh": "日处理 300 吨硫化铜矿浮选线"
       },
       "specs": "MQG-2400×3600 + SF-4 + NZS",
-      "image": "assets/products/flotation-machine.jpg",
+      "image": "assets/products/flotation-machine.webp",
       "line": "copper-300"
     }
   ],

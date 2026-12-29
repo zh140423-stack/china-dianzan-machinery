@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1229a" />
+  <link rel="stylesheet" href="../styles.css?v=1230a" />
   <style>
     .seo-wrap{padding:44px 0 76px;}
     .seo-crumb{font-size:13px;color:#64748b;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -73,9 +73,11 @@
     .quick-rfq-field textarea{resize:vertical;min-height:68px;}
     .quick-rfq-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center;}
     .quick-rfq-btn{cursor:pointer;border-radius:8px;font-weight:700;font-size:14px;padding:11px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;}
+    .quick-rfq-btn:disabled{opacity:.68;cursor:wait;}
     .btn-outline-dark{background:#ffffff;color:#0f172a;border:1.5px solid #cbd5e1;}
     .btn-outline-dark:hover{background:#f8fafc;border-color:#0f172a;color:#0f172a;}
     .quick-rfq-status{margin-top:12px;font-size:13.5px;font-weight:600;min-height:20px;line-height:1.5;}
+    .quick-rfq-status.is-sending{color:#1d4ed8;}
     .quick-rfq-status.is-error{color:#b91c1c;}
     .quick-rfq-status.is-ok{color:#15803d;}
     @media (max-width:860px){.seo-hero-grid{grid-template-columns:1fr;}}
@@ -254,9 +256,10 @@
             </div>
           </div>
           <div class="quick-rfq-actions">
-            <button type="submit" class="btn btn-wa quick-rfq-btn" data-rfq-action="whatsapp">Send via WhatsApp</button>
-            <button type="button" class="btn btn-primary quick-rfq-btn" data-rfq-action="email">Send via Email</button>
-            <button type="button" class="btn btn-outline-dark quick-rfq-btn" data-rfq-action="copy">Copy RFQ Summary</button>
+            <button type="submit" class="btn btn-primary quick-rfq-btn" data-rfq-action="direct">Send Direct Enquiry</button>
+            <button type="button" class="btn btn-wa quick-rfq-btn" data-rfq-action="whatsapp">WhatsApp</button>
+            <button type="button" class="btn btn-outline-dark quick-rfq-btn" data-rfq-action="email">Email</button>
+            <button type="button" class="btn btn-outline-dark quick-rfq-btn" data-rfq-action="copy">Copy RFQ</button>
           </div>
           <div class="quick-rfq-status" role="status" aria-live="polite"></div>
         </form>
@@ -318,7 +321,7 @@
       </div>
     </div>
   </footer>
-  <script defer src="../analytics.js?v=1229a"></script>
-  <script defer src="../quick-rfq.js?v=1229a"></script>
+  <script defer src="../analytics.js?v=1230a"></script>
+  <script defer src="../quick-rfq.js?v=1230a"></script>
 </body>
 </html>

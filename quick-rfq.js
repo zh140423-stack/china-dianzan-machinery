@@ -2,8 +2,8 @@
    DIANZAN Machinery — Inline Quick RFQ Form Handler
    - Standalone, zero external dependencies.
    - Binds .quick-rfq-form across equipment, solution, language hub, and catalog pages.
-   - Instant zero-lost-lead actions: WhatsApp, Email, Clipboard Copy.
-   - Optional dormant Web3Forms hook (stays inactive when access key is empty).
+   - Supports direct online Web3Forms submission (via window.dzMachinerySubmitRfq)
+     plus instant zero-lost-lead WhatsApp, Email, and Clipboard Copy actions.
    ========================================================================== */
 
 (function () {
@@ -14,6 +14,7 @@
 
   window.DZ_MACHINERY_FORM_CONFIG = Object.assign(
     {
+      web3formsEndpoint: "https://api.web3forms.com/submit",
       web3formsAccessKey: ""
     },
     window.DZ_MACHINERY_FORM_CONFIG || {}
@@ -22,6 +23,10 @@
   const I18N = {
     en: {
       needContact: "Please enter your Email or WhatsApp so our engineering team can reply.",
+      sendingBtn: "Sending...",
+      sendingStatus: "Sending your enquiry directly to sales@dianzanmachinery.com...",
+      directSent: "Enquiry sent directly to sales@dianzanmachinery.com. Our engineering team will review your parameters and reply soon.",
+      directFailed: "Online delivery could not be completed right now. Please click WhatsApp, Email, or Copy RFQ beside this button so your enquiry is sent immediately.",
       waOpened: "WhatsApp inquiry opened. If it did not open automatically, click again or use Email / Copy.",
       emailOpened: "Email draft opened in your mail client. You can also copy the RFQ summary below.",
       copied: "Copied! Paste this RFQ summary into WhatsApp, Email, or WeChat.",
@@ -39,6 +44,10 @@
     },
     ru: {
       needContact: "Укажите ваш Email или WhatsApp, чтобы инженеры могли отправить расчёт.",
+      sendingBtn: "Отправка...",
+      sendingStatus: "Отправляем заявку напрямую на sales@dianzanmachinery.com...",
+      directSent: "Заявка успешно отправлена на sales@dianzanmachinery.com. Наши инженеры изучат параметры и свяжутся с вами.",
+      directFailed: "Не удалось выполнить прямую отправку. Нажмите WhatsApp, Email или Копировать рядом, чтобы сразу отправить готовую заявку.",
       waOpened: "Окно WhatsApp открыто. Если переход не сработал, нажмите ещё раз или используйте Email / Копировать.",
       emailOpened: "Черновик письма открыт в почтовом клиенте. Вы также можете скопировать текст заявки.",
       copied: "Скопировано! Вставьте заявку в WhatsApp, Email или WeChat.",
@@ -56,6 +65,10 @@
     },
     es: {
       needContact: "Ingrese su Email o WhatsApp para que nuestro equipo de ingeniería responda.",
+      sendingBtn: "Enviando...",
+      sendingStatus: "Enviando su solicitud directamente a sales@dianzanmachinery.com...",
+      directSent: "Solicitud enviada directamente a sales@dianzanmachinery.com. Nuestro equipo de ingeniería revisará su proyecto y responderá pronto.",
+      directFailed: "No se pudo completar el envío en línea. Haga clic en WhatsApp, Email o Copiar RFQ al lado para enviar su solicitud de inmediato.",
       waOpened: "Se abrió WhatsApp. Si no se abrió automáticamente, haga clic de nuevo o use Email / Copiar.",
       emailOpened: "Borrador de correo abierto. También puede copiar el resumen de cotización.",
       copied: "¡Copiado! Pegue este resumen en WhatsApp, Email o WeChat.",
@@ -92,18 +105,29 @@
     return "seo_landing";
   }
 
+  function hasDirectKey() {
+    const cfg = window.DZ_MACHINERY_FORM_CONFIG || {};
+    return (
+      typeof cfg.web3formsAccessKey === "string" &&
+      cfg.web3formsAccessKey.trim().length > 0 &&
+      typeof window.dzMachinerySubmitRfq === "function"
+    );
+  }
+
   function val(form, name) {
     const el = form.elements[name];
     return el ? String(el.value || "").trim() : "";
   }
 
-  function setStatus(form, message, isError) {
+  function setStatus(form, message, state) {
     const box = form.querySelector(".quick-rfq-status");
     if (!box) return;
     box.textContent = message;
-    box.classList.remove("is-error", "is-ok");
+    box.classList.remove("is-error", "is-ok", "is-sending");
     if (message) {
-      box.classList.add(isError ? "is-error" : "is-ok");
+      if (state === "error") box.classList.add("is-error");
+      else if (state === "sending") box.classList.add("is-sending");
+      else box.classList.add("is-ok");
     }
   }
 
@@ -139,7 +163,7 @@
     const contactEl = form.elements["contact"];
     const contactVal = contactEl ? String(contactEl.value || "").trim() : "";
     if (!contactVal) {
-      setStatus(form, t.needContact, true);
+      setStatus(form, t.needContact, "error");
       if (contactEl) {
         contactEl.classList.add("is-invalid");
         contactEl.focus();
@@ -158,35 +182,6 @@
         channel: channel,
         page_type: pageType
       });
-    }
-  }
-
-  function maybeSubmitDormantHook(data, summary, channel) {
-    const cfg = window.DZ_MACHINERY_FORM_CONFIG || {};
-    const key = typeof cfg.web3formsAccessKey === "string" ? cfg.web3formsAccessKey.trim() : "";
-    if (!key) return;
-    try {
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: key,
-          subject: `DIANZAN Machinery Quick RFQ — ${data.item}`,
-          from_name: "DIANZAN Machinery Website",
-          channel: channel,
-          equipment: data.item,
-          material: data.material,
-          capacity: data.capacity,
-          country: data.country,
-          contact: data.contact,
-          notes: data.notes,
-          message: summary
-        })
-      }).catch(function () {
-        // Silent fallback: primary WhatsApp/Email action already completed
-      });
-    } catch (_) {
-      // Ignore network errors
     }
   }
 
@@ -234,7 +229,7 @@
           contactEl.classList.remove("is-invalid");
           const box = form.querySelector(".quick-rfq-status");
           if (box && box.classList.contains("is-error")) {
-            setStatus(form, "", false);
+            setStatus(form, "", "ok");
           }
         }
       });
@@ -246,9 +241,8 @@
       const summary = buildSummary(data, t);
       const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(summary)}`;
       fireTrack("rfq_whatsapp_send", "whatsapp", pageType);
-      maybeSubmitDormantHook(data, summary, "whatsapp");
       window.open(waUrl, "_blank", "noopener,noreferrer");
-      setStatus(form, t.waOpened, false);
+      setStatus(form, t.waOpened, "ok");
     }
 
     function handleEmail() {
@@ -258,9 +252,8 @@
       const subject = `${t.subjectPrefix} - ${data.item}`;
       const mailtoUrl = `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary)}`;
       fireTrack("rfq_email_send", "email", pageType);
-      maybeSubmitDormantHook(data, summary, "email");
       window.location.href = mailtoUrl;
-      setStatus(form, t.emailOpened, false);
+      setStatus(form, t.emailOpened, "ok");
     }
 
     function handleCopy(btn) {
@@ -270,7 +263,7 @@
       fireTrack("rfq_copy", "copy", pageType);
       copyText(summary)
         .then(function () {
-          setStatus(form, t.copied, false);
+          setStatus(form, t.copied, "ok");
           if (btn) {
             const orig = btn.dataset.origLabel || btn.textContent;
             btn.dataset.origLabel = orig;
@@ -281,14 +274,68 @@
           }
         })
         .catch(function () {
-          setStatus(form, t.copyFailed, true);
+          setStatus(form, t.copyFailed, "error");
+        });
+    }
+
+    function handleDirectSubmit() {
+      if (!validateContact(form, t)) return;
+      if (!hasDirectKey()) {
+        handleWhatsApp();
+        return;
+      }
+
+      const data = collectData(form);
+      const summary = buildSummary(data, t);
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const origLabel = submitBtn ? submitBtn.dataset.origLabel || submitBtn.textContent : "";
+
+      if (submitBtn) {
+        submitBtn.dataset.origLabel = origLabel;
+        submitBtn.disabled = true;
+        submitBtn.textContent = t.sendingBtn;
+      }
+      setStatus(form, t.sendingStatus, "sending");
+
+      window
+        .dzMachinerySubmitRfq({
+          subject: `${t.subjectPrefix} - ${data.item}`,
+          equipment: data.item,
+          material: data.material,
+          capacity: data.capacity,
+          country: data.country,
+          contact: data.contact,
+          notes: data.notes,
+          page_url: data.pageUrl,
+          pageType: pageType,
+          channel: "web3forms",
+          message: summary
+        })
+        .then(function () {
+          setStatus(form, t.directSent, "ok");
+        })
+        .catch(function () {
+          setStatus(form, t.directFailed, "error");
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = origLabel;
+          }
         });
     }
 
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
-      handleWhatsApp();
+      handleDirectSubmit();
     });
+
+    const waBtn = form.querySelector('[data-rfq-action="whatsapp"]');
+    if (waBtn && waBtn.type !== "submit") {
+      waBtn.addEventListener("click", function () {
+        handleWhatsApp();
+      });
+    }
 
     const emailBtn = form.querySelector('[data-rfq-action="email"]');
     if (emailBtn) {

@@ -1604,6 +1604,33 @@ button, input, select, textarea {
   margin: 0 0 10px;
 }
 
+.rfq-direct-status {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.rfq-direct-status.is-sending {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+}
+
+.rfq-direct-status.is-ok {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+}
+
+.rfq-direct-status.is-error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
 .rfq-preview-text {
   font-family: var(--font-mono);
   font-size: 12.5px;
@@ -3881,6 +3908,11 @@ button, input, select, textarea {
   white-space: nowrap;
 }
 
+.quick-rfq-btn:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+
 .btn-outline-dark {
   background: #ffffff;
   color: var(--ink-primary);
@@ -3899,6 +3931,10 @@ button, input, select, textarea {
   font-weight: 600;
   min-height: 20px;
   line-height: 1.5;
+}
+
+.quick-rfq-status.is-sending {
+  color: #1d4ed8;
 }
 
 .quick-rfq-status.is-error {

@@ -205,6 +205,108 @@
 
   window.dzMachineryTrack = track;
 
+  window.DZ_MACHINERY_FORM_CONFIG = Object.assign(
+    {
+      web3formsEndpoint: "https://api.web3forms.com/submit",
+      web3formsAccessKey: "3629f83d-63a4-4190-9717-d94a12e46432"
+    },
+    window.DZ_MACHINERY_FORM_CONFIG || {}
+  );
+
+  window.dzMachinerySubmitRfq = async function (payload) {
+    const cfg = window.DZ_MACHINERY_FORM_CONFIG || {};
+    const accessKey =
+      typeof cfg.web3formsAccessKey === "string" ? cfg.web3formsAccessKey.trim() : "";
+    if (!accessKey) {
+      throw new Error("Web3Forms access key is not configured.");
+    }
+
+    const endpoint =
+      typeof cfg.web3formsEndpoint === "string" && cfg.web3formsEndpoint.trim()
+        ? cfg.web3formsEndpoint.trim()
+        : "https://api.web3forms.com/submit";
+
+    const data = payload && typeof payload === "object" ? payload : {};
+    const pageType =
+      data.pageType ||
+      data.page_type ||
+      document.documentElement.getAttribute("data-page") ||
+      "seo_landing";
+
+    const body = {
+      access_key: accessKey,
+      subject:
+        data.subject ||
+        `DIANZAN Machinery RFQ — ${data.equipment || data.item || "Equipment Inquiry"}`,
+      from_name: "DIANZAN Machinery Website"
+    };
+
+    const fields = [
+      "equipment",
+      "plant_type",
+      "material",
+      "capacity",
+      "feed_size",
+      "output_sizes",
+      "country",
+      "name",
+      "contact",
+      "notes",
+      "page_url",
+      "channel",
+      "message"
+    ];
+    for (let i = 0; i < fields.length; i += 1) {
+      const k = fields[i];
+      if (data[k] !== undefined && data[k] !== null && String(data[k]).trim() !== "") {
+        body[k] = String(data[k]).trim();
+      }
+    }
+    body.page_type = String(pageType);
+
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId = controller
+      ? window.setTimeout(function () {
+          controller.abort();
+        }, 15000)
+      : null;
+
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(body),
+        signal: controller ? controller.signal : undefined
+      });
+
+      let json = null;
+      try {
+        json = await res.json();
+      } catch (_) {
+        json = null;
+      }
+
+      if (!res.ok || !json || json.success !== true) {
+        const msg = (json && json.message) || `Submission failed (HTTP ${res.status})`;
+        throw new Error(msg);
+      }
+
+      track("rfq_direct_submit", {
+        channel: "web3forms",
+        page_type: pageType
+      });
+
+      return json;
+    } finally {
+      if (timeoutId !== null) {
+        window.clearTimeout(timeoutId);
+      }
+    }
+  };
+
   document.addEventListener("DOMContentLoaded", function () {
     track("page_view", {
       page_type: document.documentElement.getAttribute("data-page") || "seo_landing"

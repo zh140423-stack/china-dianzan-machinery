@@ -668,6 +668,12 @@
   function clearPreview() {
     field("ResultBox")?.classList.remove("show");
     if (field("PreviewText")) field("PreviewText").textContent = "";
+    const directStatus = field("DirectStatus");
+    if (directStatus) {
+      directStatus.hidden = true;
+      directStatus.textContent = "";
+      directStatus.classList.remove("is-sending", "is-ok", "is-error");
+    }
     for (const key of ["WaBtn", "EmailBtn"]) field(key)?.removeAttribute("href");
   }
 
@@ -781,6 +787,7 @@
       const waBtn = document.getElementById("rfqWaBtn");
       const emailBtn = document.getElementById("rfqEmailBtn");
       const copyBtn = document.getElementById("rfqCopyBtn");
+      const directStatus = document.getElementById("rfqDirectStatus");
 
       preview.textContent = summary;
       waBtn.href = `${DATA.SITE_CONFIG.whatsappUrl}?text=${encodeURIComponent(summary)}`;
@@ -796,6 +803,61 @@
           });
         }
       };
+
+      const formCfg = window.DZ_MACHINERY_FORM_CONFIG || {};
+      const hasWeb3Key =
+        typeof formCfg.web3formsAccessKey === "string" &&
+        formCfg.web3formsAccessKey.trim().length > 0 &&
+        typeof window.dzMachinerySubmitRfq === "function";
+
+      if (hasWeb3Key) {
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        if (directStatus) {
+          directStatus.hidden = false;
+          directStatus.className = "rfq-direct-status is-sending";
+          directStatus.textContent = t("rfqDirectSending");
+        }
+        window
+          .dzMachinerySubmitRfq({
+            subject: `Equipment RFQ - ${capacity} ${material}`,
+            equipment: field("Selected").value.trim() || plantType,
+            plant_type: plantType,
+            material,
+            capacity,
+            feed_size: feedSize,
+            output_sizes: output,
+            country,
+            name,
+            contact,
+            notes,
+            page_url: window.location.href.split("#")[0],
+            pageType: PAGE,
+            channel: "web3forms",
+            message: summary
+          })
+          .then(() => {
+            if (directStatus) {
+              directStatus.hidden = false;
+              directStatus.className = "rfq-direct-status is-ok";
+              directStatus.textContent = t("rfqDirectSent");
+            }
+          })
+          .catch(() => {
+            if (directStatus) {
+              directStatus.hidden = false;
+              directStatus.className = "rfq-direct-status is-error";
+              directStatus.textContent = t("rfqDirectFallback");
+            }
+          })
+          .finally(() => {
+            if (submitBtn) submitBtn.disabled = false;
+          });
+      } else if (directStatus) {
+        directStatus.hidden = true;
+        directStatus.textContent = "";
+        directStatus.className = "rfq-direct-status";
+      }
     });
   }
 
