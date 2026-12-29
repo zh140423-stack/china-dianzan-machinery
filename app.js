@@ -92,6 +92,7 @@
       renderHeroText();
       renderHeroSeriesPanel();
       renderKpiStrip();
+      renderScrollDiscovery();
       renderHomeProducts();
       renderApplications();
       renderSolutionsGrid("homeSolutionsGrid", DATA.PLANT_SOLUTIONS.slice(0, 4));
@@ -135,11 +136,12 @@
     }
   }
 
-  /* ---- Hero Carousel (Home) ---- */
+  /* ---- Hero Header & Optional Legacy Carousel (Home) ---- */
   function renderHeroText() {
     const slides = t("heroSlides");
     if (!Array.isArray(slides) || !slides.length) return;
-    const s = slides[currentSlide % slides.length];
+    const isLegacyCarousel = Boolean(document.getElementById("hero"));
+    const s = slides[isLegacyCarousel ? (currentSlide % slides.length) : 0];
     const eyebrow = document.getElementById("heroEyebrow");
     const title = document.getElementById("heroTitle");
     const sub = document.getElementById("heroSubtitle");
@@ -151,20 +153,31 @@
     if (sub) sub.textContent = s.subtitle;
     if (cta1) {
       cta1.textContent = s.ctaPrimary;
-      cta1.setAttribute("href", currentSlide === 1 ? "solutions.html" : currentSlide === 2 ? "products.html#mineral" : "products.html");
+      if (isLegacyCarousel) {
+        cta1.setAttribute("href", currentSlide === 1 ? "solutions.html" : currentSlide === 2 ? "products.html#mineral" : "products.html");
+      } else {
+        cta1.setAttribute("href", "#products-hub");
+      }
     }
-    if (cta2) cta2.textContent = s.ctaSecondary;
+    if (cta2) {
+      cta2.textContent = s.ctaSecondary;
+      cta2.setAttribute("href", "#rfq");
+    }
 
-    document.querySelectorAll(".hero-bg-layer").forEach((layer, idx) => {
-      layer.classList.toggle("active", idx === currentSlide);
-    });
-    document.querySelectorAll(".hero-dot").forEach((dot, idx) => {
-      dot.classList.toggle("active", idx === currentSlide);
-    });
+    if (isLegacyCarousel) {
+      document.querySelectorAll(".hero-bg-layer").forEach((layer, idx) => {
+        layer.classList.toggle("active", idx === currentSlide);
+      });
+      document.querySelectorAll(".hero-dot").forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentSlide);
+      });
+    }
   }
 
   function startHeroCarousel() {
     if (PAGE !== "home") return;
+    const heroEl = document.getElementById("hero");
+    if (!heroEl) return;
     const dots = document.querySelectorAll(".hero-dot");
     dots.forEach((dot) => {
       dot.addEventListener("click", () => {
@@ -173,11 +186,8 @@
         resetSlideTimer();
       });
     });
-    const heroEl = document.getElementById("hero");
-    if (heroEl) {
-      heroEl.addEventListener("mouseenter", () => clearInterval(slideTimer));
-      heroEl.addEventListener("mouseleave", resetSlideTimer);
-    }
+    heroEl.addEventListener("mouseenter", () => clearInterval(slideTimer));
+    heroEl.addEventListener("mouseleave", resetSlideTimer);
     resetSlideTimer();
   }
 
@@ -207,12 +217,75 @@
     const strip = document.getElementById("kpiStrip");
     if (!strip) return;
     const stats = t("stats") || [];
-    strip.innerHTML = stats.map((st) => `
-      <div class="kpi-cell">
-        <div class="kpi-val">${esc(st.value)}</div>
+    const targets = ["#products-hub", "#products-hub", "#solutions-preview", "#applications"];
+    strip.innerHTML = stats.map((st, idx) => `
+      <a href="${targets[idx] || "#products-hub"}" class="kpi-cell kpi-cell-link">
+        <div class="kpi-val" data-kpi-val="${esc(st.value)}">${esc(st.value)}</div>
         <div class="kpi-label">${esc(st.label)}</div>
-      </div>
+        <span class="kpi-jump-arrow" aria-hidden="true">↓</span>
+      </a>
     `).join("");
+  }
+
+  function renderScrollDiscovery() {
+    const bar = document.getElementById("scrollDiscoveryBar");
+    if (!bar) return;
+    const copy = {
+      en: {
+        lead: "Explore below",
+        items: [
+          { href: "#products-hub", label: "6 Equipment Series" },
+          { href: "#applications", label: "4 Applications" },
+          { href: "#solutions-preview", label: "12 Plant Flowsheets" },
+          { href: "#rfq", label: "Direct RFQ" }
+        ]
+      },
+      ru: {
+        lead: "Смотрите ниже",
+        items: [
+          { href: "#products-hub", label: "6 серий машин" },
+          { href: "#applications", label: "4 направления" },
+          { href: "#solutions-preview", label: "12 схем линий" },
+          { href: "#rfq", label: "Запрос КП" }
+        ]
+      },
+      es: {
+        lead: "Explore abajo",
+        items: [
+          { href: "#products-hub", label: "6 Series de Equipos" },
+          { href: "#applications", label: "4 Aplicaciones" },
+          { href: "#solutions-preview", label: "12 Diagramas" },
+          { href: "#rfq", label: "Cotización Directa" }
+        ]
+      },
+      zh: {
+        lead: "向下继续浏览",
+        items: [
+          { href: "#products-hub", label: "六大设备系列" },
+          { href: "#applications", label: "四大应用场景" },
+          { href: "#solutions-preview", label: "12 套整线工艺" },
+          { href: "#rfq", label: "直接获取报价" }
+        ]
+      }
+    }[currentLang] || {
+      lead: "Explore below",
+      items: [
+        { href: "#products-hub", label: "6 Equipment Series" },
+        { href: "#applications", label: "4 Applications" },
+        { href: "#solutions-preview", label: "12 Plant Flowsheets" },
+        { href: "#rfq", label: "Direct RFQ" }
+      ]
+    };
+
+    bar.innerHTML = `
+      <span class="scroll-discovery-lead">
+        <span class="scroll-cue-chevron" aria-hidden="true">↓</span>
+        <span>${esc(copy.lead)}</span>
+      </span>
+      <div class="scroll-discovery-links">
+        ${copy.items.map((item) => `<a href="${item.href}" class="scroll-jump-pill">${esc(item.label)}</a>`).join("")}
+      </div>
+    `;
   }
 
   /* ---- Product Card Template ---- */
@@ -307,17 +380,30 @@
   function renderApplications() {
     const grid = document.getElementById("appsGrid");
     if (!grid) return;
-    grid.innerHTML = DATA.APPLICATIONS.map((app, idx) => `
-      <a href="${app.link}" class="app-card">
+    const lineMap = ["granite", "sand", "mineral", "limestone"];
+    const jumpLabel = {
+      en: "3D View ↑",
+      ru: "3D схема ↑",
+      es: "Vista 3D ↑",
+      zh: "3D 实景演示 ↑"
+    }[currentLang] || "3D View ↑";
+    grid.innerHTML = DATA.APPLICATIONS.map((app, idx) => {
+      const targetLine = lineMap[idx] || "granite";
+      return `
+      <article class="app-card">
         <span class="app-index">APP / 0${idx + 1}</span>
         <img src="${app.image}" alt="${esc(loc(app.title))}" loading="lazy" />
         <div class="app-card-content">
-          <h3 class="app-title">${esc(loc(app.title))}</h3>
+          <h3 class="app-title"><a href="${app.link}">${esc(loc(app.title))}</a></h3>
           <p class="app-desc">${esc(loc(app.desc))}</p>
-          <span class="app-link-arrow">${esc(t("linePick"))} →</span>
+          <div class="app-card-actions">
+            <a href="${app.link}" class="app-link-arrow">${esc(t("linePick"))} →</a>
+            <button type="button" class="app-3d-btn" data-jump-3d="${targetLine}">${esc(jumpLabel)}</button>
+          </div>
         </div>
-      </a>
-    `).join("");
+      </article>
+      `;
+    }).join("");
   }
 
   function renderSolutionsGrid(containerId, list) {
@@ -747,6 +833,11 @@
       const prefillSol = e.target.closest("[data-prefill-solution]");
       if (prefillSol) {
         prefillAndScrollToRfq(prefillSol.dataset.prefillSolution);
+        return;
+      }
+      const jump3d = e.target.closest("[data-jump-3d]");
+      if (jump3d && window.DIANZAN_SIM) {
+        window.DIANZAN_SIM.loadLine(jump3d.getAttribute("data-jump-3d"));
       }
     });
 
@@ -825,6 +916,88 @@
     }
   }
 
+  function initScrollEnhancements() {
+    const bar = document.getElementById("scrollProgressBar");
+    let progressRaf = null;
+    if (bar) {
+      const syncProgress = () => {
+        progressRaf = null;
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      };
+      window.addEventListener("scroll", () => {
+        if (!progressRaf) progressRaf = requestAnimationFrame(syncProgress);
+      }, { passive: true });
+      syncProgress();
+    }
+
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || typeof IntersectionObserver === "undefined") return;
+
+    const revealEls = document.querySelectorAll(".reveal-block");
+    if (revealEls.length) {
+      document.documentElement.classList.add("js-reveal");
+      const revObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: "0px 0px -24px 0px" });
+
+      revealEls.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          el.classList.add("is-visible");
+        } else {
+          revObs.observe(el);
+        }
+      });
+    }
+
+    // One-time subtle KPI count-up
+    const kpiStrip = document.getElementById("kpiStrip");
+    if (kpiStrip) {
+      let animated = false;
+      const animateValue = (el) => {
+        const raw = el.getAttribute("data-kpi-val") || el.textContent || "";
+        const rangeMatch = raw.match(/^(\d+)([–-])(\d+)$/);
+        const singleMatch = raw.match(/^(\d+)$/);
+        if (!rangeMatch && !singleMatch) return;
+        const startTime = performance.now();
+        const duration = 680;
+        const step = (now) => {
+          const tNorm = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - tNorm, 3);
+          if (rangeMatch) {
+            const a = Math.round(Number(rangeMatch[1]) * eased);
+            const b = Math.round(Number(rangeMatch[3]) * eased);
+            el.textContent = `${a}${rangeMatch[2]}${b}`;
+          } else {
+            el.textContent = String(Math.max(1, Math.round(Number(singleMatch[1]) * eased)));
+          }
+          if (tNorm < 1) requestAnimationFrame(step);
+          else el.textContent = raw;
+        };
+        requestAnimationFrame(step);
+      };
+
+      const kpiObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !animated) {
+            animated = true;
+            kpiStrip.querySelectorAll("[data-kpi-val]").forEach(animateValue);
+            kpiObs.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+      kpiObs.observe(kpiStrip);
+    }
+  }
+
   window.DIANZAN_APP = {
     getLang: () => currentLang,
     openSpecModal: (id, variant) => openSpecModal(id, variant || ""),
@@ -835,4 +1008,5 @@
   setLang(currentLang);
   startHeroCarousel();
   initRfqForm();
+  initScrollEnhancements();
 })();

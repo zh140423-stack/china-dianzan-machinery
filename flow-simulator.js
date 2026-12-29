@@ -1,6 +1,6 @@
 /* ==========================================================================
    DIANZAN Machinery — Photorealistic 3D Interactive Plant Simulator
-   Calibrated 3D Engineering Panoramas + HTML5 Canvas Rock/Dust Physics + Multi-Model Selector
+   First-Screen Hero Edition: Flicker-Free Updates + Telemetry HUD + 5-Step Pipeline
    ========================================================================== */
 (function () {
   "use strict";
@@ -11,25 +11,28 @@
 
   const I18N = {
     en: {
-      eyebrow: "3D INTERACTIVE PLANT EXPLORER",
-      title: "Photorealistic Production Line & Live Model Selector",
-      sub: "Watch raw rock travel along real conveyors from hopper to final stockpiles. Click any real machine in the 3D plant to inspect all models and customize your line.",
-      capLabel: "Target Capacity:",
-      play: "Resume Flow",
-      pause: "Pause Flow",
-      reset: "Reset Defaults",
+      capLabel: "Capacity",
+      play: "Resume",
+      pause: "Pause",
+      reset: "Reset",
+      tourStart: "Auto Tour",
+      tourStop: "Stop Tour",
+      clickHint: "Click to switch models",
       viewBadge: "3D REALISTIC PLANT · LIVE FLOW",
       legendRaw: "Raw Rock",
       legendCrushed: "Crushed Stream",
       legendReturn: "Return Loop",
       legendFinal: "Graded Output",
+      hudCap: "CAPACITY",
+      hudActive: "ACTIVE UNIT",
+      hudPower: "HOST POWER",
       activeStage: "SELECTED MACHINE",
       altMachines: "Switch Machine Type:",
       selectModelTitle: "Click Model to Update 3D Plant",
       selectedTag: "Selected",
-      btnFullSheet: "Full Technical Sheet",
+      btnFullSheet: "Full Specs",
       summaryLabel: "MY CONFIGURED PLANT",
-      estPower: "Selected Host Units (Excl. Aux/Belts)",
+      estPower: "Host Units (Excl. Aux/Belts)",
       btnQuoteLine: "Quote This Custom Line →",
       engNoteTitle: "ENGINEERING SIZING NOTE",
       colFeed: "Feed / Size",
@@ -38,25 +41,28 @@
       customSized: "Sized to plant feed stream"
     },
     ru: {
-      eyebrow: "3D ИНТЕРАКТИВНАЯ ВИЗУАЛИЗАЦИЯ ЛИНИИ",
-      title: "Реалистичная 3D-линия и подбор моделей машин",
-      sub: "Наблюдайте движение камня по реальным конвейерам от бункера до готовых конусов. Нажмите на любую машину прямо на 3D-схеме для выбора модели.",
-      capLabel: "Производительность:",
-      play: "Запустить",
+      capLabel: "Мощность",
+      play: "Пуск",
       pause: "Пауза",
       reset: "Сброс",
+      tourStart: "Авто-обзор",
+      tourStop: "Стоп обзор",
+      clickHint: "Нажмите для выбора модели",
       viewBadge: "3D ВИЗУАЛИЗАЦИЯ · ЖИВОЙ ПОТОК",
       legendRaw: "Исходная порода",
       legendCrushed: "Дробленый поток",
       legendReturn: "Цикл возврата",
       legendFinal: "Готовая фракция",
+      hudCap: "ПРОИЗВ.",
+      hudActive: "АКТИВ. УЗЕЛ",
+      hudPower: "МОЩНОСТЬ",
       activeStage: "ВЫБРАННАЯ МАШИНА",
       altMachines: "Тип оборудования:",
       selectModelTitle: "Нажмите модель для обновления линии",
       selectedTag: "Выбрано",
-      btnFullSheet: "Полная спецификация",
+      btnFullSheet: "Спецификация",
       summaryLabel: "МОЯ КОНФИГУРАЦИЯ ЛИНИИ",
-      estPower: "Выбр. главн. узлы (без конв./вспом.)",
+      estPower: "Главн. узлы (без конв./вспом.)",
       btnQuoteLine: "Запросить КП на эту линию →",
       engNoteTitle: "ИНЖЕНЕРНОЕ ПРИМЕЧАНИЕ",
       colFeed: "Питание",
@@ -65,23 +71,26 @@
       customSized: "Подбирается под поток линии"
     },
     es: {
-      eyebrow: "EXPLORADOR 3D INTERACTIVO DE PLANTA",
-      title: "Planta 3D Realista y Selector de Modelos",
-      sub: "Observe la roca avanzar por las bandas transportadoras reales desde la tolva hasta los acopios. Haga clic en cualquier máquina 3D para explorar todos sus modelos.",
-      capLabel: "Capacidad:",
+      capLabel: "Capacidad",
       play: "Reanudar",
       pause: "Pausar",
-      reset: "Restablecer",
+      reset: "Reiniciar",
+      tourStart: "Tour Guiado",
+      tourStop: "Detener Tour",
+      clickHint: "Clic para cambiar modelo",
       viewBadge: "PLANTA 3D REALISTA · FLUJO VIVO",
       legendRaw: "Roca Bruta",
       legendCrushed: "Flujo Triturado",
       legendReturn: "Retorno Cerrado",
       legendFinal: "Producto Final",
+      hudCap: "CAPACIDAD",
+      hudActive: "EQUIPO ACTIVO",
+      hudPower: "POTENCIA",
       activeStage: "MÁQUINA SELECCIONADA",
       altMachines: "Tipo de máquina:",
       selectModelTitle: "Seleccione el modelo en la planta",
       selectedTag: "Elegido",
-      btnFullSheet: "Ficha Técnica Completa",
+      btnFullSheet: "Ficha Técnica",
       summaryLabel: "MI PLANTA CONFIGURADA",
       estPower: "Equipos Principales (Sin Aux./Bandas)",
       btnQuoteLine: "Cotizar Esta Línea →",
@@ -92,26 +101,29 @@
       customSized: "Dimensionado según flujo"
     },
     zh: {
-      eyebrow: "3D REALISTIC PLANT · 写实 3D 产线互动演示",
-      title: "实景 3D 生产线动态流程与真机点击选型",
-      sub: "石头沿真实皮带从料仓、颚破、二破、闭路返料筛分一路滚动到成品石堆。直接点击 3D 画面里的任意真机（如颚破），即可展开全部型号自由选配。",
-      capLabel: "目标产能：",
-      play: "继续流动",
-      pause: "暂停流动",
-      reset: "恢复默认",
+      capLabel: "目标产能",
+      play: "继续",
+      pause: "暂停",
+      reset: "重置",
+      tourStart: "自动导览",
+      tourStop: "停止导览",
+      clickHint: "点此展开全部型号",
       viewBadge: "3D 实景产线 · 石料动态流",
       legendRaw: "原石进料",
       legendCrushed: "破碎传送",
       legendReturn: "闭路返料",
       legendFinal: "成品出料",
+      hudCap: "目标产能",
+      hudActive: "当前真机",
+      hudPower: "主机参考功率",
       activeStage: "当前选中真机",
       altMachines: "切换同工段机型：",
       selectModelTitle: "点击切换具体型号（实时同步到 3D 热点）",
       selectedTag: "已选",
-      btnFullSheet: "查看完整技术参数表",
+      btnFullSheet: "完整参数表",
       summaryLabel: "当前已选整线清单",
-      estPower: "已选单机参考功率（不含皮带/辅机）",
-      btnQuoteLine: "按此自定义配置报价 →",
+      estPower: "已选主机参考功率（不含皮带/辅机）",
+      btnQuoteLine: "按此配置获取报价 →",
       engNoteTitle: "工艺选型工程提示",
       colFeed: "进料 / 规格",
       colCap: "处理能力",
@@ -119,6 +131,9 @@
       customSized: "按整线流量匹配规格"
     }
   };
+
+  const TIER_SPEED_SCALE = [0.82, 1.0, 1.24];
+  const TIER_SIZE_SCALE = [0.92, 1.0, 1.12];
 
   // Visually calibrated coordinates (0..100%) measured directly from the 4 generated 1344x756 panoramas
   const LINES = [
@@ -249,16 +264,20 @@
     }
   ];
 
-  let state = {
+  const state = {
     lang: window.DIANZAN_APP ? window.DIANZAN_APP.getLang() : (localStorage.getItem("dz_machinery_lang") || "en"),
     lineId: "granite",
     tierIdx: 1,
     activeStageIdx: 1,
     paused: false,
+    tourActive: false,
+    hasInteracted: false,
     selections: []
   };
 
   let rafId = null;
+  let tourTimer = null;
+  let parallaxRaf = null;
   let particles = [];
   let dustPuffs = [];
   let lastTs = 0;
@@ -368,12 +387,40 @@
     });
   }
 
+  function stopTour() {
+    state.tourActive = false;
+    if (tourTimer) {
+      clearInterval(tourTimer);
+      tourTimer = null;
+    }
+    const tourBtn = document.getElementById("simTourBtn");
+    if (tourBtn) {
+      tourBtn.classList.remove("active");
+      tourBtn.textContent = tr("tourStart");
+    }
+  }
+
+  function startTour() {
+    stopTour();
+    state.tourActive = true;
+    state.hasInteracted = true;
+    const tourBtn = document.getElementById("simTourBtn");
+    if (tourBtn) {
+      tourBtn.classList.add("active");
+      tourBtn.textContent = tr("tourStop");
+    }
+    tourTimer = setInterval(() => {
+      const line = getLine();
+      state.activeStageIdx = (state.activeStageIdx + 1) % line.stages.length;
+      updateInteractiveState();
+    }, 3600);
+  }
+
   /* ---- Realistic Faceted Rock & Dust Particle Engine ---- */
   function buildParticlesForLine(line) {
     particles = [];
     line.streams.forEach((st, sIdx) => {
       for (let i = 0; i < st.count; i++) {
-        // Generate an irregular 6-vertex rock polygon shape per particle
         const verts = [];
         const n = 6;
         for (let k = 0; k < n; k++) {
@@ -463,6 +510,8 @@
     lastTs = ts;
     const line = getLine();
     const scaleFactor = Math.max(0.65, w / 860);
+    const speedMult = TIER_SPEED_SCALE[state.tierIdx] || 1.0;
+    const sizeMult = TIER_SIZE_SCALE[state.tierIdx] || 1.0;
 
     // 1. Subtle luminous conveyor flow guides (highlight streams connected to selected stage)
     line.streams.forEach((st) => {
@@ -475,21 +524,22 @@
         if (idx === 0) ctx.moveTo(px, py);
         else ctx.lineTo(px, py);
       });
+      const dashSpeed = state.paused ? 0 : ts * 0.036 * speedMult;
       if (st.kind === "return") {
-        ctx.strokeStyle = isConnected ? "rgba(249, 115, 22, 0.85)" : "rgba(249, 115, 22, 0.45)";
-        ctx.lineWidth = isConnected ? 3.2 : 2.2;
+        ctx.strokeStyle = isConnected ? "rgba(249, 115, 22, 0.88)" : "rgba(249, 115, 22, 0.44)";
+        ctx.lineWidth = isConnected ? 3.2 : 2.1;
         ctx.setLineDash([7, 7]);
-        ctx.lineDashOffset = -(ts * 0.032);
+        ctx.lineDashOffset = -dashSpeed * 0.9;
       } else if (st.kind === "final") {
-        ctx.strokeStyle = isConnected ? "rgba(74, 222, 128, 0.82)" : "rgba(74, 222, 128, 0.36)";
+        ctx.strokeStyle = isConnected ? "rgba(74, 222, 128, 0.85)" : "rgba(74, 222, 128, 0.36)";
         ctx.lineWidth = isConnected ? 3 : 2;
         ctx.setLineDash([6, 8]);
-        ctx.lineDashOffset = -(ts * 0.035);
+        ctx.lineDashOffset = -dashSpeed;
       } else {
-        ctx.strokeStyle = isConnected ? "rgba(251, 191, 36, 0.88)" : "rgba(255, 255, 255, 0.30)";
+        ctx.strokeStyle = isConnected ? "rgba(251, 191, 36, 0.90)" : "rgba(255, 255, 255, 0.30)";
         ctx.lineWidth = isConnected ? 3.2 : 2;
         ctx.setLineDash([6, 8]);
-        ctx.lineDashOffset = -(ts * 0.038);
+        ctx.lineDashOffset = -dashSpeed * 1.05;
       }
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
@@ -500,7 +550,7 @@
     // 2. Subtle crushing dust / water-mist puffs
     dustPuffs.forEach((p) => {
       if (!state.paused) {
-        p.age += dt * 0.36;
+        p.age += dt * 0.36 * speedMult;
         if (p.age > 1) p.age -= 1;
       }
       const alpha = Math.sin(p.age * Math.PI) * (p.type === "mist" ? 0.30 : 0.24);
@@ -527,11 +577,11 @@
       const st = line.streams[pt.streamIdx];
       if (!st) return;
       if (!state.paused) {
-        pt.t = (pt.t + dt * st.speed) % 1;
-        pt.rot += dt * pt.rotSpeed;
+        pt.t = (pt.t + dt * st.speed * speedMult) % 1;
+        pt.rot += dt * pt.rotSpeed * speedMult;
       }
       const pos = samplePolyline(st.pts, pt.t, w, h);
-      const r = st.size * pt.scale * scaleFactor;
+      const r = st.size * pt.scale * scaleFactor * sizeMult;
       const x = pos.x + pt.jitter * scaleFactor * 0.5;
       const y = pos.y + pt.jitter * scaleFactor * 0.35;
 
@@ -539,13 +589,11 @@
       ctx.translate(x, y);
       ctx.rotate(pt.rot);
 
-      // Grounded shadow on belt
       ctx.fillStyle = "rgba(0, 0, 0, 0.42)";
       ctx.beginPath();
       ctx.ellipse(1.2, 2.2, r * 0.95, r * 0.55, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Faceted rock polygon
       ctx.beginPath();
       pt.verts.forEach((v, idx) => {
         if (idx === 0) ctx.moveTo(v[0] * r, v[1] * r);
@@ -564,13 +612,28 @@
       ctx.fill();
       ctx.stroke();
 
-      // Sunlit facet highlight
       ctx.fillStyle = "rgba(255, 255, 255, 0.32)";
       ctx.beginPath();
       ctx.arc(-r * 0.25, -r * 0.25, r * 0.32, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     });
+
+    // 4. Subtle active-stage focus pulse halo on canvas
+    const activeStage = line.stages[state.activeStageIdx];
+    if (activeStage) {
+      const ax = activeStage.x * w / 100;
+      const ay = activeStage.y * h / 100;
+      const pulse = 0.5 + 0.5 * Math.sin(ts * 0.004);
+      const rad = (28 + pulse * 10) * scaleFactor;
+      const glow = ctx.createRadialGradient(ax, ay, 4, ax, ay, rad);
+      glow.addColorStop(0, "rgba(224, 72, 16, 0.28)");
+      glow.addColorStop(1, "rgba(224, 72, 16, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(ax, ay, rad, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     rafId = requestAnimationFrame(drawFrame);
   }
@@ -582,7 +645,158 @@
     rafId = requestAnimationFrame(drawFrame);
   }
 
-  function render() {
+  /* ---- Shell Mount (runs on init and language change only) ---- */
+  function mountShell() {
+    const line = getLine();
+    ROOT.innerHTML = `
+      <!-- Command Control Strip: 4 Visual Lines + Capacity Tiers + Playback -->
+      <div class="sim-controls">
+        <div class="sim-line-tabs" id="simLineTabs" role="tablist">
+          ${LINES.map((l, idx) => `
+            <button type="button" class="sim-line-tab ${l.id === state.lineId ? "active" : ""}" data-sim-line="${l.id}" role="tab" aria-selected="${l.id === state.lineId}">
+              <img src="${l.image}" alt="" class="sim-tab-thumb" />
+              <span class="sim-tab-meta">
+                <span class="sim-tab-idx">0${idx + 1}</span>
+                <span class="sim-tab-name">${esc(loc(l.name))}</span>
+              </span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="sim-controls-right">
+          <div class="sim-tier-group">
+            <span class="sim-tier-label">${esc(tr("capLabel"))}</span>
+            <div class="sim-tier-pills" id="simTierPills"></div>
+          </div>
+          <div class="sim-action-btns">
+            <button type="button" class="sim-ctrl-btn ${state.tourActive ? "active" : ""}" id="simTourBtn">${esc(state.tourActive ? tr("tourStop") : tr("tourStart"))}</button>
+            <button type="button" class="sim-ctrl-btn" id="simPauseBtn">${esc(state.paused ? tr("play") : tr("pause"))}</button>
+            <button type="button" class="sim-ctrl-btn" id="simResetBtn">${esc(tr("reset"))}</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Split Workspace: Photorealistic 3D Viewport + Stepper | Multi-Model Inspector -->
+      <div class="sim-workspace">
+        <div class="sim-stage-column">
+          <div class="sim-photo-stage ${state.paused ? "sim-paused" : ""}" id="simPhotoStage">
+            <div class="sim-scene-wrap" id="simSceneWrap">
+              <div class="sim-scene-stage-inner" id="simSceneStageInner">
+                <img src="${line.image}" alt="${esc(loc(line.name))}" class="sim-scene-img" id="simSceneImg" />
+                <div class="sim-scene-vignette"></div>
+                <canvas class="sim-physics-canvas" id="simPhysicsCanvas" aria-hidden="true"></canvas>
+                <div id="simHotspotsLayer"></div>
+              </div>
+
+              <!-- Top-Left Live Telemetry HUD -->
+              <div class="sim-hud-telemetry" id="simTelemetryHud"></div>
+
+              <!-- Top-Right View Badge -->
+              <div class="sim-hud-badge">
+                <span class="sim-pulse-dot"></span>
+                <span>${esc(tr("viewBadge"))}</span>
+              </div>
+
+              <!-- Bottom-Left Live Stream Legend -->
+              <div class="sim-hud-legend">
+                <span><i class="sim-dot sim-dot-raw"></i>${esc(tr("legendRaw"))}</span>
+                <span><i class="sim-dot sim-dot-crushed"></i>${esc(tr("legendCrushed"))}</span>
+                <span><i class="sim-dot sim-dot-return"></i>${esc(tr("legendReturn"))}</span>
+                <span><i class="sim-dot sim-dot-final"></i>${esc(tr("legendFinal"))}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-Step Interactive Pipeline Stepper -->
+          <div class="sim-stepper" id="simStepper" role="tablist" aria-label="Production stages"></div>
+        </div>
+
+        <!-- Right Interactive Multi-Model Inspector Panel -->
+        <aside class="sim-inspector" id="simInspector"></aside>
+      </div>
+
+      <!-- Bottom Live Bill-of-Equipment Summary Bar -->
+      <div class="sim-summary-bar" id="simSummaryBar"></div>
+    `;
+
+    bindShellEvents();
+    updateLineScene(true);
+    startAnimationLoop();
+  }
+
+  /* ---- Update Line Scene (runs only when switching production line or initial mount) ---- */
+  function updateLineScene(immediate) {
+    const line = getLine();
+    const sceneImg = document.getElementById("simSceneImg");
+    if (sceneImg) {
+      if (immediate) {
+        sceneImg.src = line.image;
+        sceneImg.alt = loc(line.name);
+      } else {
+        sceneImg.classList.add("is-fading");
+        setTimeout(() => {
+          sceneImg.src = line.image;
+          sceneImg.alt = loc(line.name);
+          sceneImg.classList.remove("is-fading");
+        }, 120);
+      }
+    }
+
+    // Rebuild Tier Pills for this line (TPH vs TPD)
+    const tierPills = document.getElementById("simTierPills");
+    if (tierPills) {
+      tierPills.innerHTML = line.tiers.map((tier, idx) => `
+        <button type="button" class="sim-tier-pill ${idx === state.tierIdx ? "active" : ""}" data-sim-tier="${idx}">${esc(tier)}</button>
+      `).join("");
+    }
+
+    // Rebuild 5 Calibrated Real-Machine Hotspots
+    const hotspotsLayer = document.getElementById("simHotspotsLayer");
+    if (hotspotsLayer) {
+      hotspotsLayer.innerHTML = line.stages.map((st, idx) => {
+        const sel = state.selections[idx] || { machineId: st.machines[0], modelCode: st.defaults[0] };
+        const isActive = idx === state.activeStageIdx;
+        return `
+          <button type="button"
+            class="sim-hotspot ${isActive ? "active" : ""} sim-hotspot--${st.dir || "top"}"
+            style="left:${st.x}%;top:${st.y}%;"
+            data-sim-stage="${idx}"
+            aria-label="${esc(loc(st.role))} ${esc(sel.modelCode)}">
+            <span class="sim-pin-ring"></span>
+            <span class="sim-pin-core">0${idx + 1}</span>
+            <span class="sim-pin-card">
+              <span class="sim-pin-role">${esc(loc(st.role))}</span>
+              <span class="sim-pin-model" data-hotspot-model="${idx}">${esc(sel.modelCode)}</span>
+            </span>
+            ${isActive && !state.hasInteracted ? `<span class="sim-click-callout" id="simClickCallout">${esc(tr("clickHint"))}</span>` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    // Rebuild 5-Step Pipeline Stepper
+    const stepper = document.getElementById("simStepper");
+    if (stepper) {
+      stepper.innerHTML = line.stages.map((st, idx) => {
+        const sel = state.selections[idx] || { modelCode: st.defaults[0] };
+        const isActive = idx === state.activeStageIdx;
+        return `
+          <button type="button" class="sim-step-btn ${isActive ? "active" : ""}" data-sim-stage="${idx}" role="tab" aria-selected="${isActive}">
+            <span class="sim-step-head">
+              <span class="sim-step-num">0${idx + 1}</span>
+              <span class="sim-step-role">${esc(loc(st.role))}</span>
+            </span>
+            <span class="sim-step-model" data-stepper-model="${idx}">${esc(sel.modelCode)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    buildParticlesForLine(line);
+    updateInteractiveState();
+  }
+
+  /* ---- Flicker-Free Partial Update (runs on stage/model/tier click without resetting canvas) ---- */
+  function updateInteractiveState() {
     const line = getLine();
     const activeStage = line.stages[state.activeStageIdx] || line.stages[0];
     const activeSel = state.selections[state.activeStageIdx] || { machineId: activeStage.machines[0], modelCode: "" };
@@ -590,91 +804,79 @@
     const variants = getMachineVariants(activeMachine);
     const totalKw = state.selections.reduce((acc, s) => acc + (s.powerKw || 0), 0);
 
-    ROOT.innerHTML = `
-      <div class="sim-header">
-        <div>
-          <div class="section-eyebrow">${esc(tr("eyebrow"))}</div>
-          <h2 class="section-title">${esc(tr("title"))}</h2>
-          <p class="section-sub">${esc(tr("sub"))}</p>
+    // 1. Line tabs & tier pills active state
+    ROOT.querySelectorAll("[data-sim-line]").forEach((btn) => {
+      const isMatch = btn.getAttribute("data-sim-line") === state.lineId;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-selected", String(isMatch));
+    });
+    ROOT.querySelectorAll("[data-sim-tier]").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.getAttribute("data-sim-tier")) === state.tierIdx);
+    });
+
+    // 2. Photo stage paused state & buttons
+    const photoStage = document.getElementById("simPhotoStage");
+    if (photoStage) photoStage.classList.toggle("sim-paused", state.paused);
+    const pauseBtn = document.getElementById("simPauseBtn");
+    if (pauseBtn) pauseBtn.textContent = state.paused ? tr("play") : tr("pause");
+    const tourBtn = document.getElementById("simTourBtn");
+    if (tourBtn) {
+      tourBtn.classList.toggle("active", state.tourActive);
+      tourBtn.textContent = state.tourActive ? tr("tourStop") : tr("tourStart");
+    }
+
+    // 3. Hotspots & Stepper sync (without destroying DOM)
+    ROOT.querySelectorAll(".sim-hotspot").forEach((el) => {
+      const idx = Number(el.getAttribute("data-sim-stage"));
+      const sel = state.selections[idx];
+      el.classList.toggle("active", idx === state.activeStageIdx);
+      const modelEl = el.querySelector(`[data-hotspot-model="${idx}"]`);
+      if (modelEl && sel) modelEl.textContent = sel.modelCode;
+    });
+    if (state.hasInteracted) {
+      const callout = document.getElementById("simClickCallout");
+      if (callout) callout.remove();
+    }
+
+    ROOT.querySelectorAll(".sim-step-btn").forEach((el) => {
+      const idx = Number(el.getAttribute("data-sim-stage"));
+      const sel = state.selections[idx];
+      const isAct = idx === state.activeStageIdx;
+      el.classList.toggle("active", isAct);
+      el.setAttribute("aria-selected", String(isAct));
+      const modelEl = el.querySelector(`[data-stepper-model="${idx}"]`);
+      if (modelEl && sel) modelEl.textContent = sel.modelCode;
+    });
+
+    // 4. Live Telemetry HUD
+    const hud = document.getElementById("simTelemetryHud");
+    if (hud) {
+      hud.innerHTML = `
+        <div class="sim-hud-item">
+          <span class="sim-hud-k">${esc(tr("hudCap"))}</span>
+          <strong class="sim-hud-v">${esc(line.tiers[state.tierIdx])}</strong>
         </div>
-        <div class="sim-header-actions">
-          <button type="button" class="btn btn-outline-light btn-sm" id="simPauseBtn">
-            ${state.paused ? "▶ " + esc(tr("play")) : "❚❚ " + esc(tr("pause"))}
-          </button>
-          <button type="button" class="btn btn-outline-light btn-sm" id="simResetBtn">↺ ${esc(tr("reset"))}</button>
+        <div class="sim-hud-item">
+          <span class="sim-hud-k">${esc(tr("hudActive"))}</span>
+          <strong class="sim-hud-v sim-hud-accent">${esc(activeSel.modelCode)}</strong>
         </div>
-      </div>
+        ${totalKw > 0 ? `
+        <div class="sim-hud-item sim-hud-power">
+          <span class="sim-hud-k">${esc(tr("hudPower"))}</span>
+          <strong class="sim-hud-v">~${totalKw} kW</strong>
+        </div>` : ""}
+      `;
+    }
 
-      <!-- Control Strip: 4 Production Lines + 3 Capacity Tiers -->
-      <div class="sim-controls">
-        <div class="sim-line-tabs" role="tablist">
-          ${LINES.map((l, idx) => `
-            <button type="button" class="sim-line-tab ${l.id === state.lineId ? "active" : ""}" data-sim-line="${l.id}">
-              <span class="sim-tab-idx">0${idx + 1}</span>
-              <span>${esc(loc(l.name))}</span>
-            </button>
-          `).join("")}
-        </div>
-        <div class="sim-tier-group">
-          <span class="sim-tier-label">${esc(tr("capLabel"))}</span>
-          <div class="sim-tier-pills">
-            ${line.tiers.map((tier, idx) => `
-              <button type="button" class="sim-tier-pill ${idx === state.tierIdx ? "active" : ""}" data-sim-tier="${idx}">${esc(tier)}</button>
-            `).join("")}
-          </div>
-        </div>
-      </div>
-
-      <!-- Main Split Workspace: Photorealistic 3D Plant Viewport + Multi-Model Inspector -->
-      <div class="sim-workspace">
-        <div class="sim-photo-stage ${state.paused ? "sim-paused" : ""}">
-          <div class="sim-scene-wrap">
-            <img src="${line.image}" alt="${esc(loc(line.name))}" class="sim-scene-img" />
-            <div class="sim-scene-vignette"></div>
-            <canvas class="sim-physics-canvas" id="simPhysicsCanvas" aria-hidden="true"></canvas>
-
-            <!-- Top-Right View Badge -->
-            <div class="sim-hud-badge">
-              <span class="sim-pulse-dot"></span>
-              <span>${esc(tr("viewBadge"))}</span>
-            </div>
-
-            <!-- 5 Calibrated Real-Machine Hotspots -->
-            ${line.stages.map((st, idx) => {
-              const sel = state.selections[idx] || { machineId: st.machines[0], modelCode: st.defaults[0] };
-              const isActive = idx === state.activeStageIdx;
-              return `
-                <button type="button"
-                  class="sim-hotspot ${isActive ? "active" : ""} sim-hotspot--${st.dir || "top"}"
-                  style="left:${st.x}%;top:${st.y}%;"
-                  data-sim-stage="${idx}"
-                  aria-label="${esc(loc(st.role))} ${esc(sel.modelCode)}">
-                  <span class="sim-pin-ring"></span>
-                  <span class="sim-pin-core">0${idx + 1}</span>
-                  <span class="sim-pin-card">
-                    <span class="sim-pin-role">${esc(loc(st.role))}</span>
-                    <span class="sim-pin-model">${esc(sel.modelCode)}</span>
-                  </span>
-                </button>
-              `;
-            }).join("")}
-
-            <!-- Bottom-Left Live Stream Legend -->
-            <div class="sim-hud-legend">
-              <span><i class="sim-dot sim-dot-raw"></i>${esc(tr("legendRaw"))}</span>
-              <span><i class="sim-dot sim-dot-crushed"></i>${esc(tr("legendCrushed"))}</span>
-              <span><i class="sim-dot sim-dot-return"></i>${esc(tr("legendReturn"))}</span>
-              <span><i class="sim-dot sim-dot-final"></i>${esc(tr("legendFinal"))}</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Interactive Multi-Model Inspector Panel -->
-        <aside class="sim-inspector">
+    // 5. Right Multi-Model Inspector
+    const inspector = document.getElementById("simInspector");
+    if (inspector) {
+      inspector.innerHTML = `
+        <div class="sim-insp-inner sim-insp-enter">
           <div class="sim-insp-head">
             <div>
               <div class="sim-insp-kicker">${esc(tr("activeStage"))} · 0${state.activeStageIdx + 1}</div>
-              <h3 class="sim-insp-title">${esc(loc(activeStage.role))}</h3>
+              <h2 class="sim-insp-title">${esc(loc(activeStage.role))}</h2>
             </div>
             <button type="button" class="btn btn-outline-light btn-sm" id="simOpenFullSpecBtn">${esc(tr("btnFullSheet"))}</button>
           </div>
@@ -701,7 +903,7 @@
 
           ${activeStage.engNote ? `
             <div class="sim-eng-note">
-              <div class="sim-eng-note-kicker">⚙ ${esc(tr("engNoteTitle"))}</div>
+              <div class="sim-eng-note-kicker">${esc(tr("engNoteTitle"))}</div>
               <p>${esc(loc(activeStage.engNote))}</p>
             </div>
           ` : ""}
@@ -714,7 +916,7 @@
                 <button type="button" class="sim-model-row ${isChosen ? "active" : ""}" data-sim-pick-model="${esc(v.code)}" data-sim-pick-kw="${v.kw}">
                   <div class="sim-model-main">
                     <span class="sim-model-code">${esc(v.code)}</span>
-                    <span class="sim-model-badge">${isChosen ? "✓ " + esc(tr("selectedTag")) : esc(v.cap)}</span>
+                    <span class="sim-model-badge">${isChosen ? esc(tr("selectedTag")) : esc(v.cap)}</span>
                   </div>
                   <div class="sim-model-meta">
                     <span>${esc(tr("colFeed"))}: <strong>${esc(v.feed)}</strong></span>
@@ -725,11 +927,14 @@
               `;
             }).join("")}
           </div>
-        </aside>
-      </div>
+        </div>
+      `;
+    }
 
-      <!-- Bottom Live Bill-of-Equipment Summary Bar -->
-      <div class="sim-summary-bar">
+    // 6. Bottom Live Bill-of-Equipment Summary Bar
+    const summaryBar = document.getElementById("simSummaryBar");
+    if (summaryBar) {
+      summaryBar.innerHTML = `
         <div class="sim-summary-left">
           <span class="sim-summary-kicker">${esc(tr("summaryLabel"))} · ${esc(line.tiers[state.tierIdx])}</span>
           <div class="sim-summary-chips">
@@ -745,95 +950,109 @@
           ${totalKw > 0 ? `<div class="sim-power-box"><span>${esc(tr("estPower"))}</span><strong>~${totalKw} kW</strong></div>` : ""}
           <button type="button" class="btn btn-primary" id="simQuoteLineBtn">${esc(tr("btnQuoteLine"))}</button>
         </div>
-      </div>
-    `;
-
-    bindSimulatorEvents();
-    startAnimationLoop();
+      `;
+    }
   }
 
-  function bindSimulatorEvents() {
-    ROOT.querySelectorAll("[data-sim-line]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.lineId = btn.getAttribute("data-sim-line");
-        state.tierIdx = 1;
-        state.activeStageIdx = 1;
+  /* ---- Delegated Shell Events (bound once per mountShell) ---- */
+  function bindShellEvents() {
+    ROOT.onclick = (e) => {
+      const lineBtn = e.target.closest("[data-sim-line]");
+      if (lineBtn) {
+        const nextLine = lineBtn.getAttribute("data-sim-line");
+        if (nextLine && nextLine !== state.lineId) {
+          stopTour();
+          state.hasInteracted = true;
+          state.lineId = nextLine;
+          state.tierIdx = 1;
+          state.activeStageIdx = 1;
+          initLineSelections();
+          updateLineScene(false);
+        }
+        return;
+      }
+
+      const tierBtn = e.target.closest("[data-sim-tier]");
+      if (tierBtn) {
+        stopTour();
+        state.hasInteracted = true;
+        state.tierIdx = Number(tierBtn.getAttribute("data-sim-tier")) || 0;
         initLineSelections();
-        render();
-      });
-    });
+        updateInteractiveState();
+        return;
+      }
 
-    ROOT.querySelectorAll("[data-sim-tier]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.tierIdx = Number(btn.getAttribute("data-sim-tier")) || 0;
-        initLineSelections();
-        render();
-      });
-    });
+      const stageBtn = e.target.closest("[data-sim-stage]");
+      if (stageBtn) {
+        stopTour();
+        state.hasInteracted = true;
+        state.activeStageIdx = Number(stageBtn.getAttribute("data-sim-stage")) || 0;
+        updateInteractiveState();
+        return;
+      }
 
-    ROOT.querySelectorAll("[data-sim-stage]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.activeStageIdx = Number(btn.getAttribute("data-sim-stage")) || 0;
-        render();
-      });
-    });
-
-    ROOT.querySelectorAll("[data-sim-alt]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const newMid = btn.getAttribute("data-sim-alt");
+      const altBtn = e.target.closest("[data-sim-alt]");
+      if (altBtn) {
+        stopTour();
+        state.hasInteracted = true;
+        const newMid = altBtn.getAttribute("data-sim-alt");
         const mach = findMachine(newMid);
         const variants = getMachineVariants(mach);
         const pick = variants[Math.min(state.tierIdx, Math.max(0, variants.length - 1))] || variants[0];
         state.selections[state.activeStageIdx] = {
           machineId: newMid,
           modelCode: pick ? pick.code : newMid,
+          matchCode: pick ? pick.code : newMid,
           powerKw: pick ? pick.kw : 0
         };
-        render();
-      });
-    });
+        updateInteractiveState();
+        return;
+      }
 
-    ROOT.querySelectorAll("[data-sim-pick-model]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const code = btn.getAttribute("data-sim-pick-model");
-        const kw = Number(btn.getAttribute("data-sim-pick-kw")) || 0;
+      const modelBtn = e.target.closest("[data-sim-pick-model]");
+      if (modelBtn) {
+        stopTour();
+        state.hasInteracted = true;
+        const code = modelBtn.getAttribute("data-sim-pick-model");
+        const kw = Number(modelBtn.getAttribute("data-sim-pick-kw")) || 0;
         state.selections[state.activeStageIdx].modelCode = code;
         state.selections[state.activeStageIdx].matchCode = code;
         state.selections[state.activeStageIdx].powerKw = kw;
-        render();
-      });
-    });
+        updateInteractiveState();
+        return;
+      }
 
-    const pauseBtn = document.getElementById("simPauseBtn");
-    if (pauseBtn) {
-      pauseBtn.addEventListener("click", () => {
+      if (e.target.closest("#simTourBtn")) {
+        if (state.tourActive) stopTour();
+        else startTour();
+        return;
+      }
+
+      if (e.target.closest("#simPauseBtn")) {
         state.paused = !state.paused;
-        render();
-      });
-    }
+        updateInteractiveState();
+        return;
+      }
 
-    const resetBtn = document.getElementById("simResetBtn");
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
+      if (e.target.closest("#simResetBtn")) {
+        stopTour();
         state.paused = false;
         initLineSelections();
-        render();
-      });
-    }
+        updateInteractiveState();
+        return;
+      }
 
-    const fullSpecBtn = document.getElementById("simOpenFullSpecBtn");
-    if (fullSpecBtn) {
-      fullSpecBtn.addEventListener("click", () => {
+      if (e.target.closest("#simOpenFullSpecBtn")) {
+        stopTour();
         const sel = state.selections[state.activeStageIdx];
         if (sel && window.DIANZAN_APP) {
           window.DIANZAN_APP.openSpecModal(sel.machineId, sel.modelCode);
         }
-      });
-    }
+        return;
+      }
 
-    const quoteBtn = document.getElementById("simQuoteLineBtn");
-    if (quoteBtn) {
-      quoteBtn.addEventListener("click", () => {
+      if (e.target.closest("#simQuoteLineBtn")) {
+        stopTour();
         const line = getLine();
         const cap = line.tiers[state.tierIdx];
         const modelList = state.selections.map((s, i) => `0${i + 1} ${loc(line.stages[i].role)}: ${s.modelCode}`).join(" | ");
@@ -847,17 +1066,82 @@
             notes: `3D Interactive Plant Selection:\n${summary}\n${modelList}`
           });
         }
+      }
+    };
+
+    // Subtle pointer parallax on desktop hover (respects reduced motion)
+    const sceneWrap = document.getElementById("simSceneWrap");
+    const stageInner = document.getElementById("simSceneStageInner");
+    const canParallax = window.matchMedia && window.matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
+    if (sceneWrap && stageInner && canParallax) {
+      sceneWrap.addEventListener("pointermove", (ev) => {
+        const rect = sceneWrap.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = (ev.clientX - rect.left) / rect.width - 0.5;
+        const ny = (ev.clientY - rect.top) / rect.height - 0.5;
+        const px = (-nx * 8).toFixed(2);
+        const py = (-ny * 6).toFixed(2);
+        if (parallaxRaf) cancelAnimationFrame(parallaxRaf);
+        parallaxRaf = requestAnimationFrame(() => {
+          stageInner.style.setProperty("--px", `${px}px`);
+          stageInner.style.setProperty("--py", `${py}px`);
+          stageInner.style.setProperty("--ps", "1.018");
+        });
+      });
+      sceneWrap.addEventListener("pointerleave", () => {
+        if (parallaxRaf) cancelAnimationFrame(parallaxRaf);
+        stageInner.style.setProperty("--px", "0px");
+        stageInner.style.setProperty("--py", "0px");
+        stageInner.style.setProperty("--ps", "1");
       });
     }
   }
 
+  // Keyboard arrow stepping when focus is inside the simulator section
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    const simSec = document.getElementById("live-simulator");
+    if (!simSec || !simSec.contains(document.activeElement)) return;
+    e.preventDefault();
+    stopTour();
+    state.hasInteracted = true;
+    const len = getLine().stages.length;
+    state.activeStageIdx = e.key === "ArrowRight"
+      ? (state.activeStageIdx + 1) % len
+      : (state.activeStageIdx - 1 + len) % len;
+    updateInteractiveState();
+  });
+
   window.addEventListener("dz:langchange", (e) => {
     if (e.detail && e.detail.lang) {
       state.lang = e.detail.lang;
-      render();
+      mountShell();
     }
   });
 
+  // Public API for cross-linking from below-the-fold cards
+  window.DIANZAN_SIM = {
+    loadLine(lineId) {
+      if (!LINES.some((l) => l.id === lineId)) return;
+      stopTour();
+      state.hasInteracted = true;
+      state.lineId = lineId;
+      state.tierIdx = 1;
+      state.activeStageIdx = 1;
+      initLineSelections();
+      updateLineScene(false);
+      const sec = document.getElementById("live-simulator");
+      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      const photoStage = document.getElementById("simPhotoStage");
+      if (photoStage) {
+        photoStage.classList.add("rfq-pulse-highlight");
+        setTimeout(() => photoStage.classList.remove("rfq-pulse-highlight"), 1200);
+      }
+    }
+  };
+
   initLineSelections();
-  render();
+  mountShell();
 })();

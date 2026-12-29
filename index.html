@@ -111,7 +111,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1228n" />
+  <link rel="stylesheet" href="styles.css?v=1229a" />
 </head>
 <body>
   <!-- Top Utility Bar -->
@@ -179,6 +179,7 @@
         <button type="button" class="mobile-toggle" id="mobileMenuOpen" aria-label="Open menu">☰</button>
       </div>
     </div>
+    <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
   </header>
 
   <!-- Mobile Navigation Drawer -->
@@ -198,53 +199,31 @@
     </div>
   </div>
 
-  <!-- Cinematic Full-Bleed Hero Carousel -->
-  <section class="hero" id="hero">
-    <div class="hero-slides-bg" id="heroBgSlides">
-      <div class="hero-bg-layer active" style="background-image:url('assets/hero-banner.jpg');"></div>
-      <div class="hero-bg-layer" style="background-image:url('assets/products/plant-aggregate-line.jpg');"></div>
-      <div class="hero-bg-layer" style="background-image:url('assets/products/plant-mineral-processing.jpg');"></div>
-    </div>
-    <div class="hero-scrim"></div>
-
-    <div class="container hero-inner">
-      <div>
-        <div class="hero-eyebrow" id="heroEyebrow">COMPLETE QUARRY &amp; MINING EQUIPMENT</div>
-        <h1 class="hero-title" id="heroTitle">Crushing, Sand Making &amp; Mineral Processing</h1>
-        <p class="hero-subtitle" id="heroSubtitle">Complete crushing, sand-making, and mineral processing equipment from Henan — backed by factory-matched OEM wear parts.</p>
-        <div class="hero-cta-row">
-          <a href="products.html" class="btn btn-primary btn-lg" id="heroCtaPrimary">Browse 6 Product Series</a>
-          <a href="#rfq" class="btn btn-outline-light btn-lg" id="heroCtaSecondary">Configure Your Plant</a>
+  <!-- First-Screen Photorealistic 3D Interactive Plant Hero -->
+  <section class="hero-3d-section blueprint-bg" id="live-simulator">
+    <div class="container">
+      <div class="hero-3d-top">
+        <div class="hero-3d-heading">
+          <h1 class="hero-3d-title" id="heroTitle">Crushing, Sand Making &amp; Mineral Processing</h1>
+          <p class="hero-3d-sub" id="heroSubtitle">Watch raw stone move along real conveyors. Click any machine in the 3D plant to compare models and configure your line.</p>
         </div>
-        <div class="hero-controls" id="heroDots" role="tablist" aria-label="Hero slides">
-          <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
-          <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
-          <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+        <div class="hero-3d-ctas">
+          <a href="#products-hub" class="btn btn-outline-light btn-sm" id="heroCtaPrimary">Browse 6 Product Series</a>
+          <a href="#rfq" class="btn btn-primary btn-sm" id="heroCtaSecondary">Configure Your Plant</a>
         </div>
       </div>
-
-      <aside class="hero-panel">
-        <div class="hero-panel-head">
-          <span class="hero-panel-title" data-i18n="secProductsEyebrow">PRODUCT CENTER</span>
-          <span class="hero-panel-badge">01–06</span>
-        </div>
-        <div class="hero-series-list" id="heroSeriesList"></div>
-      </aside>
+      <div id="liveSimulatorRoot"></div>
     </div>
   </section>
 
-  <!-- Overlapping Precision KPI Strip -->
+  <!-- Overlapping Interactive KPI Strip & Scroll-Discovery Bridge -->
   <div class="container kpi-strip-wrap">
     <div class="kpi-strip" id="kpiStrip"></div>
+    <div class="scroll-discovery-bar" id="scrollDiscoveryBar"></div>
   </div>
 
-  <!-- Interactive Live Production Line Simulator (Scheme A) -->
-  <section class="section section-dark blueprint-bg sim-section" id="live-simulator" style="margin-top:56px;">
-    <div class="container" id="liveSimulatorRoot"></div>
-  </section>
-
   <!-- 6-Series Interactive Product Hub (Hongxing-style clarity + Swiss industrial finish) -->
-  <section class="section" id="products-hub">
+  <section class="section reveal-block" id="products-hub">
     <div class="container">
       <div class="section-head">
         <div>
@@ -262,7 +241,7 @@
   </section>
 
   <!-- 4 Application Domains (Liming-inspired visual cards) -->
-  <section class="section section-mist" id="applications">
+  <section class="section section-mist reveal-block" id="applications">
     <div class="container">
       <div class="section-head">
         <div>
@@ -276,7 +255,7 @@
   </section>
 
   <!-- Turnkey Plant Solutions & Connected Flowsheets -->
-  <section class="section" id="solutions-preview">
+  <section class="section reveal-block" id="solutions-preview">
     <div class="container">
       <div class="section-head">
         <div>
@@ -291,7 +270,7 @@
   </section>
 
   <!-- Typical Configuration References -->
-  <section class="section section-mist" id="configurations">
+  <section class="section section-mist reveal-block" id="configurations">
     <div class="container">
       <div class="section-head">
         <div>
@@ -305,7 +284,7 @@
   </section>
 
   <!-- Why DIANZAN Machinery (Dark Blueprint Architectural Band) -->
-  <section class="section section-dark blueprint-bg" id="service">
+  <section class="section section-dark blueprint-bg reveal-block" id="service">
     <div class="container">
       <div class="section-head">
         <div>
@@ -319,7 +298,7 @@
   </section>
 
   <!-- Smart Plant Configurator & Direct RFQ Studio -->
-  <section class="section" id="rfq">
+  <section class="section reveal-block" id="rfq">
     <div class="container">
       <div class="rfq-studio">
         <div class="rfq-info blueprint-bg">
@@ -490,8 +469,8 @@
     </div>
   </div>
 
-  <script src="data.js?v=1228n"></script>
-  <script src="app.js?v=1228n"></script>
-  <script src="flow-simulator.js?v=1228a"></script>
+  <script src="data.js?v=1229a"></script>
+  <script src="app.js?v=1229a"></script>
+  <script src="flow-simulator.js?v=1229a"></script>
 </body>
 </html>
