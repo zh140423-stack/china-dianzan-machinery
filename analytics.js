@@ -1,0 +1,240 @@
+/* ==========================================================================
+   DIANZAN Machinery — Privacy-Safe Analytics & Conversion Tracking
+   - Independent analytics module for dianzanmachinery.com ONLY.
+   - Stays safely dormant (0 network calls, 0 console errors) until you set
+     your dedicated Machinery GA4 Measurement ID (ga4Id) or Yandex ID (ymId).
+   - Strictly strips/blocks buyer PII (emails, phones, names, notes, queries).
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const CONFIG = Object.assign(
+    {
+      // Paste your dedicated DIANZAN Machinery GA4 Measurement ID below (e.g. "G-XXXXXXXXXX"):
+      ga4Id: "",
+      // Optional dedicated Yandex Metrica Counter ID (integer > 0):
+      ymId: 0
+    },
+    window.DZ_MACHINERY_ANALYTICS_CONFIG || {}
+  );
+
+  const ATTR_KEY = "dz_machinery_attr_v1";
+  const PII_BLOCKLIST = new Set([
+    "email",
+    "phone",
+    "tel",
+    "whatsapp",
+    "contact",
+    "name",
+    "company",
+    "notes",
+    "message",
+    "body",
+    "href",
+    "url",
+    "full_url",
+    "query",
+    "search"
+  ]);
+
+  function sanitizeParams(raw) {
+    const clean = {};
+    if (!raw || typeof raw !== "object") return clean;
+    for (const [k, v] of Object.entries(raw)) {
+      const key = String(k).toLowerCase().trim();
+      if (!key || PII_BLOCKLIST.has(key)) continue;
+      if (v === undefined || v === null || v === "") continue;
+      if (typeof v === "boolean" || typeof v === "number") {
+        clean[key] = v;
+        continue;
+      }
+      const str = String(v).trim();
+      if (/@/.test(str) || /\?\S+=/.test(str) || /\+\d{6,}/.test(str)) continue;
+      clean[key] = str.slice(0, 80);
+    }
+    return clean;
+  }
+
+  function classifyChannel(utmSource, utmMedium, refHost) {
+    const src = (utmSource || "").toLowerCase();
+    const med = (utmMedium || "").toLowerCase();
+    const ref = (refHost || "").toLowerCase();
+
+    if (src.includes("whatsapp") || med.includes("whatsapp") || ref.includes("wa.me") || ref.includes("whatsapp")) {
+      return "whatsapp";
+    }
+    if (src.includes("email") || med.includes("email") || med === "edm" || src.includes("mail")) {
+      return "email";
+    }
+    if (src.includes("facebook") || src === "fb" || ref.includes("facebook.") || ref.includes("fb.com")) {
+      return "social_facebook";
+    }
+    if (src.includes("youtube") || src === "yt" || ref.includes("youtube.") || ref.includes("youtu.be")) {
+      return "social_youtube";
+    }
+    if (src.includes("linkedin") || ref.includes("linkedin.")) {
+      return "social_linkedin";
+    }
+    if (src.includes("tiktok") || ref.includes("tiktok.")) {
+      return "social_tiktok";
+    }
+    if (ref.includes("google.") || src === "google") {
+      return med.includes("cpc") || med.includes("ads") ? "google_ads" : "organic_google";
+    }
+    if (ref.includes("bing.") || src === "bing") {
+      return med.includes("cpc") || med.includes("ads") ? "bing_ads" : "organic_bing";
+    }
+    if (ref.includes("yandex.") || src === "yandex") {
+      return med.includes("cpc") || med.includes("direct") ? "yandex_ads" : "organic_yandex";
+    }
+    if (ref.includes("chatgpt.") || ref.includes("perplexity.") || ref.includes("claude.")) {
+      return "ai_search";
+    }
+    if (!ref || ref === location.hostname.toLowerCase()) {
+      return utmSource ? `campaign_${src.replace(/[^a-z0-9_-]/g, "")}` : "direct";
+    }
+    return "referral";
+  }
+
+  function captureAttribution() {
+    let existing = null;
+    try {
+      const saved = sessionStorage.getItem(ATTR_KEY);
+      if (saved) existing = JSON.parse(saved);
+    } catch (_) {
+      existing = null;
+    }
+
+    const params = new URLSearchParams(window.location.search || "");
+    const utmSource = params.get("utm_source") || "";
+    const utmMedium = params.get("utm_medium") || "";
+    const utmCampaign = params.get("utm_campaign") || "";
+    const utmContent = params.get("utm_content") || "";
+
+    let refHost = "";
+    if (document.referrer) {
+      try {
+        refHost = new URL(document.referrer).hostname.toLowerCase();
+      } catch (_) {
+        refHost = "";
+      }
+    }
+
+    const hasIncoming = Boolean(
+      utmSource || utmMedium || utmCampaign || (refHost && refHost !== location.hostname.toLowerCase())
+    );
+    if (!existing || hasIncoming) {
+      const next = sanitizeParams({
+        source_channel: classifyChannel(utmSource, utmMedium, refHost),
+        utm_source: utmSource || undefined,
+        utm_medium: utmMedium || undefined,
+        utm_campaign: utmCampaign || undefined,
+        utm_content: utmContent || undefined,
+        ref_host: refHost && refHost !== location.hostname.toLowerCase() ? refHost : undefined,
+        landing_path: location.pathname
+      });
+      try {
+        sessionStorage.setItem(ATTR_KEY, JSON.stringify(next));
+      } catch (_) {
+        // Ignore restricted storage
+      }
+      return next;
+    }
+    return existing;
+  }
+
+  const ga4Id = typeof CONFIG.ga4Id === "string" ? CONFIG.ga4Id.trim() : "";
+  const ymId = Number(CONFIG.ymId) || 0;
+
+  if (ga4Id && /^G-[A-Z0-9]+$/i.test(ga4Id)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", ga4Id, {
+      send_page_view: false,
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`;
+    document.head.appendChild(s);
+  }
+
+  if (ymId > 0 && Number.isFinite(ymId)) {
+    window.ym =
+      window.ym ||
+      function () {
+        (window.ym.a = window.ym.a || []).push(arguments);
+      };
+    window.ym.l = Number(new Date());
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://mc.yandex.ru/metrika/tag.js";
+    document.head.appendChild(s);
+    window.ym(ymId, "init", {
+      clickmap: true,
+      trackLinks: false,
+      accurateTrackBounce: true,
+      webvisor: false
+    });
+  }
+
+  function track(eventName, extra) {
+    const attr = captureAttribution();
+    const payload = Object.assign(
+      {
+        page_path: location.pathname,
+        page_lang: document.documentElement.lang || "en"
+      },
+      attr,
+      sanitizeParams(extra)
+    );
+
+    if (ga4Id && typeof window.gtag === "function") {
+      window.gtag("event", eventName, payload);
+    }
+    if (ymId > 0 && typeof window.ym === "function") {
+      window.ym(ymId, "reachGoal", eventName, payload);
+    }
+  }
+
+  window.dzMachineryTrack = track;
+
+  document.addEventListener("DOMContentLoaded", function () {
+    track("page_view", {
+      page_type: document.documentElement.getAttribute("data-page") || "seo_landing"
+    });
+
+    document.addEventListener("click", function (ev) {
+      const target = ev.target && ev.target.closest ? ev.target.closest("a, button") : null;
+      if (!target) return;
+
+      const href = target.getAttribute("href") || "";
+      if (href.includes("wa.me") || href.includes("whatsapp.com")) {
+        const eventName = target.id === "rfqWaBtn" ? "rfq_whatsapp_send" : "contact_click";
+        track(eventName, { channel: "whatsapp", element_id: target.id || "link" });
+        return;
+      }
+      if (href.startsWith("mailto:")) {
+        const eventName = target.id === "rfqEmailBtn" ? "rfq_email_send" : "contact_click";
+        track(eventName, { channel: "email", element_id: target.id || "link" });
+        return;
+      }
+      if (target.id === "rfqCopyBtn") {
+        track("rfq_copy", { channel: "copy" });
+      }
+    });
+
+    const rfqForm = document.getElementById("rfqForm");
+    if (rfqForm) {
+      rfqForm.addEventListener("submit", function () {
+        track("rfq_preview", { channel: "form" });
+      });
+    }
+  });
+})();

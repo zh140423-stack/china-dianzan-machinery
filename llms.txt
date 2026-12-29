@@ -1,0 +1,38 @@
+# DIANZAN Machinery
+
+> Direct China supplier of complete stone crushing plants, manufactured sand lines, tracked/tire mobile crushing stations, industrial grinding mills, and gold/copper/iron mineral processing plants (50–600 TPH / 50–500 TPD).
+
+## Core Hubs
+- [Home (English)](https://dianzanmachinery.com/): Interactive 3D plant flowsheet simulator, 6 equipment series, 12 turnkey plant configurations, and structured RFQ configurator.
+- [Equipment Catalog — 44 Models](https://dianzanmachinery.com/products.html): Searchable catalog across crushing, sand making, mobile stations, mineral beneficiation, grinding mills, and feeding/screening.
+- [Turnkey Plant Solutions — 12 Flowsheets](https://dianzanmachinery.com/solutions.html): Complete aggregate crushing, wet/dry sand making, mobile rock crushing, gold gravity, copper flotation, and magnetite separation flowsheets.
+- [Русский (Russian Hub)](https://dianzanmachinery.com/ru/): Дробильно-сортировочные комплексы, пескопроизводящие линии VSI, мобильные ДСК и обогатительное оборудование.
+- [Español (Spanish Hub)](https://dianzanmachinery.com/es/): Plantas completas de trituración, arena manufacturada VSI, estaciones móviles y beneficio mineral.
+
+## Equipment Series (44 Models)
+- **Primary & Secondary Crushing**: PE Classic Primary Jaw Crusher, CJ / PEW European Jaw Crusher, PEX Fine Jaw Crusher, HPT / HST Hydraulic Cone Crusher, PF / CI5X Impact Crusher, PCZ Heavy Hammer Crusher, 2PG Double-Roller Crusher.
+- **Manufactured Sand & Washing**: VSI6X Vertical Impact Sand Maker, HVI Sand Maker, Dry Sand Making Tower, XS Wheel Sand Washer, XL Spiral Sand Washer, Fine Sand Recovery Unit.
+- **Mobile Crushing & Screening**: Tracked Mobile Jaw Plant, Tracked Cone Plant, Mobile Impact & Recycling Plant, Tire-Type Mobile Crushing Station, Mobile Sand Plant, Tracked Screening Plant.
+- **Mineral Processing & Beneficiation**: MQG / MQY Ball Mill, MBS Rod Mill, SF / JJF / XCF Flotation Machine, CTB Wet Drum Magnetic Separator, 6S Shaking Table, STLB Centrifugal Gold Concentrator, FG Spiral Classifier, NZS Thickener, Hydrocyclone Cluster, Filter Press, Conditioning Tank, Slurry Pump, Washing Trommel.
+- **Industrial Grinding & Drying**: MTW European Trapezium Mill, R-Series Raymond Roller Mill, HGM Ultrafine Grinding Mill, Industrial Rotary Drum Dryer.
+- **Feeding, Screening & Dust Control**: GZD / TSW Grizzly Feeder, YZS / S5X Vibrating Screen, B6X Belt Conveyor, NE Bucket Elevator, Overband Magnet, Surge Bin, Pulse-Jet Bag Filter, Electromagnetic Vibratory Feeder.
+
+## Turnkey Plant Configurations (12 Solutions)
+- [50–100 TPH Limestone Crushing Plant](https://dianzanmachinery.com/solutions/limestone-100.html)
+- [150–250 TPH Granite / Basalt Aggregate Line](https://dianzanmachinery.com/solutions/granite-200.html)
+- [100–200 TPH River Pebble Sand Making Line](https://dianzanmachinery.com/solutions/sand-150.html)
+- [100–200 TPH Mobile Hard Rock Plant](https://dianzanmachinery.com/solutions/mobile-150.html)
+- [50–150 TPD Hard-Rock Gold Gravity Plant](https://dianzanmachinery.com/solutions/gold-100.html)
+- [200–500 TPD Copper Sulfide Flotation Plant](https://dianzanmachinery.com/solutions/copper-300.html)
+- [Wet Magnetite Separation Line](https://dianzanmachinery.com/solutions/iron-magnetic.html)
+- [Placer Gold Washing & Recovery Plant](https://dianzanmachinery.com/solutions/placer.html)
+- [Dry Sand from Crushed Chips](https://dianzanmachinery.com/solutions/dry-sand.html)
+- [Recycled Concrete Aggregates Line](https://dianzanmachinery.com/solutions/recycling.html)
+- [Limestone Powder Grinding Plant](https://dianzanmachinery.com/solutions/powder.html)
+- [Hammer Crushing for Low-Abrasion Limestone](https://dianzanmachinery.com/solutions/hammer-line.html)
+
+## Quotation Requirements & Contact
+- Required inputs for flowsheet & quotation: raw material / ore type, max feed lump size (mm), target output fractions (mm / mesh), required capacity (TPH or TPD), and destination port.
+- Email: sales@dianzanmachinery.com
+- WhatsApp: +86 158 3808 8899
+- Sitemap: https://dianzanmachinery.com/sitemap.xml

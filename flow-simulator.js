@@ -139,7 +139,7 @@
   const LINES = [
     {
       id: "granite",
-      image: "assets/products/sim-plant-granite.jpg",
+      image: "assets/products/sim-plant-granite.webp",
       materialKey: "granite",
       plantTypeKey: "stationary",
       rockColors: ["#787f87", "#949ca6", "#5e646c", "#b0b7c0"],
@@ -172,7 +172,7 @@
     },
     {
       id: "limestone",
-      image: "assets/products/sim-plant-limestone.jpg",
+      image: "assets/products/sim-plant-limestone.webp",
       materialKey: "limestone",
       plantTypeKey: "stationary",
       rockColors: ["#d4d1c7", "#bfbba9", "#e5e2d9", "#9e9a8d"],
@@ -204,7 +204,7 @@
     },
     {
       id: "sand",
-      image: "assets/products/sim-plant-sand.jpg",
+      image: "assets/products/sim-plant-sand.webp",
       materialKey: "pebble",
       plantTypeKey: "sand",
       rockColors: ["#c9b99b", "#a8987c", "#dfd3be", "#8c7f6a"],
@@ -235,7 +235,7 @@
     },
     {
       id: "mineral",
-      image: "assets/products/sim-plant-mineral.jpg",
+      image: "assets/products/sim-plant-mineral.webp",
       materialKey: "gold",
       plantTypeKey: "mineral",
       rockColors: ["#9a7b4f", "#b8965d", "#6f5d44", "#d4b475"],

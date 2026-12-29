@@ -8,3 +8,7 @@
 - 图片来自既有素材、整机单页画册及新增设备示意图。最终以实际供货图纸和照片为准。
 
 生产线通过 equipment[].id 关联产品，variant 对应规格表首列，kind 标记可选、备选或集成，featured 为主图用的设备 ID。新增未定型设备以选型条件替代额定参数。图片含 AI 生成示意，发布前应按实际供应商资料核对。
+
+## 独立站流量统计（GA4 / Yandex Metrica）
+- 本站使用独立统计模块 `analytics.js`（默认静默不发请求，避免无 ID 报错）。
+- 创建 `dianzanmachinery.com` 专属 GA4 媒体资源后，只需在 `analytics.js` 顶部 `ga4Id: ""` 中填入 `G-XXXXXXXXXX` 即可自动启用全站页面浏览、WhatsApp/Email 点击及 RFQ 表单事件追踪。

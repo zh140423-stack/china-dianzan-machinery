@@ -6,16 +6,16 @@ Reads data.js (single source of truth) and generates:
   - 44 individual equipment landing pages:   equipment/<model-id>.html
   - 12 turnkey plant solution landing pages: solutions/<solution-id>.html
   - 2 multilingual native SEO hubs:          ru/index.html, es/index.html
-  - Updated sitemap.xml (61 canonical HTTPS URLs)
+  - Updated sitemap.xml (61 canonical HTTPS URLs with xhtml:link hreflang)
   - Clean collapsible static SEO link index inside index.html
 """
 
 import html
 import json
-import os
 import re
 from datetime import date
 from pathlib import Path
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_JS = ROOT / "data.js"
@@ -47,6 +47,50 @@ def esc(text):
 
 def join_meta(*parts):
     return " · ".join(p for p in parts if p)
+
+
+def smart_truncate(text, max_len, ellipsis=""):
+    s = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(s) <= max_len:
+        return s
+    limit = max_len - len(ellipsis)
+    cut = s[:limit].rstrip(" ,;:-/|(")
+    if " " in cut and len(cut) > 15:
+        cut = cut.rsplit(" ", 1)[0].rstrip(" ,;:-/|(")
+    return cut + ellipsis
+
+
+def smart_title(base, suffix=" | DIANZAN", max_len=60):
+    base = re.sub(r"\s+", " ", str(base or "")).strip()
+    if len(base) + len(suffix) <= max_len:
+        return base + suffix
+    avail = max_len - len(suffix)
+    return smart_truncate(base, avail) + suffix
+
+
+def smart_desc(text, max_len=155):
+    s = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(s) <= max_len:
+        return s
+    cut = s[: max_len - 1]
+    # Prefer ending at a sentence boundary if reasonable
+    last_dot = cut.rfind(". ")
+    if last_dot >= 85:
+        return cut[: last_dot + 1].strip()
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0].rstrip(" ,;:-/|(")
+    return cut + "."
+
+
+def image_dims(rel_path):
+    p = ROOT / rel_path
+    if p.exists():
+        try:
+            with Image.open(p) as im:
+                return im.size
+        except Exception:
+            pass
+    return (1152, 864)
 
 
 def jsonld_script(obj):
@@ -82,7 +126,7 @@ def common_styles_inline():
     .seo-crumb a{color:#0f172a;text-decoration:none;font-weight:500;}
     .seo-crumb a:hover{color:#c85a17;}
     .seo-hero-grid{display:grid;grid-template-columns:minmax(260px,460px) 1fr;gap:32px;align-items:start;margin-bottom:40px;}
-    .seo-hero-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid #e2e8f0;background:#0f172a;}
+    .seo-hero-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid #e2e8f0;background:#0f172a;}
     .seo-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#fff7ed;color:#c2410c;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px;}
     .seo-h1{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.2;margin:0 0 12px;color:#0f172a;}
     .seo-lead{font-size:15.5px;line-height:1.7;color:#334155;margin:0 0 20px;}
@@ -107,13 +151,17 @@ def common_styles_inline():
     .seo-steps{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 0;}
     .seo-step{background:#0f172a;color:#f8fafc;padding:8px 14px;border-radius:8px;font-size:13.5px;font-weight:600;}
     .seo-arrow{color:#c85a17;font-weight:700;}
+    .seo-faq{display:grid;gap:10px;}
+    .seo-faq details{border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;background:#f8fafc;}
+    .seo-faq summary{cursor:pointer;font-weight:700;color:#0f172a;font-size:14.5px;}
+    .seo-faq p{margin:8px 0 0;color:#334155;font-size:14px;line-height:1.65;}
     @media (max-width:860px){.seo-hero-grid{grid-template-columns:1fr;}}
   </style>"""
 
 
 def page_header(prefix="../", lang="en", active="products"):
     nav_labels = {
-        "en": ("Home", "Products", "Plant Solutions", "Get Quote", "Direct China Mining & Aggregate Equipment Supply | Complete Plant Engineering + OEM Wear Parts"),
+        "en": ("Home", "Products", "Plant Solutions", "Get Quote", "Direct China Mining & Aggregate Equipment Supply | Complete Plant Engineering & Commissioning"),
         "ru": ("Главная", "Оборудование", "Линии под ключ", "Запрос цены", "Прямые поставки дробильно-сортировочного и обогатительного оборудования из Китая"),
         "es": ("Inicio", "Equipos", "Plantas Completas", "Cotizar", "Suministro Directo desde China | Plantas de Trituración, Arena y Beneficio Mineral"),
     }[lang]
@@ -137,7 +185,7 @@ def page_header(prefix="../", lang="en", active="products"):
   <header class="site-header">
     <div class="container nav-inner">
       <a href="{prefix}index.html" class="brand-link">
-        <img src="{prefix}assets/logo-dianzan.png" alt="DIANZAN Machinery Logo" class="brand-logo" />
+        <img src="{prefix}assets/logo-dianzan.png" alt="DIANZAN Machinery Logo" class="brand-logo" width="40" height="40" />
         <span class="brand-text">
           <span class="brand-name">DIANZAN</span>
           <span class="brand-sub">MACHINERY</span>
@@ -164,13 +212,13 @@ def page_footer(prefix="../"):
       <div class="footer-grid">
         <div>
           <a href="{prefix}index.html" class="brand-link" style="margin-bottom:14px;">
-            <img src="{prefix}assets/logo-dianzan.png" alt="DIANZAN Machinery" class="brand-logo" />
+            <img src="{prefix}assets/logo-dianzan.png" alt="DIANZAN Machinery" class="brand-logo" width="40" height="40" />
             <span class="brand-text">
               <span class="brand-name">DIANZAN</span>
               <span class="brand-sub">MACHINERY</span>
             </span>
           </a>
-          <p style="font-size:13.5px;line-height:1.65;margin:0;">China-based supplier of complete stone crushing, sand making, mobile crushing, and mineral processing equipment backed by factory-matched OEM wear parts support.</p>
+          <p style="font-size:13.5px;line-height:1.65;margin:0;">China-based supplier of complete stone crushing, sand making, mobile crushing, and mineral processing equipment with engineering and commissioning support.</p>
         </div>
         <div>
           <h4 class="footer-heading">Quick Navigation</h4>
@@ -195,7 +243,26 @@ def page_footer(prefix="../"):
         <span style="font-family:var(--font-mono);font-size:11.5px;"><a href="{prefix}index.html" style="color:inherit;">EN</a> · <a href="{prefix}ru/" style="color:inherit;">RU</a> · <a href="{prefix}es/" style="color:inherit;">ES</a></span>
       </div>
     </div>
-  </footer>"""
+  </footer>
+  <script defer src="{prefix}analytics.js?v=1229a"></script>"""
+
+
+def faq_html_block(faqs, heading="Frequently Asked Questions"):
+    items = []
+    for idx, (q, a) in enumerate(faqs):
+        open_attr = " open" if idx == 0 else ""
+        items.append(
+            f"        <details{open_attr}>\n"
+            f"          <summary>{esc(q)}</summary>\n"
+            f"          <p>{esc(a)}</p>\n"
+            f"        </details>"
+        )
+    return f"""      <section class="seo-card">
+        <h2>{esc(heading)}</h2>
+        <div class="seo-faq">
+{chr(10).join(items)}
+        </div>
+      </section>"""
 
 
 def build_equipment_pages(data):
@@ -217,9 +284,10 @@ def build_equipment_pages(data):
             cap = loc(m.get("capacity"), "en") or "Custom"
             max_feed = loc(m.get("maxFeed"), "en") or "On request"
             power = loc(m.get("power"), "en") or "Matched to model"
-            mats_en = loc(m.get("materials"), "en")
-            img_rel = m.get("image") or "assets/hero-banner.jpg"
+            mats_en = loc(m.get("materials"), "en") or "mining and aggregate operations"
+            img_rel = m.get("image") or "assets/hero-banner.webp"
             img_abs = f"{BASE_URL}/{img_rel}"
+            img_w, img_h = image_dims(img_rel)
             canonical = f"{BASE_URL}/equipment/{mid}.html"
             urls.append((canonical, "0.8"))
 
@@ -235,30 +303,56 @@ def build_equipment_pages(data):
                 headers = []
 
             model_codes = [loc(r[0], "en") for r in spec_rows if r][:12]
-            kw_list = [name_en, series_en, f"{name_en} manufacturer", f"{name_en} price", f"{name_en} specs", mats_en, name_ru, name_es] + model_codes
+            kw_list = [name_en, series_en, f"{name_en} manufacturer", f"{name_en} specs", mats_en, name_ru, name_es] + model_codes
             keywords = ", ".join(k for k in kw_list if k)
 
-            title = f"{name_en} ({cap}) | Specs & Factory Quote | DIANZAN Machinery"
-            meta_desc = f"{name_en} for {mats_en or 'mining and quarry operations'}. Capacity: {cap}, Max Feed: {max_feed}, Power: {power}. {desc_en} Direct factory supply from China."
+            title = smart_title(f"{name_en} Specs & Quote", suffix=" | DIANZAN", max_len=60)
+            if len(title) > 60:
+                title = smart_title(name_en, suffix=" | DIANZAN", max_len=60)
+            meta_desc = smart_desc(
+                f"{name_en} for {mats_en}. Capacity: {cap}; Power: {power}. {desc_en}",
+                max_len=155,
+            )
+
+            faqs = [
+                (
+                    f"What are the capacity and power range of the {name_en}?",
+                    f"The {name_en} covers a reference capacity of {cap} with maximum feed size {max_feed} and motor power {power}. Exact throughput depends on feed rock hardness, moisture, and operating settings.",
+                ),
+                (
+                    f"What materials is the {name_en} suitable for?",
+                    f"This machine is engineered for {mats_en} within {series_en.lower()} circuits and can be configured as a standalone unit or integrated into a complete stationary or mobile plant.",
+                ),
+                (
+                    f"What details are required for a {name_en} quotation?",
+                    f"Provide your raw material type, feed lump size (mm), target discharge gradation, required capacity (TPH or TPD), power voltage/frequency, and destination port so our engineers can size the exact model.",
+                ),
+            ]
 
             jsonld = {
                 "@context": "https://schema.org",
                 "@graph": [
                     {
-                        "@type": "Product",
-                        "name": name_en,
-                        "image": img_abs,
+                        "@type": "ItemPage",
+                        "url": canonical,
+                        "name": title,
                         "description": meta_desc,
-                        "sku": mid,
-                        "category": series_en,
-                        "brand": {"@type": "Brand", "name": "DIANZAN Machinery"},
-                        "manufacturer": {"@type": "Organization", "name": "DIANZAN Machinery", "url": BASE_URL},
-                        "offers": {
-                            "@type": "Offer",
-                            "url": canonical,
-                            "priceCurrency": "USD",
-                            "availability": "https://schema.org/InStock",
-                            "seller": {"@type": "Organization", "name": "DIANZAN Machinery"},
+                        "primaryImageOfPage": {
+                            "@type": "ImageObject",
+                            "url": img_abs,
+                            "width": img_w,
+                            "height": img_h,
+                        },
+                        "mainEntity": {
+                            "@type": "Service",
+                            "name": f"{name_en} Industrial Supply",
+                            "serviceType": series_en,
+                            "description": meta_desc,
+                            "provider": {
+                                "@type": "Organization",
+                                "name": "DIANZAN Machinery",
+                                "url": BASE_URL,
+                            },
                         },
                     },
                     {
@@ -267,6 +361,17 @@ def build_equipment_pages(data):
                             {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE_URL}/"},
                             {"@type": "ListItem", "position": 2, "name": "Products", "item": f"{BASE_URL}/products.html"},
                             {"@type": "ListItem", "position": 3, "name": name_en, "item": canonical},
+                        ],
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": q,
+                                "acceptedAnswer": {"@type": "Answer", "text": a},
+                            }
+                            for q, a in faqs
                         ],
                     },
                 ],
@@ -303,7 +408,6 @@ def build_equipment_pages(data):
         <p style="font-size:12.5px;color:#64748b;margin:12px 0 0;">Data are indicative and vary by feed rock hardness, moisture, and closed-side setting. Contact our engineering team to confirm exact sizing.</p>
       </section>"""
 
-            # Related plant solutions using this machine
             used_in = [s for s in solutions if any(eq.get("id") == mid for eq in s.get("equipment", []))]
             sol_html = ""
             if used_in:
@@ -318,7 +422,6 @@ def build_equipment_pages(data):
         <div class="seo-related-grid">{sol_cards}</div>
       </section>"""
 
-            # Related models in same series
             siblings = [x for x in models if x["id"] != mid][:6]
             sib_cards = "".join(
                 f'<a class="seo-rel-card" href="{esc(x["id"])}.html">'
@@ -344,13 +447,16 @@ def build_equipment_pages(data):
   <meta name="keywords" content="{esc(keywords)}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="{esc(canonical)}" />
-  <meta property="og:type" content="product" />
+  <link rel="alternate" hreflang="en" href="{esc(canonical)}" />
+  <link rel="alternate" hreflang="x-default" href="{esc(canonical)}" />
+  <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DIANZAN Machinery" />
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(meta_desc)}" />
   <meta property="og:url" content="{esc(canonical)}" />
   <meta property="og:image" content="{esc(img_abs)}" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{esc(img_abs)}" />
   <link rel="icon" type="image/png" href="../assets/logo-dianzan.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -370,7 +476,7 @@ def build_equipment_pages(data):
     </nav>
 
     <div class="seo-hero-grid">
-      <img class="seo-hero-img" src="../{esc(img_rel)}" alt="{esc(name_en)} — DIANZAN Machinery" loading="eager" />
+      <img class="seo-hero-img" src="../{esc(img_rel)}" alt="{esc(name_en)} — DIANZAN Machinery" width="{img_w}" height="{img_h}" fetchpriority="high" decoding="async" />
       <div>
         <span class="seo-badge">{esc(series_en)}</span>
         <h1 class="seo-h1">{esc(name_en)}</h1>
@@ -393,6 +499,7 @@ def build_equipment_pages(data):
 {hl_html}
 {table_html}
 {sol_html}
+{faq_html_block(faqs)}
 {sib_html}
   </main>
 {page_footer(prefix="../")}
@@ -414,7 +521,7 @@ def build_solution_pages(data):
         title_en = loc(sol["title"], "en")
         title_ru = loc(sol["title"], "ru")
         title_es = loc(sol["title"], "es")
-        cap = loc(sol.get("capacity"), "en")
+        cap = loc(sol.get("capacity"), "en") or "Custom by Project"
         mats_en = loc(sol.get("materials"), "en")
         out_sizes = loc(sol.get("outputSizes"), "en")
         note_en = loc(sol.get("note"), "en")
@@ -422,12 +529,28 @@ def build_solution_pages(data):
         canonical = f"{BASE_URL}/solutions/{sid}.html"
         urls.append((canonical, "0.85"))
 
-        page_title = f"{title_en} | Complete Flowsheet & Equipment List | DIANZAN Machinery"
-        cap_part = f" ({cap})" if cap else ""
+        page_title = smart_title(f"{title_en} Flowsheet", suffix=" | DIANZAN", max_len=60)
+        if len(page_title) > 60:
+            page_title = smart_title(title_en, suffix=" | DIANZAN", max_len=60)
         out_part = f" Output: {out_sizes}." if out_sizes else ""
-        meta_desc = f"{title_en}{cap_part} for {mats_en}.{out_part} {note_en} Complete plant engineering, equipment list & factory quotation from China."
+        meta_desc = smart_desc(
+            f"{title_en} ({cap}) for {mats_en}.{out_part} Complete process flowsheet and equipment list from China.",
+            max_len=155,
+        )
         flow_kw = f"{cap} plant flowsheet" if cap else "turnkey plant flowsheet"
         keywords = f"{title_en}, {mats_en} crushing plant, {flow_kw}, {title_ru}, {title_es}, DIANZAN Machinery"
+
+        flow_summary = " → ".join(flow_en) if flow_en else "Feeding → Crushing → Screening"
+        faqs = [
+            (
+                f"What is the typical process flowsheet for the {title_en}?",
+                f"The reference circuit follows: {flow_summary}. Equipment sizing is adjusted to your feed lump size, material hardness, and target output gradation ({out_sizes or 'project specification'}).",
+            ),
+            (
+                f"How can I customize the {title_en} for my site capacity?",
+                f"Share your target throughput ({cap} reference), raw feed characteristics ({mats_en}), power availability, and destination port to receive a tailored equipment list and layout.",
+            ),
+        ]
 
         jsonld = {
             "@context": "https://schema.org",
@@ -446,6 +569,17 @@ def build_solution_pages(data):
                         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE_URL}/"},
                         {"@type": "ListItem", "position": 2, "name": "Plant Solutions", "item": f"{BASE_URL}/solutions.html"},
                         {"@type": "ListItem", "position": 3, "name": title_en, "item": canonical},
+                    ],
+                },
+                {
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a},
+                        }
+                        for q, a in faqs
                     ],
                 },
             ],
@@ -492,6 +626,8 @@ def build_solution_pages(data):
   <meta name="keywords" content="{esc(keywords)}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="{esc(canonical)}" />
+  <link rel="alternate" hreflang="en" href="{esc(canonical)}" />
+  <link rel="alternate" hreflang="x-default" href="{esc(canonical)}" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="DIANZAN Machinery" />
   <meta property="og:title" content="{esc(page_title)}" />
@@ -499,6 +635,7 @@ def build_solution_pages(data):
   <meta property="og:url" content="{esc(canonical)}" />
   <meta property="og:image" content="{BASE_URL}/assets/products/plant-aggregate-line.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{BASE_URL}/assets/products/plant-aggregate-line.jpg" />
   <link rel="icon" type="image/png" href="../assets/logo-dianzan.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -521,7 +658,7 @@ def build_solution_pages(data):
       <h1 class="seo-h1">{esc(title_en)}</h1>
       <p class="seo-lead">{esc(note_en)}</p>
       <div class="seo-kpi-grid">
-        <div class="seo-kpi"><div class="seo-kpi-label">Design Capacity</div><div class="seo-kpi-val">{esc(cap or "Custom by Project")}</div></div>
+        <div class="seo-kpi"><div class="seo-kpi-label">Design Capacity</div><div class="seo-kpi-val">{esc(cap)}</div></div>
         <div class="seo-kpi"><div class="seo-kpi-label">Feed Materials</div><div class="seo-kpi-val">{esc(mats_en)}</div></div>
         <div class="seo-kpi"><div class="seo-kpi-label">Output Fractions</div><div class="seo-kpi-val">{esc(out_sizes)}</div></div>
       </div>
@@ -543,6 +680,8 @@ def build_solution_pages(data):
       <div class="seo-related-grid">{''.join(eq_cards)}</div>
     </section>
 
+{faq_html_block(faqs)}
+
     <section class="seo-card">
       <h2>Other Complete Plant Solutions</h2>
       <div class="seo-related-grid">{other_cards}</div>
@@ -562,21 +701,21 @@ def build_lang_hub(data, lang):
     canonical = f"{BASE_URL}/{lang}/"
 
     if lang == "ru":
-        title = "Дробильно-сортировочные комплексы, щековые и конусные дробилки, обогатительное оборудование из Китая | DIANZAN Machinery"
-        desc = "Прямые поставки дробильных линий 50–600 т/ч, щековых дробилок PE/CJ, конусных дробилок HPT, пескопроизводящих линий VSI, мобильных ДСК, шаровых мельниц и ЗИФ (золото/медь) из Китая."
+        title = "Дробильные и обогатительные линии из Китая | DIANZAN"
+        desc = "Прямые поставки ДСК 50–600 т/ч, щековых дробилок PE/CJ, конусных HPT, линий песка VSI, мобильных ДСК и ЗИФ (золото/медь) из Китая."
         keywords = "дробильно-сортировочный комплекс, щековая дробилка купить, конусная дробилка HPT, мобильная дробильная установка, линия производства песка VSI, шаровая мельница, золотоизвлекательная фабрика, флотация медной руды, оборудование для карьера Китай"
         h1 = "Дробильно-сортировочные комплексы, производство песка и обогащение руд"
-        lead = "Комплектные линии дробления 50–600 т/ч, стационарные и мобильные ДСК, установки для гранита, базальта, известняка, речной гальки, а также линии обогащения золота и меди напрямую с заводов Китая с заводскими изнашиваемыми запчастями."
+        lead = "Комплектные линии дробления 50–600 т/ч, стационарные и мобильные ДСК, установки для гранита, базальта, известняка, речной гальки, а также линии обогащения золота и меди напрямую с заводов Китая."
         sec_eq = "Каталог оборудования — 6 серий (44 модели)"
         sec_sol = "Готовые технологические линии под ключ (12 решений)"
         cta_sim = "Открыть 3D-симулятор линии"
         cta_rfq = "Запросить расчёт и КП"
     else:
-        title = "Plantas de Trituración de Piedra, Trituradoras de Mandíbula y Cono, Equipos de Minería | DIANZAN Machinery"
-        desc = "Fabricante y proveedor directo en China de plantas completas de trituración (50–600 TPH), trituradoras de mandíbula PE/CJ, cono HPT, plantas de arena VSI, estaciones móviles y plantas de procesamiento de oro y cobre."
+        title = "Plantas de Trituración y Equipos Mineros | DIANZAN"
+        desc = "Plantas completas de trituración (50–600 TPH), trituradoras de mandíbula PE/CJ, cono HPT, arena VSI, estaciones móviles y plantas de oro y cobre."
         keywords = "planta de trituración de piedra, trituradora de mandíbula PE, trituradora de cono HPT, máquina de arena VSI, planta móvil de trituración, molino de bolas, planta de procesamiento de oro, planta de flotación de cobre, maquinaria minera China"
         h1 = "Plantas de Trituración, Producción de Arena y Procesamiento de Minerales"
-        lead = "Líneas completas de trituración de 50 a 600 TPH, plantas móviles, fabricación de arena VSI y plantas de beneficio de oro, cobre y hierro directamente desde China con repuestos de desgaste OEM."
+        lead = "Líneas completas de trituración de 50 a 600 TPH, plantas móviles, fabricación de arena VSI y plantas de beneficio de oro, cobre y hierro directamente desde China con soporte técnico."
         sec_eq = "Catálogo de Equipos — 6 Series (44 Modelos)"
         sec_sol = "Soluciones de Plantas Completas (12 Configuraciones)"
         cta_sim = "Abrir Simulador 3D"
@@ -635,6 +774,8 @@ def build_lang_hub(data, lang):
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:url" content="{esc(canonical)}" />
   <meta property="og:image" content="{BASE_URL}/assets/hero-banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="{BASE_URL}/assets/hero-banner.jpg" />
   <link rel="icon" type="image/png" href="../assets/logo-dianzan.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -709,12 +850,22 @@ def inject_index_directory(data):
 
 
 def write_sitemap(url_entries):
-    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    hub_urls = {f"{BASE_URL}/", f"{BASE_URL}/ru/", f"{BASE_URL}/es/"}
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+        '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ]
     for url, prio in url_entries:
         lines.append("  <url>")
         lines.append(f"    <loc>{esc(url)}</loc>")
         lines.append(f"    <lastmod>{LASTMOD}</lastmod>")
         lines.append(f"    <priority>{prio}</priority>")
+        if url in hub_urls:
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{BASE_URL}/"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="ru" href="{BASE_URL}/ru/"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="es" href="{BASE_URL}/es/"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE_URL}/"/>')
         lines.append("  </url>")
     lines.append("</urlset>")
     SITEMAP_XML.write_text("\n".join(lines) + "\n", encoding="utf-8")

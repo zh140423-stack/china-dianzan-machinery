@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dianzanmachinery.com/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dianzanmachinery.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dianzanmachinery.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dianzanmachinery.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dianzanmachinery.com/"/>
   </url>
   <url>
     <loc>https://dianzanmachinery.com/products.html</loc>
@@ -19,11 +24,19 @@
     <loc>https://dianzanmachinery.com/ru/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dianzanmachinery.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dianzanmachinery.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dianzanmachinery.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dianzanmachinery.com/"/>
   </url>
   <url>
     <loc>https://dianzanmachinery.com/es/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dianzanmachinery.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dianzanmachinery.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://dianzanmachinery.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dianzanmachinery.com/"/>
   </url>
   <url>
     <loc>https://dianzanmachinery.com/equipment/pe-cj-jaw-crusher.html</loc>

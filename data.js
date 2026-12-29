@@ -10,23 +10,23 @@ window.DIANZAN_DATA = {
   },
   "UI_TEXT": {
     "en": {
-      "metaTitleHome": "Crushing, Sand Making & Mineral Processing | DIANZAN Machinery",
-      "metaTitleProducts": "Mining & Aggregate Equipment | DIANZAN Machinery",
-      "metaTitleSolutions": "Plant Layouts & Equipment Selection | DIANZAN Machinery",
-      "topBarTag": "Direct China Mining & Aggregate Equipment Supply | Complete Plant Engineering + OEM Wear Parts",
+      "metaTitleHome": "Stone Crushing & Mineral Processing Plants | DIANZAN",
+      "metaTitleProducts": "Mining & Aggregate Equipment (44 Models) | DIANZAN",
+      "metaTitleSolutions": "Turnkey Crushing & Mineral Plant Solutions | DIANZAN",
+      "topBarTag": "Direct China Mining & Aggregate Equipment Supply | Complete Plant Engineering & Commissioning",
       "navHome": "Home",
       "navProducts": "Products",
       "navSolutions": "Plant Solutions",
       "navApplications": "Applications",
       "navCases": "Configurations",
-      "navService": "EPC & Wear Parts",
+      "navService": "EPC & Commissioning",
       "navContact": "Get Quote",
       "megaViewAll": "Explore Full 6-Series Product Center →",
       "heroSlides": [
         {
           "eyebrow": "COMPLETE QUARRY & MINING EQUIPMENT",
           "title": "Crushing, Sand Making & Mineral Processing",
-          "subtitle": "Complete crushing, sand-making, and mineral processing equipment from Henan — backed by factory-matched OEM wear parts.",
+          "subtitle": "Complete crushing, sand-making, and mineral processing equipment from China — engineered for turnkey plant commissioning.",
           "ctaPrimary": "Browse 6 Product Series",
           "ctaSecondary": "Configure Your Plant"
         },
@@ -82,8 +82,8 @@ window.DIANZAN_DATA = {
       "secCasesSub": "Examples use feed rates. Images illustrate equipment and processes.",
       "caseBadge": "Illustration",
       "secServiceEyebrow": "WHY DIANZAN MACHINERY",
-      "secServiceTitle": "Integrated Complete-Plant Supply + Factory-Matched OEM Wear Parts",
-      "secServiceSub": "From turnkey equipment configuration to lifelong spare-parts continuity — one engineering team supporting your full plant lifecycle.",
+      "secServiceTitle": "Integrated Complete-Plant Supply & Commissioning Support",
+      "secServiceSub": "From process flowsheet design and equipment manufacturing to installation drawings and on-site commissioning.",
       "services": [
         {
           "num": "01",
@@ -97,8 +97,8 @@ window.DIANZAN_DATA = {
         },
         {
           "num": "03",
-          "title": "In-House Wear Castings Supply",
-          "desc": "Factory-matched Mn13Cr2/Mn18Cr2 jaw plates, cone mantles, blow bars, and ball mill liners built strictly to equipment drawings."
+          "title": "Matched Commissioning Spares Kit",
+          "desc": "Initial commissioning spare parts kit, electrical control cabinets, and maintenance schedules supplied with each complete plant."
         },
         {
           "num": "04",
@@ -150,7 +150,7 @@ window.DIANZAN_DATA = {
       "dockWa": "WhatsApp",
       "dockQuote": "Quote",
       "dockTop": "Top",
-      "footerAbout": "China-based supplier of complete stone crushing, sand making, mobile crushing, and mineral processing equipment backed by factory-matched OEM wear parts support.",
+      "footerAbout": "China-based supplier of complete stone crushing, sand making, mobile crushing, and mineral processing equipment with engineering and commissioning support.",
       "footerSeries": "Equipment Series",
       "footerQuick": "Quick Navigation",
       "footerContact": "Direct Contact",
@@ -251,23 +251,23 @@ window.DIANZAN_DATA = {
       "render": "AI illustration"
     },
     "ru": {
-      "metaTitleHome": "Дробление, песок и обогащение | DIANZAN Machinery",
-      "metaTitleProducts": "Горное и дробильное оборудование | DIANZAN Machinery",
-      "metaTitleSolutions": "Схемы и подбор оборудования | DIANZAN Machinery",
-      "topBarTag": "Прямые поставки горного оборудования из Китая | Производство в Хэнани + заводские изнашиваемые ЗИП",
+      "metaTitleHome": "Дробильные и обогатительные линии | DIANZAN Machinery",
+      "metaTitleProducts": "Каталог горного оборудования (44 модели) | DIANZAN",
+      "metaTitleSolutions": "Готовые линии дробления и обогащения | DIANZAN",
+      "topBarTag": "Прямые поставки горного и дробильного оборудования из Китая | Проектирование линий и пусконаладка",
       "navHome": "Главная",
       "navProducts": "Каталог",
       "navSolutions": "Линии под ключ",
       "navApplications": "Отрасли",
       "navCases": "Комплектации",
-      "navService": "Сервис и ЗИП",
+      "navService": "Сервис и пусконаладка",
       "navContact": "Запрос цены",
       "megaViewAll": "Открыть полный каталог (6 серий) →",
       "heroSlides": [
         {
           "eyebrow": "КОМПЛЕКСНОЕ ГОРНО-ДРОБИЛЬНОЕ ОБОРУДОВАНИЕ",
           "title": "Дробление, песок и обогащение",
-          "subtitle": "Комплектные линии дробления, производства песка и обогащения из Хэнани с поддержкой заводских изнашиваемых запчастей.",
+          "subtitle": "Комплектные линии дробления, производства песка и обогащения руд напрямую с заводов Китая с инженерным сопровождением.",
           "ctaPrimary": "Смотреть 6 серий",
           "ctaSecondary": "Подобрать линию"
         },
@@ -323,8 +323,8 @@ window.DIANZAN_DATA = {
       "secCasesSub": "Примеры по подаче сырья. Изображения иллюстративные.",
       "caseBadge": "Иллюстрация",
       "secServiceEyebrow": "ПРЕИМУЩЕСТВА DIANZAN MACHINERY",
-      "secServiceTitle": "Комплектные линии оборудования + заводские изнашиваемые запчасти",
-      "secServiceSub": "От подбора технологической схемы до бесперебойной поставки сменных износостойких запчастей на весь срок службы линии.",
+      "secServiceTitle": "Комплектные линии оборудования и пусконаладка под ключ",
+      "secServiceSub": "От расчёта технологической схемы и комплектации оборудования до чертежей фундаментов и пусконаладки.",
       "services": [
         {
           "num": "01",
@@ -338,8 +338,8 @@ window.DIANZAN_DATA = {
         },
         {
           "num": "03",
-          "title": "Заводские износостойкие запчасти OEM",
-          "desc": "Щеки Mn13Cr2/Mn18Cr2, брони конусов, била и футеровки шаровых мельниц точно по чертежам оборудования."
+          "title": "Стартовый комплект ЗИП и автоматика",
+          "desc": "Поставка шкафов управления, датчиков и стартового комплекта запасных частей для планового ввода линии в эксплуатацию."
         },
         {
           "num": "04",
@@ -391,7 +391,7 @@ window.DIANZAN_DATA = {
       "dockWa": "WhatsApp",
       "dockQuote": "Запрос КП",
       "dockTop": "Вверх",
-      "footerAbout": "Поставка комплектного дробильно-сортировочного, пескопроизводящего и обогатительного оборудования из Китая с поддержкой заводских изнашиваемых запчастей.",
+      "footerAbout": "Поставка комплектного дробильно-сортировочного, пескопроизводящего и обогатительного оборудования из Китая с инженерным сопровождением.",
       "footerSeries": "Серии оборудования",
       "footerQuick": "Навигация",
       "footerContact": "Контакты",
@@ -492,23 +492,23 @@ window.DIANZAN_DATA = {
       "render": "Иллюстрация ИИ"
     },
     "es": {
-      "metaTitleHome": "Trituración, arena y procesamiento de minerales | DIANZAN Machinery",
-      "metaTitleProducts": "Equipos para minería y áridos | DIANZAN Machinery",
-      "metaTitleSolutions": "Procesos y selección de equipos | DIANZAN Machinery",
-      "topBarTag": "Suministro Directo desde China | Maquinaria Minera de Henan + Repuestos OEM de Desgaste",
+      "metaTitleHome": "Plantas de Trituración y Minería | DIANZAN Machinery",
+      "metaTitleProducts": "Catálogo de Equipos Mineros (44 Modelos) | DIANZAN",
+      "metaTitleSolutions": "Soluciones de Plantas Completas | DIANZAN Machinery",
+      "topBarTag": "Suministro Directo desde China | Ingeniería de Plantas Completas y Puesta en Marcha",
       "navHome": "Inicio",
       "navProducts": "Productos",
       "navSolutions": "Plantas",
       "navApplications": "Aplicaciones",
       "navCases": "Configuraciones",
-      "navService": "EPC y Repuestos",
+      "navService": "EPC y Puesta en Marcha",
       "navContact": "Cotizar",
       "megaViewAll": "Ver el Catálogo Completo de 6 Series →",
       "heroSlides": [
         {
           "eyebrow": "EQUIPOS COMPLETOS DE MINERÍA Y CANTERAS",
           "title": "Trituración, arena y procesamiento de minerales",
-          "subtitle": "Líneas completas de trituración, arena y beneficio mineral desde Henan, respaldadas por repuestos de desgaste OEM de fábrica.",
+          "subtitle": "Líneas completas de trituración, arena y beneficio mineral desde China con ingeniería y soporte de puesta en marcha.",
           "ctaPrimary": "Explorar 6 Series",
           "ctaSecondary": "Configurar Planta"
         },
@@ -564,8 +564,8 @@ window.DIANZAN_DATA = {
       "secCasesSub": "Ejemplos según la alimentación. Imágenes ilustrativas.",
       "caseBadge": "Ilustración",
       "secServiceEyebrow": "POR QUÉ DIANZAN MACHINERY",
-      "secServiceTitle": "Suministro Integral de Plantas + Repuestos OEM de Desgaste",
-      "secServiceSub": "Desde el diseño del diagrama de flujo hasta la continuidad permanente de repuestos de desgaste para toda la vida útil de su planta.",
+      "secServiceTitle": "Suministro Integral de Plantas y Puesta en Marcha",
+      "secServiceSub": "Desde el diseño del diagrama de flujo y fabricación hasta planos de cimentación y puesta en marcha en obra.",
       "services": [
         {
           "num": "01",
@@ -579,8 +579,8 @@ window.DIANZAN_DATA = {
         },
         {
           "num": "03",
-          "title": "Repuestos OEM de Desgaste de Fábrica",
-          "desc": "Mandíbulas Mn13Cr2/Mn18Cr2, mantos de cono, barras de impacto y revestimientos de molino fabricados exactamente según plano."
+          "title": "Kit Inicial de Repuestos y Control",
+          "desc": "Tableros de control eléctrico, documentación técnica y kit inicial de repuestos de puesta en marcha para cada línea completa."
         },
         {
           "num": "04",
@@ -632,7 +632,7 @@ window.DIANZAN_DATA = {
       "dockWa": "WhatsApp",
       "dockQuote": "Cotizar",
       "dockTop": "Subir",
-      "footerAbout": "Proveedor chino de plantas completas de trituración, arena manufacturada, equipos móviles y procesamiento de minerales con respaldo de repuestos OEM de desgaste.",
+      "footerAbout": "Proveedor chino de plantas completas de trituración, arena manufacturada, equipos móviles y procesamiento de minerales con soporte técnico.",
       "footerSeries": "Series de Equipos",
       "footerQuick": "Enlaces Rápidos",
       "footerContact": "Contacto Directo",
@@ -733,10 +733,10 @@ window.DIANZAN_DATA = {
       "render": "Ilustración IA"
     },
     "zh": {
-      "metaTitleHome": "矿山破碎、机制砂与选矿设备 | DIANZAN Machinery",
-      "metaTitleProducts": "矿山与砂石设备目录 | DIANZAN Machinery",
-      "metaTitleSolutions": "生产线工艺与设备选型 | DIANZAN Machinery",
-      "topBarTag": "中国源头矿山与砂石成套设备出口 | 河南一体化整机供应 + 原厂耐磨备件配套",
+      "metaTitleHome": "矿山破碎、机制砂与选矿成套设备 | DIANZAN Machinery",
+      "metaTitleProducts": "矿山与砂石成套设备目录 | DIANZAN Machinery",
+      "metaTitleSolutions": "成套生产线工艺与选型方案 | DIANZAN Machinery",
+      "topBarTag": "中国源头矿山与砂石成套设备出口 | 整线工艺设计与安装调试支持",
       "navHome": "首页",
       "navProducts": "产品中心",
       "navSolutions": "生产线方案",
@@ -749,7 +749,7 @@ window.DIANZAN_DATA = {
         {
           "eyebrow": "矿山破碎 · 机制砂 · 选矿成套设备",
           "title": "矿山破碎、机制砂与选矿设备",
-          "subtitle": "覆盖破碎、机制砂与选矿全系列成套设备，提供整机与原厂耐磨备件一体化交付保障。",
+          "subtitle": "覆盖破碎、机制砂与选矿全系列成套设备，提供工艺流程设计、整机交付与安装调试支持。",
           "ctaPrimary": "查看六大产品系列",
           "ctaSecondary": "在线配置生产线"
         },
@@ -805,8 +805,8 @@ window.DIANZAN_DATA = {
       "secCasesSub": "以下示例按原料处理量标注，图片用于说明设备与工艺。",
       "caseBadge": "产品示意图",
       "secServiceEyebrow": "WHY DIANZAN MACHINERY · 核心优势",
-      "secServiceTitle": "一体化整机成套供应 + 原厂耐磨备件配套",
-      "secServiceSub": "从前期工艺选型、整线交付到后期全生命周期耐磨备件供应，一站式保障矿山与石料厂稳定运转。",
+      "secServiceTitle": "一体化成套设备供应与安装调试支持",
+      "secServiceSub": "从前期工艺选型、整线制造交付到土建基础图与安装调试，一站式保障矿山与石料厂稳定投产。",
       "services": [
         {
           "num": "01",
@@ -820,8 +820,8 @@ window.DIANZAN_DATA = {
         },
         {
           "num": "03",
-          "title": "原厂规格耐磨备件配套",
-          "desc": "按整机图纸配套供应 Mn13Cr2/Mn18Cr2 颚板、圆锥衬板、高铬板锤与球磨机衬板，随车配齐且后期复购成本低。"
+          "title": "电控系统与随车调试备件包",
+          "desc": "按产线配置同步提供电控柜、设备技术手册及随车调试备件包，保障现场顺利试机与投产。"
         },
         {
           "num": "04",
@@ -873,7 +873,7 @@ window.DIANZAN_DATA = {
       "dockWa": "WhatsApp",
       "dockQuote": "快速报价",
       "dockTop": "回顶部",
-      "footerAbout": "专注海外矿山破碎、机制砂生产线、移动破碎站与选矿成套设备出口，提供整机与长期原厂耐磨备件配套保障。",
+      "footerAbout": "专注海外矿山破碎、机制砂生产线、移动破碎站与选矿成套设备出口，提供整线配置与安装调试支持。",
       "footerSeries": "六大产品系列",
       "footerQuick": "快捷导航",
       "footerContact": "联系方式",
@@ -924,7 +924,7 @@ window.DIANZAN_DATA = {
       "choose": "请选择",
       "offer1": "工艺流程与主机配置",
       "offer2": "设备报价和运输方案",
-      "offer3": "耐磨件选材和备件清单",
+      "offer3": "随车调试备件与电控清单",
       "offer4": "试机与验货安排",
       "hintNotes": "请填写工作时数、物料情况或其他要求",
       "hintOutput": "例如 0–5 mm 或铜精矿",
@@ -1023,11 +1023,11 @@ window.DIANZAN_DATA = {
           "高锰钢耐磨件"
         ]
       },
-      "heroImage": "assets/products/jaw-crusher.jpg",
+      "heroImage": "assets/products/jaw-crusher.webp",
       "models": [
         {
           "id": "pe-cj-jaw-crusher",
-          "image": "assets/products/jaw-crusher.jpg",
+          "image": "assets/products/jaw-crusher.webp",
           "name": {
             "zh": "PE 经典粗颚式破碎机",
             "en": "PE Classic Primary Jaw Crusher",
@@ -1068,12 +1068,48 @@ window.DIANZAN_DATA = {
             ]
           },
           "specTable": [
-            ["PE-400×600", "340 mm", "40–100 mm", "16–64 TPH", "30 kW"],
-            ["PE-500×750", "425 mm", "50–100 mm", "40–110 TPH", "55 kW"],
-            ["PE-600×900", "500 mm", "65–160 mm", "50–160 TPH", "55–75 kW"],
-            ["PE-750×1060", "630 mm", "80–140 mm", "110–320 TPH", "110 kW"],
-            ["PE-900×1200", "750 mm", "95–165 mm", "220–380 TPH", "110–132 kW"],
-            ["PE-1200×1500", "1,020 mm", "150–350 mm", "400–800 TPH", "160–220 kW"]
+            [
+              "PE-400×600",
+              "340 mm",
+              "40–100 mm",
+              "16–64 TPH",
+              "30 kW"
+            ],
+            [
+              "PE-500×750",
+              "425 mm",
+              "50–100 mm",
+              "40–110 TPH",
+              "55 kW"
+            ],
+            [
+              "PE-600×900",
+              "500 mm",
+              "65–160 mm",
+              "50–160 TPH",
+              "55–75 kW"
+            ],
+            [
+              "PE-750×1060",
+              "630 mm",
+              "80–140 mm",
+              "110–320 TPH",
+              "110 kW"
+            ],
+            [
+              "PE-900×1200",
+              "750 mm",
+              "95–165 mm",
+              "220–380 TPH",
+              "110–132 kW"
+            ],
+            [
+              "PE-1200×1500",
+              "1,020 mm",
+              "150–350 mm",
+              "400–800 TPH",
+              "160–220 kW"
+            ]
           ],
           "columns": [
             "modalColModel",
@@ -1086,7 +1122,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "cj-european-jaw-crusher",
-          "image": "assets/products/cj-jaw-crusher.jpg",
+          "image": "assets/products/cj-jaw-crusher.webp",
           "name": {
             "zh": "CJ / PEW 欧版液压颚式破碎机",
             "en": "CJ / PEW European Hydraulic Jaw Crusher",
@@ -1131,12 +1167,48 @@ window.DIANZAN_DATA = {
             ]
           },
           "specTable": [
-            ["CJ-96", "630 mm", "60–175 mm", "90–330 TPH", "90 kW"],
-            ["CJ-106", "650 mm", "70–200 mm", "125–430 TPH", "110 kW"],
-            ["CJ-116", "750 mm", "70–200 mm", "170–515 TPH", "132 kW"],
-            ["CJ-125", "800 mm", "100–225 mm", "280–650 TPH", "160 kW"],
-            ["CJ-140", "900 mm", "125–275 mm", "380–850 TPH", "200 kW"],
-            ["CJ-160", "1,000 mm", "150–300 mm", "510–1,160 TPH", "250 kW"]
+            [
+              "CJ-96",
+              "630 mm",
+              "60–175 mm",
+              "90–330 TPH",
+              "90 kW"
+            ],
+            [
+              "CJ-106",
+              "650 mm",
+              "70–200 mm",
+              "125–430 TPH",
+              "110 kW"
+            ],
+            [
+              "CJ-116",
+              "750 mm",
+              "70–200 mm",
+              "170–515 TPH",
+              "132 kW"
+            ],
+            [
+              "CJ-125",
+              "800 mm",
+              "100–225 mm",
+              "280–650 TPH",
+              "160 kW"
+            ],
+            [
+              "CJ-140",
+              "900 mm",
+              "125–275 mm",
+              "380–850 TPH",
+              "200 kW"
+            ],
+            [
+              "CJ-160",
+              "1,000 mm",
+              "150–300 mm",
+              "510–1,160 TPH",
+              "250 kW"
+            ]
           ],
           "columns": [
             "modalColModel",
@@ -1149,7 +1221,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "pex-fine-jaw-crusher",
-          "image": "assets/products/pex-jaw-crusher.jpg",
+          "image": "assets/products/pex-jaw-crusher.webp",
           "name": {
             "zh": "PEX 细颚式破碎机",
             "en": "PEX Fine Jaw Crusher",
@@ -1190,11 +1262,41 @@ window.DIANZAN_DATA = {
             ]
           },
           "specTable": [
-            ["PEX-150×750", "120 mm", "18–48 mm", "8–25 TPH", "15 kW"],
-            ["PEX-250×750", "210 mm", "25–60 mm", "13–35 TPH", "30 kW"],
-            ["PEX-250×1000", "210 mm", "25–60 mm", "16–52 TPH", "30–37 kW"],
-            ["PEX-250×1200", "210 mm", "25–60 mm", "20–61 TPH", "37–45 kW"],
-            ["PEX-300×1300", "250 mm", "20–90 mm", "16–105 TPH", "55–75 kW"]
+            [
+              "PEX-150×750",
+              "120 mm",
+              "18–48 mm",
+              "8–25 TPH",
+              "15 kW"
+            ],
+            [
+              "PEX-250×750",
+              "210 mm",
+              "25–60 mm",
+              "13–35 TPH",
+              "30 kW"
+            ],
+            [
+              "PEX-250×1000",
+              "210 mm",
+              "25–60 mm",
+              "16–52 TPH",
+              "30–37 kW"
+            ],
+            [
+              "PEX-250×1200",
+              "210 mm",
+              "25–60 mm",
+              "20–61 TPH",
+              "37–45 kW"
+            ],
+            [
+              "PEX-300×1300",
+              "250 mm",
+              "20–90 mm",
+              "16–105 TPH",
+              "55–75 kW"
+            ]
           ],
           "columns": [
             "modalColModel",
@@ -1207,7 +1309,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "hpt-cone-crusher",
-          "image": "assets/products/cone-crusher.jpg",
+          "image": "assets/products/cone-crusher.webp",
           "name": {
             "en": "HPT / HST Hydraulic Cone Crusher",
             "ru": "Гидравлическая конусная дробилка HPT / HST",
@@ -1308,7 +1410,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "pf-impact-crusher",
-          "image": "assets/products/impact-crusher.jpg",
+          "image": "assets/products/impact-crusher.webp",
           "name": {
             "en": "PF / CI5X Impact Crusher",
             "ru": "Роторная дробилка PF / CI5X",
@@ -1364,7 +1466,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "pcz-hammer-crusher",
-          "image": "assets/products/hammer-crusher.jpg",
+          "image": "assets/products/hammer-crusher.webp",
           "name": {
             "en": "PCZ Heavy Hammer Crusher",
             "ru": "Тяжелая молотковая дробилка PCZ",
@@ -1421,7 +1523,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "2pg-roller-crusher",
-          "image": "assets/products/roller-crusher.jpg",
+          "image": "assets/products/roller-crusher.webp",
           "name": {
             "en": "2PG Double-Roller Crusher",
             "ru": "Двухвалковая дробилка 2PG",
@@ -1513,11 +1615,11 @@ window.DIANZAN_DATA = {
           "细砂回收环保"
         ]
       },
-      "heroImage": "assets/products/vsi-sand-maker.jpg",
+      "heroImage": "assets/products/vsi-sand-maker.webp",
       "models": [
         {
           "id": "vsi6x-sand-maker",
-          "image": "assets/products/vsi-sand-maker.jpg",
+          "image": "assets/products/vsi-sand-maker.webp",
           "name": {
             "en": "VSI6X Vertical Impact Sand Maker",
             "ru": "Центробежно-ударная дробилка VSI6X",
@@ -1594,7 +1696,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "hvi-sand-maker",
-          "image": "assets/products/hvi.jpg",
+          "image": "assets/products/hvi.webp",
           "name": {
             "en": "HVI Sand Making & Shaping Machine",
             "ru": "Машина для песка и кубовизации HVI",
@@ -1644,7 +1746,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "dry-sand-tower",
-          "image": "assets/products/dry-tower.jpg",
+          "image": "assets/products/dry-tower.webp",
           "name": {
             "en": "Dry Sand Making Tower System",
             "ru": "Башенный комплекс сухого песка",
@@ -1699,7 +1801,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "xs-wheel-sand-washer",
-          "image": "assets/products/sand-washer.jpg",
+          "image": "assets/products/sand-washer.webp",
           "name": {
             "en": "XS Wheel Bucket Sand Washer",
             "ru": "Колесная мойка песка XS",
@@ -1754,7 +1856,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "xl-spiral-washer",
-          "image": "assets/products/spiral-washer.jpg",
+          "image": "assets/products/spiral-washer.webp",
           "name": {
             "zh": "XL 螺旋洗砂机",
             "en": "XL Spiral Sand Washer",
@@ -1821,7 +1923,7 @@ window.DIANZAN_DATA = {
             "ru": "Гидроциклон и обезвоживающий грохот возвращают песок из промывной воды. Подбор по расходу воды.",
             "es": "Bomba, ciclón y criba recuperan finos del lavado. Dimensionar por caudal de agua."
           },
-          "image": "assets/products/sand-recovery.jpg",
+          "image": "assets/products/sand-recovery.webp",
           "materials": {
             "zh": "洗砂尾水",
             "en": "Wash water",
@@ -1915,11 +2017,11 @@ window.DIANZAN_DATA = {
           "随时转场"
         ]
       },
-      "heroImage": "assets/products/mobile-crusher.jpg",
+      "heroImage": "assets/products/mobile-crusher.webp",
       "models": [
         {
           "id": "tracked-mobile-jaw",
-          "image": "assets/products/mobile-crusher.jpg",
+          "image": "assets/products/mobile-crusher.webp",
           "name": {
             "en": "Tracked Mobile Jaw Crushing Plant",
             "ru": "Гусеничная мобильная щековая станция",
@@ -1974,7 +2076,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "tracked-mobile-cone-impact",
-          "image": "assets/products/mobile-cone.jpg",
+          "image": "assets/products/mobile-cone.webp",
           "name": {
             "zh": "履带式移动圆锥破站",
             "en": "Tracked Cone Plant",
@@ -2016,7 +2118,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "mobile-impact",
-          "image": "assets/products/tracked-impact.jpg",
+          "image": "assets/products/tracked-impact.webp",
           "name": {
             "zh": "移动反击破再生站",
             "en": "Mobile Impact & Recycling Plant",
@@ -2058,7 +2160,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "tire-mobile-station",
-          "image": "assets/products/tire-mobile.jpg",
+          "image": "assets/products/tire-mobile.webp",
           "name": {
             "en": "Tire-Type Mobile Crushing Station",
             "ru": "Колесная мобильная дробильная станция",
@@ -2106,7 +2208,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "mobile-sand-recycling",
-          "image": "assets/products/mobile-sand.jpg",
+          "image": "assets/products/mobile-sand.webp",
           "name": {
             "zh": "移动制砂站",
             "en": "Mobile Sand Plant",
@@ -2159,7 +2261,7 @@ window.DIANZAN_DATA = {
             "ru": "Рассев и возврат крупной фракции на дробление конвейером.",
             "es": "Clasifica áridos y devuelve gruesos por cinta a trituración."
           },
-          "image": "assets/products/mobile-screen.jpg",
+          "image": "assets/products/mobile-screen.webp",
           "materials": {
             "zh": "碎石、再生料",
             "en": "Rock and recycled feed",
@@ -2230,11 +2332,11 @@ window.DIANZAN_DATA = {
           "球磨衬板直供"
         ]
       },
-      "heroImage": "assets/products/ball-mill.jpg",
+      "heroImage": "assets/products/ball-mill.webp",
       "models": [
         {
           "id": "mqg-ball-mill",
-          "image": "assets/products/ball-mill.jpg",
+          "image": "assets/products/ball-mill.webp",
           "name": {
             "en": "MQG / MQY Wet & Dry Ball Mill",
             "ru": "Шаровая мельница MQG / MQY",
@@ -2289,7 +2391,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "mby-rod-mill",
-          "image": "assets/products/rod-mill.jpg",
+          "image": "assets/products/rod-mill.webp",
           "name": {
             "zh": "MBS 棒磨机",
             "en": "MBS Rod Mill",
@@ -2343,7 +2445,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "sf-flotation-machine",
-          "image": "assets/products/flotation-machine.jpg",
+          "image": "assets/products/flotation-machine.webp",
           "name": {
             "en": "SF / JJF / XCF Flotation Machine",
             "ru": "Флотомашина SF / JJF / XCF",
@@ -2408,7 +2510,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "ctb-magnetic-separator",
-          "image": "assets/products/wet-drum.jpg",
+          "image": "assets/products/wet-drum.webp",
           "name": {
             "en": "CTB Wet Drum Magnetic Separator",
             "ru": "Мокрый барабанный магнитный сепаратор CTB",
@@ -2464,7 +2566,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "6s-shaking-table",
-          "image": "assets/products/gravity-table.jpg",
+          "image": "assets/products/gravity-table.webp",
           "name": {
             "zh": "重选摇床",
             "en": "Mineral Shaking Table",
@@ -2524,7 +2626,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "centrifugal-gold",
-          "image": "assets/products/centrifugal-gold.jpg",
+          "image": "assets/products/centrifugal-gold.webp",
           "name": {
             "zh": "STLB 离心选矿机",
             "en": "STLB Centrifugal Concentrator",
@@ -2573,7 +2675,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "fl-classifier-thickener",
-          "image": "assets/products/classifier.jpg",
+          "image": "assets/products/classifier.webp",
           "name": {
             "zh": "FG 螺旋分级机",
             "en": "FG Spiral Classifier",
@@ -2645,7 +2747,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "nzs-thickener",
-          "image": "assets/products/thickener.jpg",
+          "image": "assets/products/thickener.webp",
           "name": {
             "zh": "NZS 浓缩机",
             "en": "NZS Thickener",
@@ -2720,7 +2822,7 @@ window.DIANZAN_DATA = {
             "ru": "Классификация пульпы. Пески в мельницу, слив на обогащение.",
             "es": "Clasificar pulpa. Retornar gruesos al molino y enviar rebose a separación."
           },
-          "image": "assets/products/cyclone-cluster.jpg",
+          "image": "assets/products/cyclone-cluster.webp",
           "materials": {
             "zh": "矿浆",
             "en": "Ore slurry",
@@ -2759,7 +2861,7 @@ window.DIANZAN_DATA = {
             "ru": "Обезвоживание сгущённой пульпы. Возврат фильтрата по качеству.",
             "es": "Deshidratar pulpa espesada y recuperar filtrado según su calidad."
           },
-          "image": "assets/products/filter-press.jpg",
+          "image": "assets/products/filter-press.webp",
           "materials": {
             "zh": "精矿、尾矿矿浆",
             "en": "Concentrate or tailings slurry",
@@ -2798,7 +2900,7 @@ window.DIANZAN_DATA = {
             "ru": "Смешивание пульпы с реагентами перед флотацией. Режим по испытаниям.",
             "es": "Mezcla de pulpa y reactivos antes de flotación según ensayos."
           },
-          "image": "assets/products/conditioning-tank.jpg",
+          "image": "assets/products/conditioning-tank.webp",
           "materials": {
             "zh": "矿浆",
             "en": "Ore slurry",
@@ -2837,7 +2939,7 @@ window.DIANZAN_DATA = {
             "ru": "Перекачка пульпы и питание циклонов с учётом потерь давления.",
             "es": "Transporte de pulpa y alimentación de ciclones según pérdida de carga."
           },
-          "image": "assets/products/slurry-pump.jpg",
+          "image": "assets/products/slurry-pump.webp",
           "materials": {
             "zh": "矿浆",
             "en": "Ore slurry",
@@ -2876,7 +2978,7 @@ window.DIANZAN_DATA = {
             "ru": "Промывка и грохочение песков перед классификацией и гравитацией.",
             "es": "Lava y criba gravas auríferas antes de clasificar y concentrar."
           },
-          "image": "assets/products/washing-trommel.jpg",
+          "image": "assets/products/washing-trommel.webp",
           "materials": {
             "zh": "砂金",
             "en": "Placer gold",
@@ -2943,11 +3045,11 @@ window.DIANZAN_DATA = {
           "80–2500目可调"
         ]
       },
-      "heroImage": "assets/products/raymond-mill.jpg",
+      "heroImage": "assets/products/raymond-mill.webp",
       "models": [
         {
           "id": "mtw-trapezium-mill",
-          "image": "assets/products/mtw.jpg",
+          "image": "assets/products/mtw.webp",
           "name": {
             "en": "MTW European Trapezium Mill",
             "ru": "Европейская трапециевидная мельница MTW",
@@ -3002,7 +3104,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "raymond-mill",
-          "image": "assets/products/raymond-mill.jpg",
+          "image": "assets/products/raymond-mill.webp",
           "name": {
             "en": "R-Series Raymond Roller Mill",
             "ru": "Валковая мельница Раймонда серии R",
@@ -3057,7 +3159,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "hgm-ultrafine-mill",
-          "image": "assets/products/ultrafine.jpg",
+          "image": "assets/products/ultrafine.webp",
           "name": {
             "en": "HGM Ultrafine Grinding Mill",
             "ru": "Сверхтонкая мельница HGM",
@@ -3112,7 +3214,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "rotary-dryer",
-          "image": "assets/products/rotary-dryer.jpg",
+          "image": "assets/products/rotary-dryer.webp",
           "name": {
             "en": "Industrial Rotary Drum Dryer",
             "ru": "Промышленная барабанная сушилка",
@@ -3216,11 +3318,11 @@ window.DIANZAN_DATA = {
           "重载桁架皮带"
         ]
       },
-      "heroImage": "assets/products/vibrating-screen.jpg",
+      "heroImage": "assets/products/vibrating-screen.webp",
       "models": [
         {
           "id": "gzd-tsw-feeder",
-          "image": "assets/products/grizzly-feeder.jpg",
+          "image": "assets/products/grizzly-feeder.webp",
           "name": {
             "en": "GZD / TSW Vibrating Grizzly Feeder",
             "ru": "Вибрационный питатель GZD / TSW",
@@ -3275,7 +3377,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "yzs-s5x-screen",
-          "image": "assets/products/vibrating-screen.jpg",
+          "image": "assets/products/vibrating-screen.webp",
           "name": {
             "en": "YZS / S5X Circular Vibrating Screen",
             "ru": "Круговой виброгрохот YZS / S5X",
@@ -3330,7 +3432,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "b6x-belt-conveyor",
-          "image": "assets/products/belt-conveyor.jpg",
+          "image": "assets/products/belt-conveyor.webp",
           "name": {
             "en": "B6X Heavy-Duty Belt Conveyor",
             "ru": "Тяжелый ленточный конвейер B6X",
@@ -3385,7 +3487,7 @@ window.DIANZAN_DATA = {
         },
         {
           "id": "bucket-elevator",
-          "image": "assets/products/bucket-elevator.jpg",
+          "image": "assets/products/bucket-elevator.webp",
           "name": {
             "zh": "NE 板链斗式提升机",
             "en": "NE Plate Chain Bucket Elevator",
@@ -3454,7 +3556,7 @@ window.DIANZAN_DATA = {
             "ru": "Удаление свободного металла над конвейером для защиты оборудования.",
             "es": "Retira hierro libre de la cinta para proteger equipos posteriores."
           },
-          "image": "assets/products/overband.jpg",
+          "image": "assets/products/overband.webp",
           "materials": {
             "zh": "再生料、碎石",
             "en": "Recycled feed, rock",
@@ -3493,7 +3595,7 @@ window.DIANZAN_DATA = {
             "ru": "Выравнивание потока между стадиями. Питатель подбирают отдельно.",
             "es": "Regula el flujo entre etapas. Seleccionar alimentador por separado."
           },
-          "image": "assets/products/surge-bin.jpg",
+          "image": "assets/products/surge-bin.webp",
           "materials": {
             "zh": "碎石、矿石",
             "en": "Rock, ore",
@@ -3532,7 +3634,7 @@ window.DIANZAN_DATA = {
             "ru": "Улавливание пыли при сухом производстве песка и помоле.",
             "es": "Capta finos del aire en molienda o fabricación de arena seca."
           },
-          "image": "assets/products/baghouse.jpg",
+          "image": "assets/products/baghouse.webp",
           "materials": {
             "zh": "含尘气体",
             "en": "Dust-laden air",
@@ -3571,7 +3673,7 @@ window.DIANZAN_DATA = {
             "ru": "Дозирование из бункера в мельницу.",
             "es": "Dosifica el material de la tolva al molino."
           },
-          "image": "assets/products/dosing-feeder.jpg",
+          "image": "assets/products/dosing-feeder.webp",
           "materials": {
             "zh": "预碎物料",
             "en": "Crushed feed",
