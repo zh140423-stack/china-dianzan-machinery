@@ -45,6 +45,10 @@ def esc(text):
     return html.escape(str(text or ""), quote=True)
 
 
+def join_meta(*parts):
+    return " · ".join(p for p in parts if p)
+
+
 def jsonld_script(obj):
     return '<script type="application/ld+json">\n' + json.dumps(obj, ensure_ascii=False, indent=2) + "\n</script>"
 
@@ -212,9 +216,9 @@ def build_equipment_pages(data):
             name_ru = loc(m["name"], "ru")
             name_es = loc(m["name"], "es")
             desc_en = loc(m["shortDesc"], "en")
-            cap = m.get("capacity") or "Custom"
-            max_feed = m.get("maxFeed") or "On request"
-            power = m.get("power") or "Matched to model"
+            cap = loc(m.get("capacity"), "en") or "Custom"
+            max_feed = loc(m.get("maxFeed"), "en") or "On request"
+            power = loc(m.get("power"), "en") or "Matched to model"
             mats_en = loc(m.get("materials"), "en")
             img_rel = m.get("image") or "assets/hero-banner.jpg"
             img_abs = f"{BASE_URL}/{img_rel}"
@@ -232,7 +236,7 @@ def build_equipment_pages(data):
             else:
                 headers = []
 
-            model_codes = [str(r[0]) for r in spec_rows if r][:12]
+            model_codes = [loc(r[0], "en") for r in spec_rows if r][:12]
             kw_list = [name_en, series_en, f"{name_en} manufacturer", f"{name_en} price", f"{name_en} specs", mats_en, name_ru, name_es] + model_codes
             keywords = ", ".join(k for k in kw_list if k)
 
@@ -286,7 +290,7 @@ def build_equipment_pages(data):
                 th_html = "".join(f"<th>{esc(h)}</th>" for h in headers)
                 tr_list = []
                 for row in spec_rows:
-                    tds = "".join(f"<td>{esc(cell)}</td>" for cell in row)
+                    tds = "".join(f"<td>{esc(loc(cell, 'en'))}</td>" for cell in row)
                     tr_list.append(f"<tr>{tds}</tr>")
                 table_html = f"""      <section class="seo-card">
         <h2>Technical Specifications ({len(spec_rows)} Models)</h2>
@@ -308,7 +312,7 @@ def build_equipment_pages(data):
                 sol_cards = "".join(
                     f'<a class="seo-rel-card" href="../solutions/{esc(s["id"])}.html">'
                     f'<div class="seo-rel-title">{esc(loc(s["title"], "en"))}</div>'
-                    f'<div class="seo-rel-meta">{esc(s.get("capacity",""))} · {esc(loc(s.get("materials"),"en"))}</div></a>'
+                    f'<div class="seo-rel-meta">{esc(join_meta(loc(s.get("capacity"), "en"), loc(s.get("materials"), "en")))}</div></a>'
                     for s in used_in
                 )
                 sol_html = f"""      <section class="seo-card">
@@ -321,7 +325,7 @@ def build_equipment_pages(data):
             sib_cards = "".join(
                 f'<a class="seo-rel-card" href="{esc(x["id"])}.html">'
                 f'<div class="seo-rel-title">{esc(loc(x["name"], "en"))}</div>'
-                f'<div class="seo-rel-meta">{esc(x.get("capacity",""))} · {esc(x.get("power",""))}</div></a>'
+                f'<div class="seo-rel-meta">{esc(join_meta(loc(x.get("capacity"), "en"), loc(x.get("power"), "en")))}</div></a>'
                 for x in siblings
             )
             sib_html = f"""      <section class="seo-card">
@@ -412,17 +416,20 @@ def build_solution_pages(data):
         title_en = loc(sol["title"], "en")
         title_ru = loc(sol["title"], "ru")
         title_es = loc(sol["title"], "es")
-        cap = sol.get("capacity") or ""
+        cap = loc(sol.get("capacity"), "en")
         mats_en = loc(sol.get("materials"), "en")
-        out_sizes = sol.get("outputSizes") or ""
+        out_sizes = loc(sol.get("outputSizes"), "en")
         note_en = loc(sol.get("note"), "en")
         flow_en = (sol.get("flowsheet") or {}).get("en") or []
         canonical = f"{BASE_URL}/solutions/{sid}.html"
         urls.append((canonical, "0.85"))
 
         page_title = f"{title_en} | Complete Flowsheet & Equipment List | DIANZAN Machinery"
-        meta_desc = f"{title_en} ({cap}) for {mats_en}. Output: {out_sizes}. {note_en} Complete plant engineering, equipment list & factory quotation from China."
-        keywords = f"{title_en}, {mats_en} crushing plant, {cap} plant flowsheet, {title_ru}, {title_es}, DIANZAN Machinery"
+        cap_part = f" ({cap})" if cap else ""
+        out_part = f" Output: {out_sizes}." if out_sizes else ""
+        meta_desc = f"{title_en}{cap_part} for {mats_en}.{out_part} {note_en} Complete plant engineering, equipment list & factory quotation from China."
+        flow_kw = f"{cap} plant flowsheet" if cap else "turnkey plant flowsheet"
+        keywords = f"{title_en}, {mats_en} crushing plant, {flow_kw}, {title_ru}, {title_es}, DIANZAN Machinery"
 
         jsonld = {
             "@context": "https://schema.org",
@@ -455,7 +462,7 @@ def build_solution_pages(data):
             if eid in model_map:
                 mm = model_map[eid]
                 mname = loc(mm["name"], "en")
-                vtxt = f"Recommended: {variant}" if variant else (mm.get("capacity") or "")
+                vtxt = f"Recommended: {loc(variant, 'en')}" if variant else loc(mm.get("capacity"), "en")
                 eq_cards.append(
                     f'<a class="seo-rel-card" href="../equipment/{esc(eid)}.html">'
                     f'<div class="seo-rel-title">{esc(mname)}</div>'
@@ -473,7 +480,7 @@ def build_solution_pages(data):
         other_cards = "".join(
             f'<a class="seo-rel-card" href="{esc(s["id"])}.html">'
             f'<div class="seo-rel-title">{esc(loc(s["title"], "en"))}</div>'
-            f'<div class="seo-rel-meta">{esc(s.get("capacity",""))} · {esc(loc(s.get("materials"),"en"))}</div></a>'
+            f'<div class="seo-rel-meta">{esc(join_meta(loc(s.get("capacity"), "en"), loc(s.get("materials"), "en")))}</div></a>'
             for s in other_sols
         )
 
@@ -516,7 +523,7 @@ def build_solution_pages(data):
       <h1 class="seo-h1">{esc(title_en)}</h1>
       <p class="seo-lead">{esc(note_en)}</p>
       <div class="seo-kpi-grid">
-        <div class="seo-kpi"><div class="seo-kpi-label">Design Capacity</div><div class="seo-kpi-val">{esc(cap)}</div></div>
+        <div class="seo-kpi"><div class="seo-kpi-label">Design Capacity</div><div class="seo-kpi-val">{esc(cap or "Custom by Project")}</div></div>
         <div class="seo-kpi"><div class="seo-kpi-label">Feed Materials</div><div class="seo-kpi-val">{esc(mats_en)}</div></div>
         <div class="seo-kpi"><div class="seo-kpi-label">Output Fractions</div><div class="seo-kpi-val">{esc(out_sizes)}</div></div>
       </div>
@@ -584,7 +591,7 @@ def build_lang_hub(data, lang):
         cards = "".join(
             f'<a class="seo-rel-card" href="../equipment/{esc(m["id"])}.html">'
             f'<div class="seo-rel-title">{esc(loc(m["name"], lang))}</div>'
-            f'<div class="seo-rel-meta">{esc(m.get("capacity",""))} · {esc(loc(m.get("materials"), lang))}</div></a>'
+            f'<div class="seo-rel-meta">{esc(join_meta(loc(m.get("capacity"), lang), loc(m.get("materials"), lang)))}</div></a>'
             for m in s["models"]
         )
         series_blocks.append(
@@ -596,7 +603,7 @@ def build_lang_hub(data, lang):
     sol_cards = "".join(
         f'<a class="seo-rel-card" href="../solutions/{esc(sol["id"])}.html">'
         f'<div class="seo-rel-title">{esc(loc(sol["title"], lang))}</div>'
-        f'<div class="seo-rel-meta">{esc(sol.get("capacity",""))} · {esc(loc(sol.get("materials"), lang))}</div></a>'
+        f'<div class="seo-rel-meta">{esc(join_meta(loc(sol.get("capacity"), lang), loc(sol.get("materials"), lang)))}</div></a>'
         for sol in data["PLANT_SOLUTIONS"]
     )
 
