@@ -11,8 +11,8 @@
 
   const CONFIG = Object.assign(
     {
-      // Paste your dedicated DIANZAN Machinery GA4 Measurement ID below (e.g. "G-XXXXXXXXXX"):
-      ga4Id: "",
+      // Dedicated DIANZAN Machinery GA4 Measurement ID:
+      ga4Id: "G-EFTCPHZ6TN",
       // Optional dedicated Yandex Metrica Counter ID (integer > 0):
       ymId: 0
     },
