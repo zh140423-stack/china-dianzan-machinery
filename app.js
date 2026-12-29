@@ -80,9 +80,6 @@
       if (typeof val === "string") el.textContent = val;
     });
 
-    const footerAddr = document.getElementById("footerAddress");
-    if (footerAddr) footerAddr.textContent = loc(DATA.SITE_CONFIG.address);
-
     const searchInput = document.getElementById("catalogSearchInput");
     if (searchInput) searchInput.placeholder = t("searchPlaceholder");
 
@@ -143,12 +140,21 @@
     const isLegacyCarousel = Boolean(document.getElementById("hero"));
     const s = slides[isLegacyCarousel ? (currentSlide % slides.length) : 0];
     const eyebrow = document.getElementById("heroEyebrow");
+    const slogan = document.getElementById("heroSlogan");
     const title = document.getElementById("heroTitle");
     const sub = document.getElementById("heroSubtitle");
     const cta1 = document.getElementById("heroCtaPrimary");
     const cta2 = document.getElementById("heroCtaSecondary");
 
+    const sloganMap = {
+      en: "Turn Raw Rock into High-Value Output",
+      ru: "Превращаем породу в готовый продукт и прибыль",
+      es: "Convertimos roca en valor real",
+      zh: "点石成金"
+    };
+
     if (eyebrow) eyebrow.textContent = s.eyebrow;
+    if (slogan) slogan.textContent = sloganMap[currentLang] || sloganMap.en;
     if (title) title.textContent = s.title;
     if (sub) sub.textContent = s.subtitle;
     if (cta1) {

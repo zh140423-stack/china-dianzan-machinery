@@ -6,14 +6,6 @@ window.DIANZAN_DATA = {
     "whatsappNumber": "8615838088899",
     "whatsappUrl": "https://wa.me/8615838088899",
     "email": "sales@dianzanmachinery.com",
-    "telegram": "@ChinaDianzan",
-    "telegramUrl": "https://t.me/ChinaDianzan",
-    "address": {
-      "en": "Dugou Industrial Park, Gongyi, Zhengzhou, Henan, China",
-      "ru": "Промышленный парк Дугоу, Гунъи, Чжэнчжоу, Хэнань, Китай",
-      "es": "Parque Industrial Dugou, Gongyi, Zhengzhou, Henan, China",
-      "zh": "中国河南省郑州市巩义市杜沟工业园区"
-    },
     "defaultLang": "en"
   },
   "UI_TEXT": {
