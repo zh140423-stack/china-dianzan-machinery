@@ -792,6 +792,16 @@
     }
 
     buildParticlesForLine(line);
+    // Preload stage equipment thumbnails so inspector imagery appears immediately
+    line.stages.forEach((st) => {
+      (st.machines || []).forEach((mid) => {
+        const m = findMachine(mid);
+        if (m && m.image) {
+          const preload = new Image();
+          preload.src = m.image;
+        }
+      });
+    });
     updateInteractiveState();
   }
 
@@ -894,7 +904,7 @@
           ` : ""}
 
           <div class="sim-insp-preview">
-            <img src="${activeMachine ? activeMachine.image : ""}" alt="${esc(activeMachine ? loc(activeMachine.name) : "")}" class="sim-insp-img" />
+            <img src="${esc((activeMachine && activeMachine.image) ? activeMachine.image : "assets/products/jaw-crusher.webp")}" alt="${esc(activeMachine ? loc(activeMachine.name) : "")}" class="sim-insp-img" width="84" height="64" loading="eager" decoding="async" onerror="this.onerror=null;this.src='assets/products/jaw-crusher.webp';" />
             <div>
               <div class="sim-insp-mname">${esc(activeMachine ? loc(activeMachine.name) : "")}</div>
               <p class="sim-insp-mdesc">${esc(activeMachine ? loc(activeMachine.shortDesc) : "")}</p>

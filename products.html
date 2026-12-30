@@ -42,32 +42,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1230b" />
+  <link rel="stylesheet" href="styles.css?v=1230c" />
 </head>
 <body>
-  <!-- Top Utility Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-tag">
-        <span class="top-bar-dot"></span>
-        <span data-i18n="topBarTag">Direct China Mining &amp; Aggregate Equipment Supply | Complete Plant Engineering &amp; Commissioning</span>
-      </div>
-      <div class="top-bar-right">
-        <a class="top-contact-link" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WA: +86 158 3808 8899</a>
-        <a class="top-contact-link top-contact-email" href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ru">RU</button>
-          <button type="button" class="lang-btn" data-lang="es">ES</button>
-          <button type="button" class="lang-btn" data-lang="zh">中文</button>
-          <a class="lang-btn" href="id/" style="text-decoration:none;display:inline-flex;align-items:center;">ID</a>
-          <a class="lang-btn" href="ar/" style="text-decoration:none;display:inline-flex;align-items:center;">AR</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Glassmorphic Sticky Navbar -->
+  <!-- Ultra-Clean Single-Row Sticky Header -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
       <a href="index.html" class="brand-link">
@@ -91,12 +69,22 @@
           </div>
         </div>
         <div class="nav-item"><a href="solutions.html" class="nav-link" data-i18n="navSolutions">Plant Solutions</a></div>
-        <div class="nav-item"><a href="index.html#applications" class="nav-link" data-i18n="navApplications">Applications</a></div>
-        <div class="nav-item"><a href="index.html#configurations" class="nav-link" data-i18n="navCases">Configurations</a></div>
-        <div class="nav-item"><a href="index.html#service" class="nav-link" data-i18n="navService">EPC &amp; Commissioning</a></div>
       </nav>
 
       <div class="nav-actions">
+        <details class="lang-dropdown" id="langDropdown">
+          <summary class="lang-dropdown-trigger" aria-label="Select language">
+            <span id="currentLangCode">EN</span> <span class="lang-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="lang-dropdown-menu" role="menu">
+            <button type="button" class="lang-btn lang-menu-item active" data-lang="en">EN · English</button>
+            <button type="button" class="lang-btn lang-menu-item" data-lang="ru">RU · Русский</button>
+            <button type="button" class="lang-btn lang-menu-item" data-lang="es">ES · Español</button>
+            <a class="lang-menu-item" href="id/">ID · Indonesia</a>
+            <a class="lang-menu-item" href="ar/">AR · العربية</a>
+            <button type="button" class="lang-btn lang-menu-item" data-lang="zh">中文 · 简体中文</button>
+          </div>
+        </details>
         <a class="nav-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp</a>
         <a href="index.html#rfq" class="btn btn-primary btn-sm btn-desktop-only" data-i18n="navContact">Get Quote</a>
         <button type="button" class="mobile-toggle" id="mobileMenuOpen" aria-label="Open menu">☰</button>
@@ -264,8 +252,8 @@
   </div>
 
   <script src="data.js?v=1230a"></script>
-  <script src="app.js?v=1230a"></script>
+  <script src="app.js?v=1230c"></script>
   <script defer src="analytics.js?v=1230a"></script>
-  <script defer src="quick-rfq.js?v=1230b"></script>
+  <script defer src="quick-rfq.js?v=1230c"></script>
 </body>
 </html>

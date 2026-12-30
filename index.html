@@ -112,32 +112,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1230b" />
+  <link rel="stylesheet" href="styles.css?v=1230c" />
 </head>
 <body>
-  <!-- Top Utility Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-tag">
-        <span class="top-bar-dot"></span>
-        <span data-i18n="topBarTag">Direct China Mining &amp; Aggregate Equipment Supply | Complete Plant Engineering &amp; Commissioning</span>
-      </div>
-      <div class="top-bar-right">
-        <a class="top-contact-link" id="topWaLink" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WA: +86 158 3808 8899</a>
-        <a class="top-contact-link top-contact-email" id="topEmailLink" href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ru">RU</button>
-          <button type="button" class="lang-btn" data-lang="es">ES</button>
-          <button type="button" class="lang-btn" data-lang="zh">中文</button>
-          <a class="lang-btn" href="id/" style="text-decoration:none;display:inline-flex;align-items:center;">ID</a>
-          <a class="lang-btn" href="ar/" style="text-decoration:none;display:inline-flex;align-items:center;">AR</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Glassmorphic Sticky Navbar -->
+  <!-- Ultra-Clean Single-Row Sticky Header -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
       <a href="index.html" class="brand-link">
@@ -166,17 +144,24 @@
           <a href="solutions.html" class="nav-link" data-i18n="navSolutions">Plant Solutions</a>
         </div>
         <div class="nav-item">
-          <a href="#applications" class="nav-link" data-i18n="navApplications">Applications</a>
-        </div>
-        <div class="nav-item">
-          <a href="#configurations" class="nav-link" data-i18n="navCases">Configurations</a>
-        </div>
-        <div class="nav-item">
-          <a href="#service" class="nav-link" data-i18n="navService">EPC &amp; Commissioning</a>
+          <a href="#service" class="nav-link">Engineering</a>
         </div>
       </nav>
 
       <div class="nav-actions">
+        <details class="lang-dropdown" id="langDropdown">
+          <summary class="lang-dropdown-trigger" aria-label="Select language">
+            <span id="currentLangCode">EN</span> <span class="lang-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="lang-dropdown-menu" role="menu">
+            <button type="button" class="lang-btn lang-menu-item active" data-lang="en">EN · English</button>
+            <button type="button" class="lang-btn lang-menu-item" data-lang="ru">RU · Русский</button>
+            <button type="button" class="lang-btn lang-menu-item" data-lang="es">ES · Español</button>
+            <a class="lang-menu-item" href="id/">ID · Indonesia</a>
+            <a class="lang-menu-item" href="ar/">AR · العربية</a>
+            <button type="button" class="lang-btn lang-menu-item" data-lang="zh">中文 · 简体中文</button>
+          </div>
+        </details>
         <a class="nav-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp</a>
         <a href="#rfq" class="btn btn-primary btn-sm btn-desktop-only" data-i18n="navContact">Get Quote</a>
         <button type="button" class="mobile-toggle" id="mobileMenuOpen" aria-label="Open menu">☰</button>
@@ -197,33 +182,46 @@
       <a href="solutions.html" data-i18n="navSolutions">Plant Solutions</a>
       <a href="#applications" data-i18n="navApplications">Applications</a>
       <a href="#configurations" data-i18n="navCases">Configurations</a>
-      <a href="#service" data-i18n="navService">EPC &amp; Wear Parts</a>
+      <a href="#service" data-i18n="navService">EPC &amp; Commissioning</a>
       <a href="#rfq" data-i18n="navContact">Get Quote</a>
     </div>
   </div>
 
-  <!-- First-Screen Photorealistic 3D Interactive Plant Hero -->
+  <!-- Section 1: Full-Bleed Editorial Hero -->
+  <section class="editorial-hero" id="hero-editorial">
+    <img src="assets/products/plant-aggregate-line.webp" alt="Turnkey Stone Crushing and Mineral Processing Plant — DIANZAN Machinery" class="editorial-hero-bg" width="1200" height="675" fetchpriority="high" decoding="async" />
+    <div class="container editorial-hero-inner">
+      <div class="editorial-hero-copy">
+        <p class="editorial-hero-eyebrow">TURNKEY CRUSHING &amp; MINERAL PROCESSING</p>
+        <h1 class="editorial-hero-title" id="heroTitle">Crushing, Sand Making &amp; Mineral Processing</h1>
+        <p class="editorial-hero-sub"><strong class="editorial-hero-slogan" id="heroSlogan">Turn Raw Rock into High-Value Output</strong><span class="editorial-hero-sep" aria-hidden="true"> · </span><span id="heroSubtitle">Complete crushing, sand-making, and mineral processing equipment from China — engineered for turnkey plant commissioning.</span></p>
+        <div class="editorial-hero-ctas">
+          <a href="#rfq" class="btn btn-primary btn-lg" id="heroCtaSecondary">Configure Your Plant</a>
+          <a href="#products-hub" class="btn btn-outline-light btn-lg" id="heroCtaPrimary">Browse 6 Product Series</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean KPI Transition Strip -->
+  <div class="kpi-strip-band">
+    <div class="container kpi-strip-wrap">
+      <div class="kpi-strip" id="kpiStrip"></div>
+      <div class="scroll-discovery-bar" id="scrollDiscoveryBar" hidden></div>
+    </div>
+  </div>
+
+  <!-- Section 2: Interactive 3D Plant Configurator -->
   <section class="hero-3d-section blueprint-bg" id="live-simulator">
     <div class="container">
-      <div class="hero-3d-top">
-        <div class="hero-3d-heading">
-          <h1 class="hero-3d-title" id="heroTitle">Crushing, Sand Making &amp; Mineral Processing</h1>
-          <p class="hero-3d-sub"><strong class="hero-3d-slogan" id="heroSlogan">Turn Raw Rock into High-Value Output</strong><span class="hero-3d-sep" aria-hidden="true"> · </span><span id="heroSubtitle">Watch raw stone move along real conveyors. Click any machine in the 3D plant to compare models and configure your line.</span></p>
-        </div>
-        <div class="hero-3d-ctas">
-          <a href="#products-hub" class="btn btn-outline-light btn-sm" id="heroCtaPrimary">Browse 6 Product Series</a>
-          <a href="#rfq" class="btn btn-primary btn-sm" id="heroCtaSecondary">Configure Your Plant</a>
-        </div>
+      <div class="sim-section-head">
+        <div class="section-eyebrow">INTERACTIVE 3D PLANT CONFIGURATOR</div>
+        <h2 class="section-title" style="color:#ffffff;">Interactive 3D Plant Configurator</h2>
+        <p class="section-sub" style="color:#94a3b8;">Watch raw stone move along real conveyors. Click any machine in the 3D plant to compare models and configure your line.</p>
       </div>
       <div id="liveSimulatorRoot"></div>
     </div>
   </section>
-
-  <!-- Overlapping Interactive KPI Strip & Scroll-Discovery Bridge -->
-  <div class="container kpi-strip-wrap">
-    <div class="kpi-strip" id="kpiStrip"></div>
-    <div class="scroll-discovery-bar" id="scrollDiscoveryBar"></div>
-  </div>
 
   <!-- 6-Series Interactive Product Hub (Hongxing-style clarity + Swiss industrial finish) -->
   <section class="section reveal-block" id="products-hub">
@@ -498,8 +496,8 @@
   </div>
 
   <script src="data.js?v=1230a"></script>
-  <script src="app.js?v=1230a"></script>
-  <script src="flow-simulator.js?v=1229c"></script>
+  <script src="app.js?v=1230c"></script>
+  <script src="flow-simulator.js?v=1230c"></script>
   <script defer src="analytics.js?v=1230a"></script>
 </body>
 </html>

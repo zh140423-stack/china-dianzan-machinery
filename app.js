@@ -70,6 +70,13 @@
       btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
     });
 
+    const langCodeEl = document.getElementById("currentLangCode");
+    if (langCodeEl) {
+      langCodeEl.textContent = lang === "zh" ? "中文" : lang.toUpperCase();
+    }
+    const langDropdown = document.getElementById("langDropdown");
+    if (langDropdown) langDropdown.removeAttribute("open");
+
     if (PAGE === "home") document.title = t("metaTitleHome");
     if (PAGE === "products") document.title = t("metaTitleProducts");
     if (PAGE === "solutions") document.title = t("metaTitleSolutions");
@@ -865,6 +872,12 @@
   function bindEvents() {
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => setLang(btn.getAttribute("data-lang")));
+    });
+
+    document.addEventListener("click", (e) => {
+      document.querySelectorAll(".lang-dropdown[open]").forEach((dd) => {
+        if (!dd.contains(e.target)) dd.removeAttribute("open");
+      });
     });
 
     const header = document.getElementById("siteHeader");

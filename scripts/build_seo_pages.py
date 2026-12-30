@@ -23,8 +23,23 @@ DATA_JS = ROOT / "data.js"
 INDEX_HTML = ROOT / "index.html"
 SITEMAP_XML = ROOT / "sitemap.xml"
 BASE_URL = "https://dianzanmachinery.com"
-ASSET_VER = "1230b"
+ASSET_VER = "1230c"
 LASTMOD = date.today().isoformat()
+
+SOLUTION_HERO_IMAGES = {
+    "granite-200": "assets/products/plant-aggregate-line.webp",
+    "limestone-100": "assets/products/sim-plant-limestone.webp",
+    "sand-150": "assets/products/vsi-sand-maker.webp",
+    "gold-100": "assets/products/ball-mill.webp",
+    "copper-300": "assets/products/flotation-machine.webp",
+    "mobile-150": "assets/products/mobile-crusher.webp",
+    "dry-sand": "assets/products/dry-tower.webp",
+    "recycling": "assets/products/tracked-impact.webp",
+    "iron-magnetic": "assets/products/wet-drum.webp",
+    "placer": "assets/products/washing-trommel.webp",
+    "powder": "assets/products/mtw.webp",
+    "hammer-line": "assets/products/hammer-crusher.webp",
+}
 
 BROCHURE_CATALOG = [
     {
@@ -348,49 +363,88 @@ def column_label(ui_text, col_key, lang="en"):
 
 def common_styles_inline():
     return """<style>
-    .seo-wrap{padding:44px 0 76px;}
-    .seo-crumb{font-size:13px;color:#64748b;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+    body{background:#f8fafc;}
+    .seo-wrap{padding:36px 0 80px;}
+    .seo-crumb{font-size:13px;color:#64748b;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
     .seo-crumb a{color:#0f172a;text-decoration:none;font-weight:500;}
-    .seo-crumb a:hover{color:#c85a17;}
-    .seo-hero-grid{display:grid;grid-template-columns:minmax(260px,460px) 1fr;gap:32px;align-items:start;margin-bottom:40px;}
-    .seo-hero-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid #e2e8f0;background:#0f172a;}
+    .seo-crumb a:hover{color:#c83b08;}
+    .seo-hero-grid{display:grid;grid-template-columns:minmax(260px,460px) 1fr;gap:36px;align-items:start;margin-bottom:36px;background:#ffffff;border:1px solid #e8edf3;border-radius:16px;padding:32px;}
+    .seo-hero-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:12px;border:1px solid #e8edf3;background:#f8fafc;padding:12px;}
+    .seo-dark-hero{display:grid;grid-template-columns:1.15fr 0.85fr;gap:36px;align-items:center;background:radial-gradient(ellipse 60% 70% at 10% 0%,rgba(200,59,8,.16),transparent 60%),#0b111b;color:#f8fafc;border-radius:16px;padding:36px;margin-bottom:32px;border:1px solid rgba(255,255,255,.08);}
+    .seo-dark-hero-media{position:relative;}
+    .seo-dark-hero-img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#111c2d;display:block;}
+    .seo-dark-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(200,59,8,.20);color:#fb923c;font-family:var(--font-mono,monospace);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;}
+    .seo-dark-h1{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.7rem,3vw,2.45rem);line-height:1.14;letter-spacing:-.02em;margin:0 0 14px;color:#ffffff;text-wrap:balance;}
+    .seo-dark-lead{font-size:15.5px;line-height:1.68;color:#cbd5e1;margin:0 0 22px;max-width:62ch;}
+    .seo-dark-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:22px;}
+    .seo-dark-kpi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:11px 13px;}
+    .seo-dark-kpi-label{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .seo-dark-kpi-val{font-size:14px;font-weight:700;color:#ffffff;}
+    .seo-dark-hero .btn-outline-light{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.32);color:#ffffff;}
+    .seo-dark-hero .btn-outline-light:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.68);color:#ffffff;}
+    .seo-hero-utility{margin-top:14px;font-size:13px;color:#94a3b8;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;}
+    .seo-hero-utility a{color:#cbd5e1;text-decoration:none;border-bottom:1px solid rgba(203,213,225,.28);padding-bottom:1px;transition:color .15s,border-color .15s;}
+    .seo-hero-utility a:hover{color:#ffffff;border-color:#fb923c;}
+    .seo-hero-utility-light{margin-top:12px;font-size:13px;color:#64748b;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;}
+    .seo-hero-utility-light a{color:#334155;text-decoration:none;border-bottom:1px solid #cbd5e1;padding-bottom:1px;}
+    .seo-hero-utility-light a:hover{color:#c83b08;border-color:#c83b08;}
     .seo-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#fff7ed;color:#c2410c;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px;}
-    .seo-h1{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.2;margin:0 0 12px;color:#0f172a;}
+    .seo-h1{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.18;margin:0 0 12px;color:#0f172a;letter-spacing:-.02em;}
     .seo-lead{font-size:15.5px;line-height:1.7;color:#334155;margin:0 0 20px;}
     .seo-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px;}
-    .seo-kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;}
+    .seo-kpi{background:#f8fafc;border:1px solid #e8edf3;border-radius:10px;padding:12px 14px;}
     .seo-kpi-label{font-size:11.5px;color:#64748b;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
     .seo-kpi-val{font-size:14.5px;font-weight:700;color:#0f172a;}
     .seo-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}
-    .seo-card{background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;margin-bottom:24px;}
-    .seo-card h2{font-size:1.25rem;margin:0 0 14px;color:#0f172a;}
-    .seo-list{margin:0;padding-left:20px;color:#334155;line-height:1.75;}
+    .seo-card{background:#ffffff;border:1px solid #e8edf3;border-radius:14px;padding:32px;margin-bottom:32px;}
+    .seo-card h2{font-size:1.28rem;margin:0 0 16px;color:#0f172a;letter-spacing:-.01em;}
+    .seo-list{margin:0;padding-left:20px;color:#334155;line-height:1.78;}
     .seo-table-wrap{overflow-x:auto;}
     .seo-table{width:100%;border-collapse:collapse;font-size:13.5px;}
-    .seo-table th,.seo-table td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:left;white-space:nowrap;}
+    .seo-table th,.seo-table td{padding:11px 12px;border-bottom:1px solid #e8edf3;text-align:left;white-space:nowrap;}
     .seo-table.seo-matrix-table th,.seo-table.seo-matrix-table td{white-space:normal;vertical-align:top;min-width:150px;line-height:1.55;}
     .seo-table th{background:#f8fafc;color:#0f172a;font-weight:700;}
     .seo-table tr:hover td{background:#f8fafc;}
     .seo-related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
-    .seo-rel-card{display:block;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;color:#0f172a;background:#f8fafc;transition:border-color .15s,transform .15s;}
-    .seo-rel-card:hover{border-color:#c85a17;transform:translateY(-2px);}
+    .seo-rel-card{display:block;padding:15px 17px;border:1px solid #e8edf3;border-radius:10px;text-decoration:none;color:#0f172a;background:#f8fafc;transition:border-color .15s,transform .15s,background .15s;}
+    .seo-rel-card:hover{border-color:#c83b08;background:#ffffff;transform:translateY(-2px);}
     .seo-rel-title{font-weight:700;font-size:14.5px;margin-bottom:4px;}
     .seo-rel-meta{font-size:12.5px;color:#64748b;}
-    .seo-brochure-cta{display:inline-flex;align-items:center;gap:8px;background:#08101c;color:#ffffff;border:1.5px solid #08101c;}
-    .seo-brochure-cta:hover{background:#c83b08;border-color:#c83b08;color:#ffffff;}
-    .seo-checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px;}
-    .seo-checklist-item{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:3px solid #c83b08;border-radius:10px;padding:13px 15px;}
-    .seo-checklist-item strong{display:block;font-size:13.5px;color:#0f172a;margin-bottom:4px;}
+    .seo-drawer{background:#ffffff;border:1px solid #e8edf3;border-radius:14px;padding:0;margin-bottom:24px;overflow:hidden;}
+    .seo-drawer > summary{list-style:none;cursor:pointer;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.18rem;font-weight:700;color:#0f172a;transition:background .15s;}
+    .seo-drawer > summary::-webkit-details-marker{display:none;}
+    .seo-drawer > summary:hover{background:#f8fafc;}
+    .seo-drawer > summary::after{content:"▾";font-size:14px;color:#64748b;transition:transform .18s;}
+    .seo-drawer[open] > summary{border-bottom:1px solid #e8edf3;}
+    .seo-drawer[open] > summary::after{transform:rotate(180deg);color:#c83b08;}
+    .seo-drawer-body{padding:24px 28px 28px;}
+    .seo-series-drawer{border:1px solid #e8edf3;border-radius:12px;margin-bottom:14px;background:#ffffff;overflow:hidden;}
+    .seo-series-drawer:last-child{margin-bottom:0;}
+    .seo-series-drawer > summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#f8fafc;transition:background .15s;}
+    .seo-series-drawer > summary::-webkit-details-marker{display:none;}
+    .seo-series-drawer > summary:hover{background:#f1f5f9;}
+    .seo-series-drawer[open] > summary{background:#ffffff;border-bottom:1px solid #e8edf3;}
+    .seo-series-head{display:flex;flex-direction:column;gap:3px;min-width:0;}
+    .seo-series-title{font-size:1.04rem;font-weight:700;color:#0f172a;}
+    .seo-series-tag{font-size:13px;color:#64748b;line-height:1.45;}
+    .seo-series-right{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;}
+    .seo-count-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:#eef2f6;color:#334155;font-family:var(--font-mono,monospace);font-size:11.5px;font-weight:600;white-space:nowrap;}
+    .seo-series-caret{font-size:13px;color:#64748b;transition:transform .18s;}
+    .seo-series-drawer[open] .seo-series-caret{transform:rotate(180deg);color:#c83b08;}
+    .seo-series-body{padding:20px 22px 22px;}
+    .seo-checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px;}
+    .seo-checklist-item{background:#f8fafc;border:1px solid #e8edf3;border-radius:10px;padding:15px 17px;}
+    .seo-checklist-item strong{display:block;font-size:13.8px;color:#0f172a;margin-bottom:5px;}
     .seo-checklist-item p{margin:0;font-size:13.2px;line-height:1.6;color:#334155;}
     .seo-steps{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 0;}
     .seo-step{background:#0f172a;color:#f8fafc;padding:8px 14px;border-radius:8px;font-size:13.5px;font-weight:600;}
-    .seo-arrow{color:#c85a17;font-weight:700;}
+    .seo-arrow{color:#c83b08;font-weight:700;}
     .seo-faq{display:grid;gap:10px;}
-    .seo-faq details{border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;background:#f8fafc;}
+    .seo-faq details{border:1px solid #e8edf3;border-radius:10px;padding:15px 18px;background:#f8fafc;}
     .seo-faq summary{cursor:pointer;font-weight:700;color:#0f172a;font-size:14.5px;}
     .seo-faq p{margin:8px 0 0;color:#334155;font-size:14px;line-height:1.65;}
-    .seo-rfq-card{border-top:3px solid #c83b08;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);scroll-margin-top:84px;}
-    .seo-rfq-head{margin-bottom:16px;}
+    .seo-rfq-card{border-top:3px solid #c83b08;background:#ffffff;scroll-margin-top:88px;}
+    .seo-rfq-head{margin-bottom:18px;}
     .seo-rfq-sub{margin:0;font-size:14px;color:#475569;line-height:1.6;}
     .quick-rfq-form{display:block;max-width:100%;}
     .quick-rfq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
@@ -411,44 +465,25 @@ def common_styles_inline():
     .quick-rfq-status.is-sending{color:#1d4ed8;}
     .quick-rfq-status.is-error{color:#b91c1c;}
     .quick-rfq-status.is-ok{color:#15803d;}
-    [dir="rtl"] .seo-wrap,[dir="rtl"] .seo-card,[dir="rtl"] .seo-faq summary,[dir="rtl"] .seo-faq p{text-align:right;}
+    [dir="rtl"] .seo-wrap,[dir="rtl"] .seo-card,[dir="rtl"] .seo-dark-hero,[dir="rtl"] .seo-faq summary,[dir="rtl"] .seo-faq p,[dir="rtl"] .seo-series-head{text-align:right;}
     [dir="rtl"] .seo-list{padding-left:0;padding-right:20px;}
     [dir="rtl"] .seo-table th,[dir="rtl"] .seo-table td{text-align:right;}
-    [dir="rtl"] .seo-crumb,[dir="rtl"] .seo-cta-row,[dir="rtl"] .quick-rfq-actions{direction:rtl;}
+    [dir="rtl"] .seo-crumb,[dir="rtl"] .seo-cta-row,[dir="rtl"] .quick-rfq-actions,[dir="rtl"] .seo-hero-utility{direction:rtl;}
     [dir="rtl"] .seo-arrow{display:inline-block;transform:scaleX(-1);}
-    @media (max-width:860px){.seo-hero-grid{grid-template-columns:1fr;}}
-    @media (max-width:640px){.seo-card{padding:18px 16px;}.seo-h1{overflow-wrap:break-word;}.quick-rfq-grid{grid-template-columns:1fr;}.quick-rfq-actions{flex-direction:column;align-items:stretch;}.quick-rfq-btn{width:100%;}}
+    @media (max-width:900px){.seo-hero-grid,.seo-dark-hero{grid-template-columns:1fr;gap:24px;padding:24px;}}
+    @media (max-width:640px){.seo-card{padding:22px 18px;margin-bottom:22px;}.seo-drawer > summary{padding:18px;}.seo-drawer-body{padding:18px;}.seo-series-drawer > summary{padding:15px 16px;}.seo-series-body{padding:16px;}.seo-h1,.seo-dark-h1{overflow-wrap:break-word;}.quick-rfq-grid{grid-template-columns:1fr;}.quick-rfq-actions{flex-direction:column;align-items:stretch;}.quick-rfq-btn{width:100%;}}
   </style>"""
 
 
 def page_header(prefix="../", lang="en", active="products"):
     nav_labels = {
-        "en": ("Home", "Products", "Plant Solutions", "Get Quote", "Direct China Mining & Aggregate Equipment Supply | Complete Plant Engineering & Commissioning"),
-        "ru": ("Главная", "Оборудование", "Линии под ключ", "Запрос цены", "Прямые поставки дробильно-сортировочного и обогатительного оборудования из Китая"),
-        "es": ("Inicio", "Equipos", "Plantas Completas", "Cotizar", "Suministro Directo desde China | Plantas de Trituración, Arena y Beneficio Mineral"),
-        "id": ("Beranda", "Produk", "Solusi Pabrik", "Minta Penawaran", "Pemasok Langsung Stone Crusher Plant & Pengolahan Mineral dari Tiongkok"),
-        "ar": ("الرئيسية", "المعدات", "حلول المصانع", "اطلب عرض سعر", "توريد مباشر من الصين لمصانع كسارات الحجر والرمال ومعالجة المعادن"),
+        "en": ("Home", "Products", "Plant Solutions", "Get Quote"),
+        "ru": ("Главная", "Оборудование", "Линии под ключ", "Запрос цены"),
+        "es": ("Inicio", "Equipos", "Plantas Completas", "Cotizar"),
+        "id": ("Beranda", "Produk", "Solusi Pabrik", "Minta Penawaran"),
+        "ar": ("الرئيسية", "المعدات", "حلول المصانع", "اطلب عرض سعر"),
     }[lang]
-    return f"""  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-tag">
-        <span class="top-bar-dot"></span>
-        <span>{esc(nav_labels[4])}</span>
-      </div>
-      <div class="top-bar-right">
-        <a class="top-contact-link" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WA: +86 158 3808 8899</a>
-        <a class="top-contact-link top-contact-email" href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <a class="lang-btn{' active' if lang=='en' else ''}" href="{prefix}index.html" style="text-decoration:none;display:inline-flex;align-items:center;">EN</a>
-          <a class="lang-btn{' active' if lang=='ru' else ''}" href="{prefix}ru/" style="text-decoration:none;display:inline-flex;align-items:center;">RU</a>
-          <a class="lang-btn{' active' if lang=='es' else ''}" href="{prefix}es/" style="text-decoration:none;display:inline-flex;align-items:center;">ES</a>
-          <a class="lang-btn{' active' if lang=='id' else ''}" href="{prefix}id/" style="text-decoration:none;display:inline-flex;align-items:center;">ID</a>
-          <a class="lang-btn{' active' if lang=='ar' else ''}" href="{prefix}ar/" style="text-decoration:none;display:inline-flex;align-items:center;">AR</a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <header class="site-header">
+    return f"""  <header class="site-header">
     <div class="container nav-inner">
       <a href="{prefix}index.html" class="brand-link">
         <img src="{prefix}assets/logo-dianzan.png" alt="DIANZAN Machinery Logo" class="brand-logo" width="40" height="40" />
@@ -461,12 +496,20 @@ def page_header(prefix="../", lang="en", active="products"):
         <div class="nav-item"><a href="{prefix}index.html" class="nav-link{' active' if active=='home' else ''}">{esc(nav_labels[0])}</a></div>
         <div class="nav-item"><a href="{prefix}products.html" class="nav-link{' active' if active=='products' else ''}">{esc(nav_labels[1])}</a></div>
         <div class="nav-item"><a href="{prefix}solutions.html" class="nav-link{' active' if active=='solutions' else ''}">{esc(nav_labels[2])}</a></div>
-        <div class="nav-item"><a href="{prefix}ru/" class="nav-link{' active' if active=='ru' else ''}">Русский</a></div>
-        <div class="nav-item"><a href="{prefix}es/" class="nav-link{' active' if active=='es' else ''}">Español</a></div>
-        <div class="nav-item"><a href="{prefix}id/" class="nav-link{' active' if active=='id' else ''}">Indonesia</a></div>
-        <div class="nav-item"><a href="{prefix}ar/" class="nav-link{' active' if active=='ar' else ''}">العربية</a></div>
       </nav>
       <div class="nav-actions">
+        <details class="lang-dropdown">
+          <summary class="lang-dropdown-trigger" aria-label="Select language">
+            <span>{lang.upper()}</span> <span class="lang-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="lang-dropdown-menu" role="menu">
+            <a class="lang-menu-item{' active' if lang=='en' else ''}" href="{prefix}index.html">EN · English</a>
+            <a class="lang-menu-item{' active' if lang=='ru' else ''}" href="{prefix}ru/">RU · Русский</a>
+            <a class="lang-menu-item{' active' if lang=='es' else ''}" href="{prefix}es/">ES · Español</a>
+            <a class="lang-menu-item{' active' if lang=='id' else ''}" href="{prefix}id/">ID · Indonesia</a>
+            <a class="lang-menu-item{' active' if lang=='ar' else ''}" href="{prefix}ar/">AR · العربية</a>
+          </div>
+        </details>
         <a class="nav-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp</a>
         <a href="#quick-rfq" class="btn btn-primary btn-sm btn-desktop-only">{esc(nav_labels[3])}</a>
       </div>
@@ -915,10 +958,11 @@ def build_equipment_pages(data):
         </div>
         <div class="seo-cta-row">
           <a class="btn btn-primary" href="#quick-rfq">Request Factory Quote</a>
-          <a class="btn btn-wa" href="{wa_href}" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
-          <a class="btn btn-outline-dark" href="mailto:sales@dianzanmachinery.com?subject=Quote%20Request%20-%20{esc(name_en)}">Email Engineering Team</a>
+          <a class="btn btn-outline-dark" href="{wa_href}" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
         </div>
-        <p style="font-size:12.5px;color:#64748b;margin-top:14px;">Multilingual Reference: <strong>RU:</strong> {esc(name_ru)} · <strong>ES:</strong> {esc(name_es)}</p>
+        <div class="seo-hero-utility-light">
+          <a href="mailto:sales@dianzanmachinery.com?subject=Quote%20Request%20-%20{esc(name_en)}">sales@dianzanmachinery.com</a>
+        </div>
       </div>
     </div>
 
@@ -1041,12 +1085,28 @@ def build_solution_pages(data):
                     f'<div class="seo-rel-meta">Auxiliary / Plant Integration Module</div></div>'
                 )
 
-        brochure_cta_html = ""
+        sol_img_rel = SOLUTION_HERO_IMAGES.get(sid, "assets/products/plant-aggregate-line.webp")
+        sol_img_w, sol_img_h = image_dims(sol_img_rel)
+
         if brochure:
-            brochure_cta_html = (
-                f'\n        <a class="btn seo-brochure-cta" href="../assets/brochures/{esc(brochure["file"])}" '
+            secondary_cta_html = (
+                f'<a class="btn btn-outline-light" href="../assets/brochures/{esc(brochure["file"])}" '
                 f'download data-track-event="brochure_download" data-track-target="{esc(brochure["slug"])}">'
-                f'Download Technical Flowsheet (PDF)</a>'
+                f'Download Flowsheet (PDF)</a>'
+            )
+            utility_links_html = (
+                '<a href="../solutions.html#live-simulator">Open 3D Flowsheet</a>'
+                '<span aria-hidden="true">·</span>'
+                '<a href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>'
+                '<span aria-hidden="true">·</span>'
+                '<a href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>'
+            )
+        else:
+            secondary_cta_html = '<a class="btn btn-outline-light" href="../solutions.html#live-simulator">Open 3D Flowsheet</a>'
+            utility_links_html = (
+                '<a href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>'
+                '<span aria-hidden="true">·</span>'
+                '<a href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>'
             )
 
         flagship_sections_html = ""
@@ -1063,26 +1123,30 @@ def build_solution_pages(data):
                 for k, v in flagship["checklist"]
             )
             flagship_sections_html = f"""
-    <section class="seo-card">
-      <h2>{esc(flagship["matrix_title"])}</h2>
-      <p class="seo-lead" style="font-size:14.5px;margin-bottom:14px;">{esc(flagship["matrix_intro"])}</p>
-      <div class="seo-table-wrap">
-        <table class="seo-table seo-matrix-table">
-          <thead><tr>{m_th}</tr></thead>
-          <tbody>
+    <details class="seo-drawer" open>
+      <summary>{esc(flagship["matrix_title"])}</summary>
+      <div class="seo-drawer-body">
+        <p class="seo-lead" style="font-size:14.5px;margin-bottom:16px;">{esc(flagship["matrix_intro"])}</p>
+        <div class="seo-table-wrap">
+          <table class="seo-table seo-matrix-table">
+            <thead><tr>{m_th}</tr></thead>
+            <tbody>
 {chr(10).join(m_trs)}
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
       </div>
-    </section>
+    </details>
 
-    <section class="seo-card">
-      <h2>{esc(flagship["checklist_title"])}</h2>
-      <p style="margin:0 0 8px;font-size:14px;color:#475569;line-height:1.6;">{esc(flagship["checklist_intro"])}</p>
-      <div class="seo-checklist-grid">
+    <details class="seo-drawer">
+      <summary>{esc(flagship["checklist_title"])}</summary>
+      <div class="seo-drawer-body">
+        <p style="margin:0 0 8px;font-size:14px;color:#475569;line-height:1.6;">{esc(flagship["checklist_intro"])}</p>
+        <div class="seo-checklist-grid">
 {chk_items}
+        </div>
       </div>
-    </section>"""
+    </details>"""
 
         other_sols = [s for s in data["PLANT_SOLUTIONS"] if s["id"] != sid][:6]
         other_cards = "".join(
@@ -1129,21 +1193,27 @@ def build_solution_pages(data):
       <span>{esc(title_en)}</span>
     </nav>
 
-    <section class="seo-card">
-      <span class="seo-badge">Turnkey Plant Flowsheet</span>
-      <h1 class="seo-h1">{esc(title_en)}</h1>
-      <p class="seo-lead">{esc(note_en)}</p>
-      <div class="seo-kpi-grid">
-        <div class="seo-kpi"><div class="seo-kpi-label">Design Capacity</div><div class="seo-kpi-val">{esc(cap)}</div></div>
-        <div class="seo-kpi"><div class="seo-kpi-label">Feed Materials</div><div class="seo-kpi-val">{esc(mats_en)}</div></div>
-        <div class="seo-kpi"><div class="seo-kpi-label">Output Fractions</div><div class="seo-kpi-val">{esc(out_sizes)}</div></div>
+    <section class="seo-dark-hero">
+      <div>
+        <span class="seo-dark-badge">Turnkey Plant Flowsheet</span>
+        <h1 class="seo-dark-h1">{esc(title_en)}</h1>
+        <p class="seo-dark-lead">{esc(note_en)}</p>
+        <div class="seo-dark-kpis">
+          <div class="seo-dark-kpi"><div class="seo-dark-kpi-label">Design Capacity</div><div class="seo-dark-kpi-val">{esc(cap)}</div></div>
+          <div class="seo-dark-kpi"><div class="seo-dark-kpi-label">Feed Materials</div><div class="seo-dark-kpi-val">{esc(mats_en)}</div></div>
+          <div class="seo-dark-kpi"><div class="seo-dark-kpi-label">Output Fractions</div><div class="seo-dark-kpi-val">{esc(out_sizes)}</div></div>
+        </div>
+        <div class="seo-cta-row">
+          <a class="btn btn-primary" href="#quick-rfq">Request Plant Quote</a>
+          {secondary_cta_html}
+        </div>
+        <div class="seo-hero-utility">
+          {utility_links_html}
+        </div>
       </div>
-      <div class="seo-cta-row">{brochure_cta_html}
-        <a class="btn btn-primary" href="../solutions.html#live-simulator">Open 3D Interactive Flowsheet</a>
-        <a class="btn btn-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
-        <a class="btn btn-outline-dark" href="#quick-rfq">Configure &amp; Request Quote</a>
+      <div class="seo-dark-hero-media">
+        <img class="seo-dark-hero-img" src="../{esc(sol_img_rel)}" alt="{esc(title_en)} — DIANZAN Machinery" width="{sol_img_w}" height="{sol_img_h}" fetchpriority="high" decoding="async" />
       </div>
-      <p style="font-size:12.5px;color:#64748b;margin-top:14px;">Multilingual Reference: <strong>RU:</strong> {esc(title_ru)} · <strong>ES:</strong> {esc(title_es)}</p>
     </section>
 
     <section class="seo-card">
@@ -1291,8 +1361,15 @@ def build_lang_hub(data, lang):
             ),
         ]
 
+    model_unit = {
+        "ru": "мод.",
+        "es": "modelos",
+        "id": "model",
+        "ar": "موديل",
+    }.get(lang, "models")
+
     series_blocks = []
-    for s in data["PRODUCT_SERIES"]:
+    for idx, s in enumerate(data["PRODUCT_SERIES"]):
         sid = s["id"]
         if lang in SERIES_LOCALIZED and sid in SERIES_LOCALIZED[lang]:
             sname, stag = SERIES_LOCALIZED[lang][sid]
@@ -1305,10 +1382,17 @@ def build_lang_hub(data, lang):
             f'<div class="seo-rel-meta">{esc(join_meta(loc(m.get("capacity"), lang), loc(m.get("materials"), lang)))}</div></a>'
             for m in s["models"]
         )
+        open_attr = " open" if idx == 0 else ""
         series_blocks.append(
-            f'<div style="margin-bottom:24px;"><h3 style="margin:0 0 6px;font-size:1.08rem;color:#0f172a;">{esc(sname)}</h3>'
-            f'<p style="margin:0 0 12px;font-size:13.5px;color:#64748b;">{esc(stag)}</p>'
-            f'<div class="seo-related-grid">{cards}</div></div>'
+            f'<details class="seo-series-drawer"{open_attr}>'
+            f'<summary>'
+            f'<span class="seo-series-head"><span class="seo-series-title">{esc(sname)}</span>'
+            f'<span class="seo-series-tag">{esc(stag)}</span></span>'
+            f'<span class="seo-series-right"><span class="seo-count-badge">{len(s["models"])} {esc(model_unit)}</span>'
+            f'<span class="seo-series-caret" aria-hidden="true">▾</span></span>'
+            f'</summary>'
+            f'<div class="seo-series-body"><div class="seo-related-grid">{cards}</div></div>'
+            f'</details>'
         )
 
     sol_cards = "".join(
@@ -1369,6 +1453,8 @@ def build_lang_hub(data, lang):
     )
     sim_lang = lang if lang in ("en", "ru", "es") else "en"
 
+    hub_img_w, hub_img_h = image_dims("assets/products/plant-aggregate-line.webp")
+
     doc = f"""<!DOCTYPE html>
 {html_open}
 <head>
@@ -1404,15 +1490,23 @@ def build_lang_hub(data, lang):
 <body>
 {page_header(prefix="../", lang=lang, active=lang)}
   <main class="container seo-wrap">
-    <section class="seo-card">
-      <span class="seo-badge">DIANZAN MACHINERY · {lang.upper()}</span>
-      <h1 class="seo-h1">{esc(h1)}</h1>
-      <p class="seo-lead">{esc(lead)}</p>
-      <div class="seo-cta-row">
-        <a class="btn btn-primary" href="#quick-rfq">{esc(cta_rfq)}</a>
-        <a class="btn btn-outline-dark" href="../solutions.html?lang={sim_lang}#live-simulator">{esc(cta_sim)}</a>
-        <a class="btn btn-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
-        <a class="btn btn-outline-dark" href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>
+    <section class="seo-dark-hero">
+      <div>
+        <span class="seo-dark-badge">DIANZAN MACHINERY · {lang.upper()}</span>
+        <h1 class="seo-dark-h1">{esc(h1)}</h1>
+        <p class="seo-dark-lead">{esc(lead)}</p>
+        <div class="seo-cta-row">
+          <a class="btn btn-primary" href="#quick-rfq">{esc(cta_rfq)}</a>
+          <a class="btn btn-outline-light" href="../solutions.html?lang={sim_lang}#live-simulator">{esc(cta_sim)}</a>
+        </div>
+        <div class="seo-hero-utility">
+          <a href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
+          <span aria-hidden="true">·</span>
+          <a href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>
+        </div>
+      </div>
+      <div class="seo-dark-hero-media">
+        <img class="seo-dark-hero-img" src="../assets/products/plant-aggregate-line.webp" alt="{esc(h1)} — DIANZAN Machinery" width="{hub_img_w}" height="{hub_img_h}" fetchpriority="high" decoding="async" />
       </div>
     </section>
 

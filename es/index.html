@@ -26,51 +26,90 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=1230b" />
+  <link rel="stylesheet" href="../styles.css?v=1230c" />
   <style>
-    .seo-wrap{padding:44px 0 76px;}
-    .seo-crumb{font-size:13px;color:#64748b;margin-bottom:18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+    body{background:#f8fafc;}
+    .seo-wrap{padding:36px 0 80px;}
+    .seo-crumb{font-size:13px;color:#64748b;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
     .seo-crumb a{color:#0f172a;text-decoration:none;font-weight:500;}
-    .seo-crumb a:hover{color:#c85a17;}
-    .seo-hero-grid{display:grid;grid-template-columns:minmax(260px,460px) 1fr;gap:32px;align-items:start;margin-bottom:40px;}
-    .seo-hero-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid #e2e8f0;background:#0f172a;}
+    .seo-crumb a:hover{color:#c83b08;}
+    .seo-hero-grid{display:grid;grid-template-columns:minmax(260px,460px) 1fr;gap:36px;align-items:start;margin-bottom:36px;background:#ffffff;border:1px solid #e8edf3;border-radius:16px;padding:32px;}
+    .seo-hero-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:12px;border:1px solid #e8edf3;background:#f8fafc;padding:12px;}
+    .seo-dark-hero{display:grid;grid-template-columns:1.15fr 0.85fr;gap:36px;align-items:center;background:radial-gradient(ellipse 60% 70% at 10% 0%,rgba(200,59,8,.16),transparent 60%),#0b111b;color:#f8fafc;border-radius:16px;padding:36px;margin-bottom:32px;border:1px solid rgba(255,255,255,.08);}
+    .seo-dark-hero-media{position:relative;}
+    .seo-dark-hero-img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#111c2d;display:block;}
+    .seo-dark-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(200,59,8,.20);color:#fb923c;font-family:var(--font-mono,monospace);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;}
+    .seo-dark-h1{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.7rem,3vw,2.45rem);line-height:1.14;letter-spacing:-.02em;margin:0 0 14px;color:#ffffff;text-wrap:balance;}
+    .seo-dark-lead{font-size:15.5px;line-height:1.68;color:#cbd5e1;margin:0 0 22px;max-width:62ch;}
+    .seo-dark-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:22px;}
+    .seo-dark-kpi{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);border-radius:10px;padding:11px 13px;}
+    .seo-dark-kpi-label{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;}
+    .seo-dark-kpi-val{font-size:14px;font-weight:700;color:#ffffff;}
+    .seo-dark-hero .btn-outline-light{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.32);color:#ffffff;}
+    .seo-dark-hero .btn-outline-light:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.68);color:#ffffff;}
+    .seo-hero-utility{margin-top:14px;font-size:13px;color:#94a3b8;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;}
+    .seo-hero-utility a{color:#cbd5e1;text-decoration:none;border-bottom:1px solid rgba(203,213,225,.28);padding-bottom:1px;transition:color .15s,border-color .15s;}
+    .seo-hero-utility a:hover{color:#ffffff;border-color:#fb923c;}
+    .seo-hero-utility-light{margin-top:12px;font-size:13px;color:#64748b;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;}
+    .seo-hero-utility-light a{color:#334155;text-decoration:none;border-bottom:1px solid #cbd5e1;padding-bottom:1px;}
+    .seo-hero-utility-light a:hover{color:#c83b08;border-color:#c83b08;}
     .seo-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#fff7ed;color:#c2410c;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px;}
-    .seo-h1{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.2;margin:0 0 12px;color:#0f172a;}
+    .seo-h1{font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.18;margin:0 0 12px;color:#0f172a;letter-spacing:-.02em;}
     .seo-lead{font-size:15.5px;line-height:1.7;color:#334155;margin:0 0 20px;}
     .seo-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px;}
-    .seo-kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;}
+    .seo-kpi{background:#f8fafc;border:1px solid #e8edf3;border-radius:10px;padding:12px 14px;}
     .seo-kpi-label{font-size:11.5px;color:#64748b;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
     .seo-kpi-val{font-size:14.5px;font-weight:700;color:#0f172a;}
     .seo-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;}
-    .seo-card{background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:24px;margin-bottom:24px;}
-    .seo-card h2{font-size:1.25rem;margin:0 0 14px;color:#0f172a;}
-    .seo-list{margin:0;padding-left:20px;color:#334155;line-height:1.75;}
+    .seo-card{background:#ffffff;border:1px solid #e8edf3;border-radius:14px;padding:32px;margin-bottom:32px;}
+    .seo-card h2{font-size:1.28rem;margin:0 0 16px;color:#0f172a;letter-spacing:-.01em;}
+    .seo-list{margin:0;padding-left:20px;color:#334155;line-height:1.78;}
     .seo-table-wrap{overflow-x:auto;}
     .seo-table{width:100%;border-collapse:collapse;font-size:13.5px;}
-    .seo-table th,.seo-table td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:left;white-space:nowrap;}
+    .seo-table th,.seo-table td{padding:11px 12px;border-bottom:1px solid #e8edf3;text-align:left;white-space:nowrap;}
     .seo-table.seo-matrix-table th,.seo-table.seo-matrix-table td{white-space:normal;vertical-align:top;min-width:150px;line-height:1.55;}
     .seo-table th{background:#f8fafc;color:#0f172a;font-weight:700;}
     .seo-table tr:hover td{background:#f8fafc;}
     .seo-related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
-    .seo-rel-card{display:block;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;text-decoration:none;color:#0f172a;background:#f8fafc;transition:border-color .15s,transform .15s;}
-    .seo-rel-card:hover{border-color:#c85a17;transform:translateY(-2px);}
+    .seo-rel-card{display:block;padding:15px 17px;border:1px solid #e8edf3;border-radius:10px;text-decoration:none;color:#0f172a;background:#f8fafc;transition:border-color .15s,transform .15s,background .15s;}
+    .seo-rel-card:hover{border-color:#c83b08;background:#ffffff;transform:translateY(-2px);}
     .seo-rel-title{font-weight:700;font-size:14.5px;margin-bottom:4px;}
     .seo-rel-meta{font-size:12.5px;color:#64748b;}
-    .seo-brochure-cta{display:inline-flex;align-items:center;gap:8px;background:#08101c;color:#ffffff;border:1.5px solid #08101c;}
-    .seo-brochure-cta:hover{background:#c83b08;border-color:#c83b08;color:#ffffff;}
-    .seo-checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px;}
-    .seo-checklist-item{background:#f8fafc;border:1px solid #e2e8f0;border-inline-start:3px solid #c83b08;border-radius:10px;padding:13px 15px;}
-    .seo-checklist-item strong{display:block;font-size:13.5px;color:#0f172a;margin-bottom:4px;}
+    .seo-drawer{background:#ffffff;border:1px solid #e8edf3;border-radius:14px;padding:0;margin-bottom:24px;overflow:hidden;}
+    .seo-drawer > summary{list-style:none;cursor:pointer;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-family:var(--font-display,'Space Grotesk',sans-serif);font-size:1.18rem;font-weight:700;color:#0f172a;transition:background .15s;}
+    .seo-drawer > summary::-webkit-details-marker{display:none;}
+    .seo-drawer > summary:hover{background:#f8fafc;}
+    .seo-drawer > summary::after{content:"▾";font-size:14px;color:#64748b;transition:transform .18s;}
+    .seo-drawer[open] > summary{border-bottom:1px solid #e8edf3;}
+    .seo-drawer[open] > summary::after{transform:rotate(180deg);color:#c83b08;}
+    .seo-drawer-body{padding:24px 28px 28px;}
+    .seo-series-drawer{border:1px solid #e8edf3;border-radius:12px;margin-bottom:14px;background:#ffffff;overflow:hidden;}
+    .seo-series-drawer:last-child{margin-bottom:0;}
+    .seo-series-drawer > summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#f8fafc;transition:background .15s;}
+    .seo-series-drawer > summary::-webkit-details-marker{display:none;}
+    .seo-series-drawer > summary:hover{background:#f1f5f9;}
+    .seo-series-drawer[open] > summary{background:#ffffff;border-bottom:1px solid #e8edf3;}
+    .seo-series-head{display:flex;flex-direction:column;gap:3px;min-width:0;}
+    .seo-series-title{font-size:1.04rem;font-weight:700;color:#0f172a;}
+    .seo-series-tag{font-size:13px;color:#64748b;line-height:1.45;}
+    .seo-series-right{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;}
+    .seo-count-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:#eef2f6;color:#334155;font-family:var(--font-mono,monospace);font-size:11.5px;font-weight:600;white-space:nowrap;}
+    .seo-series-caret{font-size:13px;color:#64748b;transition:transform .18s;}
+    .seo-series-drawer[open] .seo-series-caret{transform:rotate(180deg);color:#c83b08;}
+    .seo-series-body{padding:20px 22px 22px;}
+    .seo-checklist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px;}
+    .seo-checklist-item{background:#f8fafc;border:1px solid #e8edf3;border-radius:10px;padding:15px 17px;}
+    .seo-checklist-item strong{display:block;font-size:13.8px;color:#0f172a;margin-bottom:5px;}
     .seo-checklist-item p{margin:0;font-size:13.2px;line-height:1.6;color:#334155;}
     .seo-steps{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 0;}
     .seo-step{background:#0f172a;color:#f8fafc;padding:8px 14px;border-radius:8px;font-size:13.5px;font-weight:600;}
-    .seo-arrow{color:#c85a17;font-weight:700;}
+    .seo-arrow{color:#c83b08;font-weight:700;}
     .seo-faq{display:grid;gap:10px;}
-    .seo-faq details{border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;background:#f8fafc;}
+    .seo-faq details{border:1px solid #e8edf3;border-radius:10px;padding:15px 18px;background:#f8fafc;}
     .seo-faq summary{cursor:pointer;font-weight:700;color:#0f172a;font-size:14.5px;}
     .seo-faq p{margin:8px 0 0;color:#334155;font-size:14px;line-height:1.65;}
-    .seo-rfq-card{border-top:3px solid #c83b08;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);scroll-margin-top:84px;}
-    .seo-rfq-head{margin-bottom:16px;}
+    .seo-rfq-card{border-top:3px solid #c83b08;background:#ffffff;scroll-margin-top:88px;}
+    .seo-rfq-head{margin-bottom:18px;}
     .seo-rfq-sub{margin:0;font-size:14px;color:#475569;line-height:1.6;}
     .quick-rfq-form{display:block;max-width:100%;}
     .quick-rfq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
@@ -91,13 +130,13 @@
     .quick-rfq-status.is-sending{color:#1d4ed8;}
     .quick-rfq-status.is-error{color:#b91c1c;}
     .quick-rfq-status.is-ok{color:#15803d;}
-    [dir="rtl"] .seo-wrap,[dir="rtl"] .seo-card,[dir="rtl"] .seo-faq summary,[dir="rtl"] .seo-faq p{text-align:right;}
+    [dir="rtl"] .seo-wrap,[dir="rtl"] .seo-card,[dir="rtl"] .seo-dark-hero,[dir="rtl"] .seo-faq summary,[dir="rtl"] .seo-faq p,[dir="rtl"] .seo-series-head{text-align:right;}
     [dir="rtl"] .seo-list{padding-left:0;padding-right:20px;}
     [dir="rtl"] .seo-table th,[dir="rtl"] .seo-table td{text-align:right;}
-    [dir="rtl"] .seo-crumb,[dir="rtl"] .seo-cta-row,[dir="rtl"] .quick-rfq-actions{direction:rtl;}
+    [dir="rtl"] .seo-crumb,[dir="rtl"] .seo-cta-row,[dir="rtl"] .quick-rfq-actions,[dir="rtl"] .seo-hero-utility{direction:rtl;}
     [dir="rtl"] .seo-arrow{display:inline-block;transform:scaleX(-1);}
-    @media (max-width:860px){.seo-hero-grid{grid-template-columns:1fr;}}
-    @media (max-width:640px){.seo-card{padding:18px 16px;}.seo-h1{overflow-wrap:break-word;}.quick-rfq-grid{grid-template-columns:1fr;}.quick-rfq-actions{flex-direction:column;align-items:stretch;}.quick-rfq-btn{width:100%;}}
+    @media (max-width:900px){.seo-hero-grid,.seo-dark-hero{grid-template-columns:1fr;gap:24px;padding:24px;}}
+    @media (max-width:640px){.seo-card{padding:22px 18px;margin-bottom:22px;}.seo-drawer > summary{padding:18px;}.seo-drawer-body{padding:18px;}.seo-series-drawer > summary{padding:15px 16px;}.seo-series-body{padding:16px;}.seo-h1,.seo-dark-h1{overflow-wrap:break-word;}.quick-rfq-grid{grid-template-columns:1fr;}.quick-rfq-actions{flex-direction:column;align-items:stretch;}.quick-rfq-btn{width:100%;}}
   </style>
   <script type="application/ld+json">
 {
@@ -120,25 +159,6 @@
 </script>
 </head>
 <body>
-  <div class="top-bar">
-    <div class="container top-bar-inner">
-      <div class="top-bar-tag">
-        <span class="top-bar-dot"></span>
-        <span>Suministro Directo desde China | Plantas de Trituración, Arena y Beneficio Mineral</span>
-      </div>
-      <div class="top-bar-right">
-        <a class="top-contact-link" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WA: +86 158 3808 8899</a>
-        <a class="top-contact-link top-contact-email" href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <a class="lang-btn" href="../index.html" style="text-decoration:none;display:inline-flex;align-items:center;">EN</a>
-          <a class="lang-btn" href="../ru/" style="text-decoration:none;display:inline-flex;align-items:center;">RU</a>
-          <a class="lang-btn active" href="../es/" style="text-decoration:none;display:inline-flex;align-items:center;">ES</a>
-          <a class="lang-btn" href="../id/" style="text-decoration:none;display:inline-flex;align-items:center;">ID</a>
-          <a class="lang-btn" href="../ar/" style="text-decoration:none;display:inline-flex;align-items:center;">AR</a>
-        </div>
-      </div>
-    </div>
-  </div>
   <header class="site-header">
     <div class="container nav-inner">
       <a href="../index.html" class="brand-link">
@@ -152,27 +172,43 @@
         <div class="nav-item"><a href="../index.html" class="nav-link">Inicio</a></div>
         <div class="nav-item"><a href="../products.html" class="nav-link">Equipos</a></div>
         <div class="nav-item"><a href="../solutions.html" class="nav-link">Plantas Completas</a></div>
-        <div class="nav-item"><a href="../ru/" class="nav-link">Русский</a></div>
-        <div class="nav-item"><a href="../es/" class="nav-link active">Español</a></div>
-        <div class="nav-item"><a href="../id/" class="nav-link">Indonesia</a></div>
-        <div class="nav-item"><a href="../ar/" class="nav-link">العربية</a></div>
       </nav>
       <div class="nav-actions">
+        <details class="lang-dropdown">
+          <summary class="lang-dropdown-trigger" aria-label="Select language">
+            <span>ES</span> <span class="lang-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="lang-dropdown-menu" role="menu">
+            <a class="lang-menu-item" href="../index.html">EN · English</a>
+            <a class="lang-menu-item" href="../ru/">RU · Русский</a>
+            <a class="lang-menu-item active" href="../es/">ES · Español</a>
+            <a class="lang-menu-item" href="../id/">ID · Indonesia</a>
+            <a class="lang-menu-item" href="../ar/">AR · العربية</a>
+          </div>
+        </details>
         <a class="nav-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp</a>
         <a href="#quick-rfq" class="btn btn-primary btn-sm btn-desktop-only">Cotizar</a>
       </div>
     </div>
   </header>
   <main class="container seo-wrap">
-    <section class="seo-card">
-      <span class="seo-badge">DIANZAN MACHINERY · ES</span>
-      <h1 class="seo-h1">Plantas de Trituración, Producción de Arena y Procesamiento de Minerales</h1>
-      <p class="seo-lead">Líneas completas de trituración de 50 a 600 TPH, plantas móviles, fabricación de arena VSI y plantas de beneficio de oro, cobre y hierro directamente desde China con soporte técnico.</p>
-      <div class="seo-cta-row">
-        <a class="btn btn-primary" href="#quick-rfq">Solicitar Cotización</a>
-        <a class="btn btn-outline-dark" href="../solutions.html?lang=es#live-simulator">Abrir Simulador 3D</a>
-        <a class="btn btn-wa" href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
-        <a class="btn btn-outline-dark" href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>
+    <section class="seo-dark-hero">
+      <div>
+        <span class="seo-dark-badge">DIANZAN MACHINERY · ES</span>
+        <h1 class="seo-dark-h1">Plantas de Trituración, Producción de Arena y Procesamiento de Minerales</h1>
+        <p class="seo-dark-lead">Líneas completas de trituración de 50 a 600 TPH, plantas móviles, fabricación de arena VSI y plantas de beneficio de oro, cobre y hierro directamente desde China con soporte técnico.</p>
+        <div class="seo-cta-row">
+          <a class="btn btn-primary" href="#quick-rfq">Solicitar Cotización</a>
+          <a class="btn btn-outline-light" href="../solutions.html?lang=es#live-simulator">Abrir Simulador 3D</a>
+        </div>
+        <div class="seo-hero-utility">
+          <a href="https://wa.me/8615838088899" target="_blank" rel="noopener">WhatsApp +86 158 3808 8899</a>
+          <span aria-hidden="true">·</span>
+          <a href="mailto:sales@dianzanmachinery.com">sales@dianzanmachinery.com</a>
+        </div>
+      </div>
+      <div class="seo-dark-hero-media">
+        <img class="seo-dark-hero-img" src="../assets/products/plant-aggregate-line.webp" alt="Plantas de Trituración, Producción de Arena y Procesamiento de Minerales — DIANZAN Machinery" width="1200" height="675" fetchpriority="high" decoding="async" />
       </div>
     </section>
 
@@ -232,7 +268,7 @@
 
     <section class="seo-card">
       <h2>Catálogo de Equipos — 6 Series (44 Modelos)</h2>
-      <div style="margin-bottom:24px;"><h3 style="margin:0 0 6px;font-size:1.08rem;color:#0f172a;">Equipos de Trituración</h3><p style="margin:0 0 12px;font-size:13.5px;color:#64748b;">Trituración primaria, secundaria y fina para roca dura y blanda</p><div class="seo-related-grid"><a class="seo-rel-card" href="../equipment/pe-cj-jaw-crusher.html"><div class="seo-rel-title">Trituradora de Mandíbula Clásica PE</div><div class="seo-rel-meta">16–800 TPH · Granito, basalto, caliza, minerales</div></a><a class="seo-rel-card" href="../equipment/cj-european-jaw-crusher.html"><div class="seo-rel-title">Trituradora de Mandíbula Europea Hidráulica CJ / PEW</div><div class="seo-rel-meta">90–1,160 TPH · Granito duro, basalto, diabasa, hierro y cobre</div></a><a class="seo-rel-card" href="../equipment/pex-fine-jaw-crusher.html"><div class="seo-rel-title">Trituradora de Mandíbula Fina PEX</div><div class="seo-rel-meta">8–105 TPH · Mineral de oro y cobre, cuarzo, granito, caliza</div></a><a class="seo-rel-card" href="../equipment/hpt-cone-crusher.html"><div class="seo-rel-title">Trituradora de Cono Hidráulica HPT / HST</div><div class="seo-rel-meta">100–440 TPH · HPT300 · Basalto, granito, canto rodado, hierro y cobre</div></a><a class="seo-rel-card" href="../equipment/pf-impact-crusher.html"><div class="seo-rel-title">Trituradora de Impacto PF / CI5X</div><div class="seo-rel-meta">80–650 TPH · Caliza, dolomita, yeso, residuos de construcción</div></a><a class="seo-rel-card" href="../equipment/pcz-hammer-crusher.html"><div class="seo-rel-title">Trituradora de Martillos Pesada PCZ</div><div class="seo-rel-meta">80–1,000 TPH · Caliza, esquisto, carbón, yeso</div></a><a class="seo-rel-card" href="../equipment/2pg-roller-crusher.html"><div class="seo-rel-title">Trituradora de Doble Rodillo 2PG</div><div class="seo-rel-meta">15–110 TPH · Canto rodado, cuarzo, carbón, escoria</div></a></div></div><div style="margin-bottom:24px;"><h3 style="margin:0 0 6px;font-size:1.08rem;color:#0f172a;">Fabricación y Lavado de Arena</h3><p style="margin:0 0 12px;font-size:13.5px;color:#64748b;">Arena cúbica M-Sand, torres en seco y lavado de arena</p><div class="seo-related-grid"><a class="seo-rel-card" href="../equipment/vsi6x-sand-maker.html"><div class="seo-rel-title">Trituradora de Impacto Vertical VSI6X</div><div class="seo-rel-meta">109–442 TPH · Canto rodado, granito, basalto, cuarzo</div></a><a class="seo-rel-card" href="../equipment/hvi-sand-maker.html"><div class="seo-rel-title">Máquina de Arena y Moldeo HVI</div><div class="seo-rel-meta">80–380 TPH · Canto rodado, granito, caliza, relaves</div></a><a class="seo-rel-card" href="../equipment/dry-sand-tower.html"><div class="seo-rel-title">Torre de Fabricación de Arena en Seco</div><div class="seo-rel-meta">60–250 TPH · Gravilla de caliza y granito</div></a><a class="seo-rel-card" href="../equipment/xs-wheel-sand-washer.html"><div class="seo-rel-title">Lavadora de Arena de Rueda XS</div><div class="seo-rel-meta">20–260 TPH · Arena manufacturada, de río y sílice</div></a><a class="seo-rel-card" href="../equipment/xl-spiral-washer.html"><div class="seo-rel-title">Lavadora de arena en espiral XL</div><div class="seo-rel-meta">40–240 TPH · Arena con arcilla, arena sílice</div></a><a class="seo-rel-card" href="../equipment/sand-recovery.html"><div class="seo-rel-title">Recuperador de arena fina</div><div class="seo-rel-meta">30–220 m³/h · Agua de lavado</div></a></div></div><div style="margin-bottom:24px;"><h3 style="margin:0 0 6px;font-size:1.08rem;color:#0f172a;">Plantas Móviles de Trituración</h3><p style="margin:0 0 12px;font-size:13.5px;color:#64748b;">Opere directamente en el frente de cantera sin cimentación de concreto</p><div class="seo-related-grid"><a class="seo-rel-card" href="../equipment/tracked-mobile-jaw.html"><div class="seo-rel-title">Planta Móvil de Mandíbula sobre Orugas</div><div class="seo-rel-meta">120–450 TPH · Granito, basalto, caliza, demolición</div></a><a class="seo-rel-card" href="../equipment/tracked-mobile-cone-impact.html"><div class="seo-rel-title">Cono sobre orugas</div><div class="seo-rel-meta">90–380 TPH · Granito y basalto</div></a><a class="seo-rel-card" href="../equipment/mobile-impact.html"><div class="seo-rel-title">Planta móvil de impacto y reciclaje</div><div class="seo-rel-meta">120–260 TPH · Hormigón de demolición</div></a><a class="seo-rel-card" href="../equipment/tire-mobile-station.html"><div class="seo-rel-title">Planta Móvil de Trituración sobre Neumáticos</div><div class="seo-rel-meta">80–350 TPH · Grava vial, caliza, granito, canto rodado</div></a><a class="seo-rel-card" href="../equipment/mobile-sand-recycling.html"><div class="seo-rel-title">Planta móvil de arena</div><div class="seo-rel-meta">80–150 TPH · Gravilla triturada</div></a><a class="seo-rel-card" href="../equipment/mobile-screen.html"><div class="seo-rel-title">Criba sobre orugas</div><div class="seo-rel-meta">Según proyecto · Roca y reciclados</div></a></div></div><div style="margin-bottom:24px;"><h3 style="margin:0 0 6px;font-size:1.08rem;color:#0f172a;">Procesamiento de Minerales</h3><p style="margin:0 0 12px;font-size:13.5px;color:#64748b;">Molienda, gravedad, flotación y separación magnética para oro, cobre y hierro</p><div class="seo-related-grid"><a class="seo-rel-card" href="../equipment/mqg-ball-mill.html"><div class="seo-rel-title">Molino de Bolas Húmedo / Seco MQG / MQY</div><div class="seo-rel-meta">2.5–50 TPH · Mineral de oro, cobre, hierro, plomo-zinc</div></a><a class="seo-rel-card" href="../equipment/mby-rod-mill.html"><div class="seo-rel-title">Molino de barras MBS</div><div class="seo-rel-meta">1.1–43 TPH · Tungsteno, estaño, arena sílice, oro</div></a><a class="seo-rel-card" href="../equipment/sf-flotation-machine.html"><div class="seo-rel-title">Celda de Flotación SF / JJF / XCF</div><div class="seo-rel-meta">0.6–8 m³/min · Cobre, oro, plomo-zinc, fluorita</div></a><a class="seo-rel-card" href="../equipment/ctb-magnetic-separator.html"><div class="seo-rel-title">Separador Magnético de Tambor Húmedo CTB</div><div class="seo-rel-meta">50–180 TPH · Magnetita, impurezas magnéticas</div></a><a class="seo-rel-card" href="../equipment/6s-shaking-table.html"><div class="seo-rel-title">Mesa gravimétrica</div><div class="seo-rel-meta">10–60 TPD · Oro aluvial y primario, estaño, tungsteno</div></a><a class="seo-rel-card" href="../equipment/centrifugal-gold.html"><div class="seo-rel-title">Concentrador centrífugo STLB</div><div class="seo-rel-meta">10–60 TPH · Pulpa con oro libre</div></a><a class="seo-rel-card" href="../equipment/fl-classifier-thickener.html"><div class="seo-rel-title">Clasificador espiral FG</div><div class="seo-rel-meta">110–235 TPD · Pulpa de molienda</div></a><a class="seo-rel-card" href="../equipment/nzs-thickener.html"><div class="seo-rel-title">Espesador NZS</div><div class="seo-rel-meta">62–250 TPD · Pulpa de concentrado o relaves</div></a><a class="seo-rel-card" href="../equipment/cyclone-cluster.html"><div class="seo-rel-title">Batería de hidrociclones</div><div class="seo-rel-meta">Según proyecto · Pulpa mineral</div></a><a class="seo-rel-card" href="../equipment/filter-press.html"><div class="seo-rel-title">Filtro prensa de cámaras</div><div class="seo-rel-meta">Según proyecto · Pulpa de concentrado o relaves</div></a><a class="seo-rel-card" href="../equipment/conditioning-tank.html"><div class="seo-rel-title">Tanque acondicionador</div><div class="seo-rel-meta">Según proyecto · Pulpa mineral</div></a><a class="seo-rel-card" href="../equipment/slurry-pump.html"><div class="seo-rel-title">Bomba de pulpa</div><div class="seo-rel-meta">Según proyecto · Pulpa mineral</div></a><a class="seo-rel-card" href="../equipment/washing-trommel.html"><div class="seo-rel-title">Trómel de lavado</div><div class="seo-rel-meta">Según proyecto · Oro aluvial</div></a></div></div><div style="margin-bottom:24px;"><h3 style="margin:0 0 6px;font-size:1.08rem;color:#0f172a;">Molinos Industriales de Polvo</h3><p style="margin:0 0 12px;font-size:13.5px;color:#64748b;">Polvo mineral de 80 a 2,500 mallas y secado rotativo</p><div class="seo-related-grid"><a class="seo-rel-card" href="../equipment/mtw-trapezium-mill.html"><div class="seo-rel-title">Molino Trapezoidal Europeo MTW</div><div class="seo-rel-meta">3.5–38 TPH · Caliza, calcita, yeso, barita, carbón</div></a><a class="seo-rel-card" href="../equipment/raymond-mill.html"><div class="seo-rel-title">Molino de Rodillos Raymond Serie R</div><div class="seo-rel-meta">1–12 TPH · Caliza, talco, barita, mármol, bentonita</div></a><a class="seo-rel-card" href="../equipment/hgm-ultrafine-mill.html"><div class="seo-rel-title">Molino Ultrafino HGM</div><div class="seo-rel-meta">0.5–15 TPH · Carbonato de calcio, talco, caolín, dolomita</div></a><a class="seo-rel-card" href="../equipment/rotary-dryer.html"><div class="seo-rel-title">Secador Rotativo Industrial</div><div class="seo-rel-meta">5–60 TPH · Arena de río, escoria, concentrados, arcilla</div></a></div></div><div style="margin-bottom:24px;"><h3 style="margin:0 0 6px;font-size:1.08rem;color:#0f172a;">Alimentación, Cribado y Transporte</h3><p style="margin:0 0 12px;font-size:13.5px;color:#64748b;">Alimentadores, cribas multideck y bandas transportadoras pesadas</p><div class="seo-related-grid"><a class="seo-rel-card" href="../equipment/gzd-tsw-feeder.html"><div class="seo-rel-title">Alimentador Vibratorio GZD / TSW</div><div class="seo-rel-meta">100–650 TPH · Roca de voladura, mineral, grava</div></a><a class="seo-rel-card" href="../equipment/yzs-s5x-screen.html"><div class="seo-rel-title">Criba Vibratoria Circular YZS / S5X</div><div class="seo-rel-meta">100–600 TPH · Piedra triturada, arena, carbón, mineral</div></a><a class="seo-rel-card" href="../equipment/b6x-belt-conveyor.html"><div class="seo-rel-title">Banda Transportadora Pesada B6X</div><div class="seo-rel-meta">80–650 TPH · Todos los áridos, arena y minerales</div></a><a class="seo-rel-card" href="../equipment/bucket-elevator.html"><div class="seo-rel-title">Elevador de cangilones de cadena NE</div><div class="seo-rel-meta">31–110 m³/h · Polvo mineral, arena seca, caliza, cemento</div></a><a class="seo-rel-card" href="../equipment/overband.html"><div class="seo-rel-title">Separador magnético suspendido</div><div class="seo-rel-meta">Según proyecto · Reciclados, roca</div></a><a class="seo-rel-card" href="../equipment/surge-bin.html"><div class="seo-rel-title">Tolva intermedia</div><div class="seo-rel-meta">Según proyecto · Roca, mineral</div></a><a class="seo-rel-card" href="../equipment/baghouse.html"><div class="seo-rel-title">Filtro de mangas</div><div class="seo-rel-meta">Según proyecto · Aire con polvo</div></a><a class="seo-rel-card" href="../equipment/dosing-feeder.html"><div class="seo-rel-title">Alimentador electromagnético</div><div class="seo-rel-meta">Según proyecto · Material triturado</div></a></div></div>
+      <details class="seo-series-drawer" open><summary><span class="seo-series-head"><span class="seo-series-title">Equipos de Trituración</span><span class="seo-series-tag">Trituración primaria, secundaria y fina para roca dura y blanda</span></span><span class="seo-series-right"><span class="seo-count-badge">7 modelos</span><span class="seo-series-caret" aria-hidden="true">▾</span></span></summary><div class="seo-series-body"><div class="seo-related-grid"><a class="seo-rel-card" href="../equipment/pe-cj-jaw-crusher.html"><div class="seo-rel-title">Trituradora de Mandíbula Clásica PE</div><div class="seo-rel-meta">16–800 TPH · Granito, basalto, caliza, minerales</div></a><a class="seo-rel-card" href="../equipment/cj-european-jaw-crusher.html"><div class="seo-rel-title">Trituradora de Mandíbula Europea Hidráulica CJ / PEW</div><div class="seo-rel-meta">90–1,160 TPH · Granito duro, basalto, diabasa, hierro y cobre</div></a><a class="seo-rel-card" href="../equipment/pex-fine-jaw-crusher.html"><div class="seo-rel-title">Trituradora de Mandíbula Fina PEX</div><div class="seo-rel-meta">8–105 TPH · Mineral de oro y cobre, cuarzo, granito, caliza</div></a><a class="seo-rel-card" href="../equipment/hpt-cone-crusher.html"><div class="seo-rel-title">Trituradora de Cono Hidráulica HPT / HST</div><div class="seo-rel-meta">100–440 TPH · HPT300 · Basalto, granito, canto rodado, hierro y cobre</div></a><a class="seo-rel-card" href="../equipment/pf-impact-crusher.html"><div class="seo-rel-title">Trituradora de Impacto PF / CI5X</div><div class="seo-rel-meta">80–650 TPH · Caliza, dolomita, yeso, residuos de construcción</div></a><a class="seo-rel-card" href="../equipment/pcz-hammer-crusher.html"><div class="seo-rel-title">Trituradora de Martillos Pesada PCZ</div><div class="seo-rel-meta">80–1,000 TPH · Caliza, esquisto, carbón, yeso</div></a><a class="seo-rel-card" href="../equipment/2pg-roller-crusher.html"><div class="seo-rel-title">Trituradora de Doble Rodillo 2PG</div><div class="seo-rel-meta">15–110 TPH · Canto rodado, cuarzo, carbón, escoria</div></a></div></div></details><details class="seo-series-drawer"><summary><span class="seo-series-head"><span class="seo-series-title">Fabricación y Lavado de Arena</span><span class="seo-series-tag">Arena cúbica M-Sand, torres en seco y lavado de arena</span></span><span class="seo-series-right"><span class="seo-count-badge">6 modelos</span><span class="seo-series-caret" aria-hidden="true">▾</span></span></summary><div class="seo-series-body"><div class="seo-related-grid"><a class="seo-rel-card" href="../equipment/vsi6x-sand-maker.html"><div class="seo-rel-title">Trituradora de Impacto Vertical VSI6X</div><div class="seo-rel-meta">109–442 TPH · Canto rodado, granito, basalto, cuarzo</div></a><a class="seo-rel-card" href="../equipment/hvi-sand-maker.html"><div class="seo-rel-title">Máquina de Arena y Moldeo HVI</div><div class="seo-rel-meta">80–380 TPH · Canto rodado, granito, caliza, relaves</div></a><a class="seo-rel-card" href="../equipment/dry-sand-tower.html"><div class="seo-rel-title">Torre de Fabricación de Arena en Seco</div><div class="seo-rel-meta">60–250 TPH · Gravilla de caliza y granito</div></a><a class="seo-rel-card" href="../equipment/xs-wheel-sand-washer.html"><div class="seo-rel-title">Lavadora de Arena de Rueda XS</div><div class="seo-rel-meta">20–260 TPH · Arena manufacturada, de río y sílice</div></a><a class="seo-rel-card" href="../equipment/xl-spiral-washer.html"><div class="seo-rel-title">Lavadora de arena en espiral XL</div><div class="seo-rel-meta">40–240 TPH · Arena con arcilla, arena sílice</div></a><a class="seo-rel-card" href="../equipment/sand-recovery.html"><div class="seo-rel-title">Recuperador de arena fina</div><div class="seo-rel-meta">30–220 m³/h · Agua de lavado</div></a></div></div></details><details class="seo-series-drawer"><summary><span class="seo-series-head"><span class="seo-series-title">Plantas Móviles de Trituración</span><span class="seo-series-tag">Opere directamente en el frente de cantera sin cimentación de concreto</span></span><span class="seo-series-right"><span class="seo-count-badge">6 modelos</span><span class="seo-series-caret" aria-hidden="true">▾</span></span></summary><div class="seo-series-body"><div class="seo-related-grid"><a class="seo-rel-card" href="../equipment/tracked-mobile-jaw.html"><div class="seo-rel-title">Planta Móvil de Mandíbula sobre Orugas</div><div class="seo-rel-meta">120–450 TPH · Granito, basalto, caliza, demolición</div></a><a class="seo-rel-card" href="../equipment/tracked-mobile-cone-impact.html"><div class="seo-rel-title">Cono sobre orugas</div><div class="seo-rel-meta">90–380 TPH · Granito y basalto</div></a><a class="seo-rel-card" href="../equipment/mobile-impact.html"><div class="seo-rel-title">Planta móvil de impacto y reciclaje</div><div class="seo-rel-meta">120–260 TPH · Hormigón de demolición</div></a><a class="seo-rel-card" href="../equipment/tire-mobile-station.html"><div class="seo-rel-title">Planta Móvil de Trituración sobre Neumáticos</div><div class="seo-rel-meta">80–350 TPH · Grava vial, caliza, granito, canto rodado</div></a><a class="seo-rel-card" href="../equipment/mobile-sand-recycling.html"><div class="seo-rel-title">Planta móvil de arena</div><div class="seo-rel-meta">80–150 TPH · Gravilla triturada</div></a><a class="seo-rel-card" href="../equipment/mobile-screen.html"><div class="seo-rel-title">Criba sobre orugas</div><div class="seo-rel-meta">Según proyecto · Roca y reciclados</div></a></div></div></details><details class="seo-series-drawer"><summary><span class="seo-series-head"><span class="seo-series-title">Procesamiento de Minerales</span><span class="seo-series-tag">Molienda, gravedad, flotación y separación magnética para oro, cobre y hierro</span></span><span class="seo-series-right"><span class="seo-count-badge">13 modelos</span><span class="seo-series-caret" aria-hidden="true">▾</span></span></summary><div class="seo-series-body"><div class="seo-related-grid"><a class="seo-rel-card" href="../equipment/mqg-ball-mill.html"><div class="seo-rel-title">Molino de Bolas Húmedo / Seco MQG / MQY</div><div class="seo-rel-meta">2.5–50 TPH · Mineral de oro, cobre, hierro, plomo-zinc</div></a><a class="seo-rel-card" href="../equipment/mby-rod-mill.html"><div class="seo-rel-title">Molino de barras MBS</div><div class="seo-rel-meta">1.1–43 TPH · Tungsteno, estaño, arena sílice, oro</div></a><a class="seo-rel-card" href="../equipment/sf-flotation-machine.html"><div class="seo-rel-title">Celda de Flotación SF / JJF / XCF</div><div class="seo-rel-meta">0.6–8 m³/min · Cobre, oro, plomo-zinc, fluorita</div></a><a class="seo-rel-card" href="../equipment/ctb-magnetic-separator.html"><div class="seo-rel-title">Separador Magnético de Tambor Húmedo CTB</div><div class="seo-rel-meta">50–180 TPH · Magnetita, impurezas magnéticas</div></a><a class="seo-rel-card" href="../equipment/6s-shaking-table.html"><div class="seo-rel-title">Mesa gravimétrica</div><div class="seo-rel-meta">10–60 TPD · Oro aluvial y primario, estaño, tungsteno</div></a><a class="seo-rel-card" href="../equipment/centrifugal-gold.html"><div class="seo-rel-title">Concentrador centrífugo STLB</div><div class="seo-rel-meta">10–60 TPH · Pulpa con oro libre</div></a><a class="seo-rel-card" href="../equipment/fl-classifier-thickener.html"><div class="seo-rel-title">Clasificador espiral FG</div><div class="seo-rel-meta">110–235 TPD · Pulpa de molienda</div></a><a class="seo-rel-card" href="../equipment/nzs-thickener.html"><div class="seo-rel-title">Espesador NZS</div><div class="seo-rel-meta">62–250 TPD · Pulpa de concentrado o relaves</div></a><a class="seo-rel-card" href="../equipment/cyclone-cluster.html"><div class="seo-rel-title">Batería de hidrociclones</div><div class="seo-rel-meta">Según proyecto · Pulpa mineral</div></a><a class="seo-rel-card" href="../equipment/filter-press.html"><div class="seo-rel-title">Filtro prensa de cámaras</div><div class="seo-rel-meta">Según proyecto · Pulpa de concentrado o relaves</div></a><a class="seo-rel-card" href="../equipment/conditioning-tank.html"><div class="seo-rel-title">Tanque acondicionador</div><div class="seo-rel-meta">Según proyecto · Pulpa mineral</div></a><a class="seo-rel-card" href="../equipment/slurry-pump.html"><div class="seo-rel-title">Bomba de pulpa</div><div class="seo-rel-meta">Según proyecto · Pulpa mineral</div></a><a class="seo-rel-card" href="../equipment/washing-trommel.html"><div class="seo-rel-title">Trómel de lavado</div><div class="seo-rel-meta">Según proyecto · Oro aluvial</div></a></div></div></details><details class="seo-series-drawer"><summary><span class="seo-series-head"><span class="seo-series-title">Molinos Industriales de Polvo</span><span class="seo-series-tag">Polvo mineral de 80 a 2,500 mallas y secado rotativo</span></span><span class="seo-series-right"><span class="seo-count-badge">4 modelos</span><span class="seo-series-caret" aria-hidden="true">▾</span></span></summary><div class="seo-series-body"><div class="seo-related-grid"><a class="seo-rel-card" href="../equipment/mtw-trapezium-mill.html"><div class="seo-rel-title">Molino Trapezoidal Europeo MTW</div><div class="seo-rel-meta">3.5–38 TPH · Caliza, calcita, yeso, barita, carbón</div></a><a class="seo-rel-card" href="../equipment/raymond-mill.html"><div class="seo-rel-title">Molino de Rodillos Raymond Serie R</div><div class="seo-rel-meta">1–12 TPH · Caliza, talco, barita, mármol, bentonita</div></a><a class="seo-rel-card" href="../equipment/hgm-ultrafine-mill.html"><div class="seo-rel-title">Molino Ultrafino HGM</div><div class="seo-rel-meta">0.5–15 TPH · Carbonato de calcio, talco, caolín, dolomita</div></a><a class="seo-rel-card" href="../equipment/rotary-dryer.html"><div class="seo-rel-title">Secador Rotativo Industrial</div><div class="seo-rel-meta">5–60 TPH · Arena de río, escoria, concentrados, arcilla</div></a></div></div></details><details class="seo-series-drawer"><summary><span class="seo-series-head"><span class="seo-series-title">Alimentación, Cribado y Transporte</span><span class="seo-series-tag">Alimentadores, cribas multideck y bandas transportadoras pesadas</span></span><span class="seo-series-right"><span class="seo-count-badge">8 modelos</span><span class="seo-series-caret" aria-hidden="true">▾</span></span></summary><div class="seo-series-body"><div class="seo-related-grid"><a class="seo-rel-card" href="../equipment/gzd-tsw-feeder.html"><div class="seo-rel-title">Alimentador Vibratorio GZD / TSW</div><div class="seo-rel-meta">100–650 TPH · Roca de voladura, mineral, grava</div></a><a class="seo-rel-card" href="../equipment/yzs-s5x-screen.html"><div class="seo-rel-title">Criba Vibratoria Circular YZS / S5X</div><div class="seo-rel-meta">100–600 TPH · Piedra triturada, arena, carbón, mineral</div></a><a class="seo-rel-card" href="../equipment/b6x-belt-conveyor.html"><div class="seo-rel-title">Banda Transportadora Pesada B6X</div><div class="seo-rel-meta">80–650 TPH · Todos los áridos, arena y minerales</div></a><a class="seo-rel-card" href="../equipment/bucket-elevator.html"><div class="seo-rel-title">Elevador de cangilones de cadena NE</div><div class="seo-rel-meta">31–110 m³/h · Polvo mineral, arena seca, caliza, cemento</div></a><a class="seo-rel-card" href="../equipment/overband.html"><div class="seo-rel-title">Separador magnético suspendido</div><div class="seo-rel-meta">Según proyecto · Reciclados, roca</div></a><a class="seo-rel-card" href="../equipment/surge-bin.html"><div class="seo-rel-title">Tolva intermedia</div><div class="seo-rel-meta">Según proyecto · Roca, mineral</div></a><a class="seo-rel-card" href="../equipment/baghouse.html"><div class="seo-rel-title">Filtro de mangas</div><div class="seo-rel-meta">Según proyecto · Aire con polvo</div></a><a class="seo-rel-card" href="../equipment/dosing-feeder.html"><div class="seo-rel-title">Alimentador electromagnético</div><div class="seo-rel-meta">Según proyecto · Material triturado</div></a></div></div></details>
     </section>
 
 
@@ -276,7 +312,7 @@
       </div>
     </div>
   </footer>
-  <script defer src="../analytics.js?v=1230b"></script>
-  <script defer src="../quick-rfq.js?v=1230b"></script>
+  <script defer src="../analytics.js?v=1230c"></script>
+  <script defer src="../quick-rfq.js?v=1230c"></script>
 </body>
 </html>
