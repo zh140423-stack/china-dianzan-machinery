@@ -24,7 +24,7 @@ INDEX_HTML = ROOT / "index.html"
 SITEMAP_XML = ROOT / "sitemap.xml"
 BASE_URL = "https://dianzanmachinery.com"
 ASSET_VER = "1230c"
-ANALYTICS_VER = "1230d"
+ANALYTICS_VER = "1230e"
 LASTMOD = date.today().isoformat()
 
 SOLUTION_HERO_IMAGES = {

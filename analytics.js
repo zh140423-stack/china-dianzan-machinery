@@ -13,8 +13,8 @@
     {
       // Dedicated DIANZAN Machinery GA4 Measurement ID:
       ga4Id: "G-EFTCPHZ6TN",
-      // Optional dedicated Yandex Metrica Counter ID (integer > 0):
-      ymId: 0
+      // Dedicated DIANZAN Machinery Yandex Metrica Counter ID (Webvisor OFF):
+      ymId: 116433891
     },
     window.DZ_MACHINERY_ANALYTICS_CONFIG || {}
   );
