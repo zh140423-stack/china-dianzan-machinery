@@ -24,6 +24,7 @@ INDEX_HTML = ROOT / "index.html"
 SITEMAP_XML = ROOT / "sitemap.xml"
 BASE_URL = "https://dianzanmachinery.com"
 ASSET_VER = "1230c"
+ANALYTICS_VER = "1230d"
 LASTMOD = date.today().isoformat()
 
 SOLUTION_HERO_IMAGES = {
@@ -773,7 +774,7 @@ def page_footer(prefix="../"):
       </div>
     </div>
   </footer>
-  <script defer src="{prefix}analytics.js?v={ASSET_VER}"></script>
+  <script defer src="{prefix}analytics.js?v={ANALYTICS_VER}"></script>
   <script defer src="{prefix}quick-rfq.js?v={ASSET_VER}"></script>"""
 
 

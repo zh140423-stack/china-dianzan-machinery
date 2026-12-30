@@ -64,6 +64,15 @@
     if (src.includes("whatsapp") || med.includes("whatsapp") || ref.includes("wa.me") || ref.includes("whatsapp")) {
       return "whatsapp";
     }
+    if (src.includes("zalo") || med.includes("zalo") || ref.includes("zalo.")) {
+      return "zalo";
+    }
+    if (src.includes("telegram") || med.includes("telegram") || ref.includes("t.me") || ref.includes("telegram")) {
+      return "telegram";
+    }
+    if (src.includes("directory") || med.includes("directory") || src.includes("b2b_dir") || med === "listing") {
+      return "directory";
+    }
     if (src.includes("email") || med.includes("email") || med === "edm" || src.includes("mail")) {
       return "email";
     }
@@ -204,6 +213,7 @@
   }
 
   window.dzMachineryTrack = track;
+  window.dzMachineryGetAttribution = captureAttribution;
 
   window.DZ_MACHINERY_FORM_CONFIG = Object.assign(
     {
@@ -264,6 +274,16 @@
     }
     body.page_type = String(pageType);
 
+    const attr = captureAttribution();
+    body.source_channel = attr.source_channel || "direct";
+    body.utm_source = attr.utm_source || "none";
+    body.utm_medium = attr.utm_medium || "none";
+    body.utm_campaign = attr.utm_campaign || "none";
+    body.utm_content = attr.utm_content || "none";
+    body.landing_path = attr.landing_path || location.pathname;
+    body.ref_host = attr.ref_host || "direct";
+    body.submitted_from_path = location.pathname;
+
     const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
     const timeoutId = controller
       ? window.setTimeout(function () {
@@ -320,6 +340,15 @@
       if (href.includes("wa.me") || href.includes("whatsapp.com")) {
         const eventName = target.id === "rfqWaBtn" ? "rfq_whatsapp_send" : "contact_click";
         track(eventName, { channel: "whatsapp", element_id: target.id || "link" });
+        return;
+      }
+      if (href.includes("t.me/")) {
+        track("contact_click", { channel: "telegram", element_id: target.id || "link" });
+        return;
+      }
+      if (/\.pdf(\?|#|$)/i.test(href)) {
+        const fileName = href.split("?")[0].split("#")[0].split("/").pop();
+        track("brochure_pdf_download", { brochure: fileName });
         return;
       }
       if (href.startsWith("mailto:")) {
