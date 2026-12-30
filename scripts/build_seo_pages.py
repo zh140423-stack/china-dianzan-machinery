@@ -5,7 +5,7 @@ Static SEO Page & Sitemap Generator for DIANZAN Machinery (https://dianzanmachin
 Reads data.js (single source of truth) and generates:
   - 44 individual equipment landing pages:   equipment/<model-id>.html
   - 12 turnkey plant solution landing pages: solutions/<solution-id>.html
-    (with deepened engineering matrices, checklists, 4 FAQs, & PDF CTAs on 4 flagships)
+    (with deepened engineering matrices, checklists, 4 FAQs, & PDF CTAs on 8 flagships)
   - 4 multilingual native SEO hubs:          ru/, es/, id/, ar/ (RTL)
   - Updated sitemap.xml (63 canonical HTTPS URLs with 5-way reciprocal xhtml:link hreflang)
   - Clean collapsible static SEO link index inside index.html
@@ -89,6 +89,54 @@ BROCHURE_CATALOG = [
         "id_meta": "Brosur teknis 2 halaman · Ball mill MQG + classifier + konsentrator emas",
         "ar_title": "مخطط مصنع معالجة خام الذهب 100 طن/يوم (PDF)",
         "ar_meta": "كتيب فني من صفحتين · مطحنة كرات MQG + مصنف حلزوني + فصل بالجاذبية",
+    },
+    {
+        "solution_id": "limestone-100",
+        "slug": "100tph-limestone-crushing-plant",
+        "file": "dianzan-100tph-limestone-crushing-plant.pdf",
+        "code": "DZ-FS-LS100",
+        "en_title": "100 TPH Limestone & Dolomite Crushing Plant (PDF)",
+        "en_meta": "2-page A4 flowsheet · PE jaw + PF-1214 impact + 4-deck screen + baghouse",
+        "id_title": "Flowsheet Stone Crusher Batu Kapur 100 TPH (PDF)",
+        "id_meta": "Brosur teknis 2 halaman · PE Jaw + PF Impact + 4-deck screen + baghouse",
+        "ar_title": "مخطط مصنع كسارة حجر جيري 100 طن/ساعة (PDF)",
+        "ar_meta": "كتيب فني من صفحتين · كسارة فكية PE + تصادمية PF + غربال + فلتر غبار",
+    },
+    {
+        "solution_id": "copper-300",
+        "slug": "300tpd-copper-flotation-plant",
+        "file": "dianzan-300tpd-copper-flotation-plant.pdf",
+        "code": "DZ-FS-CU300",
+        "en_title": "300 TPD Copper Sulfide Flotation Plant (PDF)",
+        "en_meta": "2-page A4 flowsheet · Ball mill + cyclones + SF flotation + filter press",
+        "id_title": "Flowsheet Pabrik Flotasi Bijih Tembaga 300 TPD (PDF)",
+        "id_meta": "Brosur teknis 2 halaman · Ball mill + siklon + flotasi SF + filter press",
+        "ar_title": "مخطط مصنع تعويم خام النحاس 300 طن/يوم (PDF)",
+        "ar_meta": "كتيب فني من صفحتين · مطحنة كرات + سيكلون + خلايا تعويم SF + مكبس ترشيح",
+    },
+    {
+        "solution_id": "dry-sand",
+        "slug": "dry-sand-making-tower",
+        "file": "dianzan-dry-sand-making-tower.pdf",
+        "code": "DZ-FS-DS100",
+        "en_title": "100 TPH Dry Sand Making Tower System (PDF)",
+        "en_meta": "2-page A4 flowsheet · Zero-water vertical tower + air classifier + baghouse",
+        "id_title": "Flowsheet Menara Pasir Kering Dry Sand Tower (PDF)",
+        "id_meta": "Brosur teknis 2 halaman · Tanpa air + air classifier + pulse-jet baghouse",
+        "ar_title": "مخطط برج إنتاج الرمل الجاف بدون ماء (PDF)",
+        "ar_meta": "كتيب فني من صفحتين · برج رمل جاف + فصل هوائي + فلتر غبار كيسي",
+    },
+    {
+        "solution_id": "iron-magnetic",
+        "slug": "iron-ore-magnetic-plant",
+        "file": "dianzan-iron-ore-magnetic-plant.pdf",
+        "code": "DZ-FS-FE200",
+        "en_title": "200 TPD Iron Ore Magnetic Separation Plant (PDF)",
+        "en_meta": "2-page A4 flowsheet · Rod/ball mill + CTB wet drum magnetic + filter press",
+        "id_title": "Flowsheet Pabrik Pemisahan Magnetik Bijih Besi (PDF)",
+        "id_meta": "Brosur teknis 2 halaman · Rod/ball mill + CTB wet drum + filter press",
+        "ar_title": "مخطط مصنع الفصل المغناطيسي لخام الحديد (PDF)",
+        "ar_meta": "كتيب فني من صفحتين · مطحنة كرات + فاصل مغناطيسي رطب CTB + مكبس ترشيح",
     },
 ]
 
@@ -262,6 +310,174 @@ FLAGSHIP_ENRICHMENTS = {
             (
                 "What test data should I send to get a tailored 100 TPD gold plant proposal?",
                 "Send your ore type (quartz vein, oxide, or sulfide), gold grain size or lab metallurgical test summary, target daily tonnage (TPD), power source, water availability, and destination port.",
+            ),
+        ],
+    },
+    "limestone-100": {
+        "matrix_title": "Engineering Selection Matrix: Jaw + Impact vs. Single-Stage Hammer vs. Cone Circuit",
+        "matrix_intro": (
+            "Limestone, dolomite, and calcite are soft-to-medium compressive-strength rocks (<150 MPa) with low silica abrasion. "
+            "Selecting the right primary and secondary combination balances capital investment, cubical particle shape, and fine-powder ratio."
+        ),
+        "matrix_headers": ["Engineering Criterion", "2-Stage (PE Jaw + PF Impact)", "Single-Stage Heavy Hammer (PCZ)", "2-Stage (PE Jaw + HPT Cone)"],
+        "matrix_rows": [
+            ("Finished Aggregate Shape", "Excellent cubical 0–31.5 mm concrete & road stone", "Good cubical shape, higher 0–5 mm fines yield", "More flaky on soft limestone unless VSI added"),
+            ("Feed Size & Clay Handling", "Handles up to 500–630 mm lumps cleanly", "Accepts large dry lumps; sensitive to wet clay", "Handles hard rock; higher CAPEX for limestone"),
+            ("Fines (<5 mm) Generation", "Controlled 20–28% — balanced for ready-mix", "Higher 30–40% — suited to cement kiln / mortar", "Lowest fines (15–22%) — best for railway ballast"),
+            ("Wear Cost on Limestone", "Low — high-chrome blow bars last long on low SiO2", "Moderate — hammer tips need regular rotation", "Very low, but unnecessary CAPEX for pure limestone"),
+            ("Recommended Quarry Duty", "50–150 TPH commercial aggregate & roadbase", "Dry low-silica cement-plant & lime-kiln feed", "High-silica dolomitic limestone or mixed hard rock"),
+        ],
+        "checklist_title": "Site Pre-Design & Utility Checklist (100 TPH Limestone Line)",
+        "checklist_intro": "Confirm these five quarry parameters so our engineers size the jaw, PF-1214 impact chamber, screen decks, and baghouse:",
+        "checklist": [
+            ("Max Feed Lump Size", "Confirm blasted quarry boulder size (PE-600×900 accepts ≤500 mm; upgrade to PE-750×1060 if feed lumps reach 630 mm)."),
+            ("Silica Content & Moisture", "Report SiO2 % (verifying low abrasion for PF impact blow bars) and clay/rain moisture to set grizzly scalping bar spacing."),
+            ("Power Supply & Transformer kVA", "Verify 3-phase grid voltage/frequency (380V/50Hz or 440V/60Hz) and dedicate a 450–550 kVA transformer with soft-start MCC panels."),
+            ("Dust Control & Baghouse Points", "Specify pulse-jet bag filter suction hoods at PF-1214 discharge, vibrating screen decks, and transfer chutes for clean operation."),
+            ("Target Output Gradation", "Define exact finished fractions (e.g., 0–5, 5–10, 10–20, 20–31.5 mm) and percentage split needed for concrete or asphalt buyers."),
+        ],
+        "faqs": [
+            (
+                "Why choose a PF-1214 impact crusher instead of a cone crusher for a 100 TPH limestone plant?",
+                "Limestone and dolomite have low silica abrasion and compressive strength under 150 MPa. A PF-1214 impact crusher produces superior cubical aggregate shape in one secondary pass at significantly lower capital cost than a hydraulic cone crusher.",
+            ),
+            (
+                "When is a 2-stage jaw + impact plant better than a single-stage PCZ hammer crusher?",
+                "A 2-stage PE-600×900 jaw plus PF-1214 impact line generates fewer excess fines, handles slightly damp quarry stone more reliably, and gives tighter control over 5–10, 10–20, and 20–31.5 mm commercial concrete stone grades.",
+            ),
+            (
+                "How much power and land area does a 50–100 TPH limestone crushing plant need?",
+                "A complete 100 TPH closed-circuit limestone plant (feeder, PE-600×900, PF-1214, 4-deck screen, conveyors, and pulse-jet baghouse) draws roughly 280–360 kW (450–550 kVA transformer) and fits on a 55 × 28 meter level pad.",
+            ),
+            (
+                "What parameters are needed to prepare a 100 TPH limestone plant GA layout and quote?",
+                "Share your rock type (limestone, dolomite, calcite), max blasted feed lump size (mm), target output fractions, electrical voltage/frequency, dust control preference, and destination port.",
+            ),
+        ],
+    },
+    "copper-300": {
+        "matrix_title": "Engineering Selection Matrix: Sulfide Flotation vs. Oxide Leaching vs. Bulk-Selective Circuit",
+        "matrix_intro": (
+            "Copper beneficiation flowsheet selection depends strictly on ore mineralogy (chalcopyrite/bornite sulfides vs. malachite/azurite oxides) "
+            "and associated pyrite or gold/silver credits. Review this matrix before finalizing grinding fineness and flotation cell volume."
+        ),
+        "matrix_headers": ["Process Criterion", "Direct Sulfide Flotation (SF/JJF)", "Sulfidization Flotation (Mixed Ore)", "Bulk Cu-Pyrite + Selective Regrind"],
+        "matrix_rows": [
+            ("Target Ore Mineralogy", "Primary copper sulfides (chalcopyrite, bornite, chalcocite)", "Mixed sulfide-oxide ore (chalcopyrite + malachite)", "Complex fine-grained Cu-Fe-S polymetallic ore"),
+            ("Target Grind Liberation", "75–85% passing -200 mesh (0.074 mm) via cyclones", "70–80% passing -200 mesh; careful slime control", "Primary 70% -200 mesh + cleaner regrind 90% -325 mesh"),
+            ("Reagent Regime", "Lime (pH 10–11.5), xanthate collector, MIBC/pine oil", "Controlled Na2S sulfidizer + xanthate + frother", "Bulk collector followed by lime/depressant separation"),
+            ("Concentrate Grade & Form", "20–26% Cu concentrate filter cake (10–14% H2O)", "15–22% Cu concentrate depending on oxide ratio", "High-grade Cu concentrate + separate pyrite stream"),
+            ("Water & Tailings Circuit", "NZS thickener + recessed filter press (>80% water reuse)", "Thickener + filter press; avoid excess sulfide buildup", "Dedicated concentrate & tailings thickeners + filter press"),
+        ],
+        "checklist_title": "Site Pre-Design & Utility Checklist (300 TPD Copper Flotation Plant)",
+        "checklist_intro": "Provide these five metallurgical and site parameters so our engineers balance crushing, MQG-2400×3600 milling, and SF-4 flotation banks:",
+        "checklist": [
+            ("Ore Grade & Mineralogy Report", "Share Cu head grade (%), sulfide vs. oxide breakdown, pyrite/gangue content, and any lab bench flotation test or Bond Work Index."),
+            ("ROM Lump Size & Shift Schedule", "Confirm run-of-mine lump size (≤500 mm for PE-600×900) and daily operating plan (crushing 8–12 h/day; milling & flotation 24 h/day)."),
+            ("Power Supply & Continuous kVA", "Verify continuous 24-hour grid or heavy-duty genset capacity (~850–1,000 kVA) to start the MQG-2400×3600 ball mill and run slurry pumps."),
+            ("Process Water & Tailings Loop", "Confirm freshwater supply (m³/h), water pH/salinity, reagent mixing area, and whether tailings dry-stack filtration is mandated."),
+            ("Target Smelter Concentrate Spec", "Specify required concentrate grade (e.g., 20–26% Cu), maximum shipping moisture limit, and smelter penalty element limits."),
+        ],
+        "faqs": [
+            (
+                "Why pair an MQG-2400×3600 ball mill with a hydrocyclone cluster in a 300 TPD copper plant?",
+                "Hydrocyclone classification provides a sharper particle-size cut than spiral classifiers at fine liberation targets (75–85% -200 mesh), returning coarse +0.074 mm underflow for regrinding while preventing copper over-grinding and slime losses.",
+            ),
+            (
+                "How are SF-4 flotation cells staged for copper sulfide roughing, cleaning, and scavenging?",
+                "Conditioned slurry enters rougher SF-4 cells to pull bulk copper sulfides, rougher concentrate advances through 2–3 cleaner stages to hit 20–26% Cu grade, and rougher tailings pass through scavenger cells to maximize overall copper recovery.",
+            ),
+            (
+                "How is copper concentrate dewatered for transport and smelter delivery?",
+                "Final cleaner concentrate is thickened in an NZS thickener and pumped to a recessed plate filter press, producing a low-moisture filter cake (typically 10–14% H2O) while returning clarified overflow water to the grinding circuit.",
+            ),
+            (
+                "What data should I send for a 200–500 TPD copper flotation plant proposal?",
+                "Send your copper ore grade and sulfide/oxide mineralogy, lab flotation test summary (if available), daily throughput (TPD), power source, water availability, and destination port.",
+            ),
+        ],
+    },
+    "dry-sand": {
+        "matrix_title": "Engineering Selection Matrix: Dry Sand Making Tower vs. Wet Sand Washing vs. Mobile Sand Unit",
+        "matrix_intro": (
+            "In arid regions, cold climates, or quarries with strict zero-discharge environmental rules, a vertical dry sand making tower "
+            "replaces wet washing and settling ponds with precision air classification and pulse-jet baghouse dust recovery."
+        ),
+        "matrix_headers": ["Comparison Factor", "Dry Sand Making Tower (Air-Classified)", "Wet Sand Washing Line (XS + Recovery)", "Mobile VSI Sand Plant"],
+        "matrix_rows": [
+            ("Process Water Requirement", "Zero process water (optional 2–3% spray for loading)", "High (80–150 m³/h loop; needs thickener/pond)", "Dry or external wet washer module"),
+            ("Stone Powder (<0.075 mm) Control", "Precision air-vane adjustment (holds exact 5–10%)", "Washes silt to <3%; hydrocyclone saves 0.075–0.3 mm", "Fixed screen separation; limited fine-powder tuning"),
+            ("Feed Moisture & Clay Limit", "Best on dry crushed chips (<3–5% H2O); dryer optional", "Handles muddy river pebble & wet quarry feed", "Handles dry-to-damp pre-crushed quarry chips"),
+            ("Footprint & Dust Emission", "Compact vertical tower (~22 × 18 m), fully enclosed", "Larger horizontal footprint + sludge/settling area", "Compact mobile pad; open-air spray suppression"),
+            ("By-Product Value", "Collects dry bagged stone filler for asphalt/dry-mortar", "Produces wet filter-press cake for landfill/fill", "Produces stockpile concrete sand & chips"),
+        ],
+        "checklist_title": "Site Pre-Design & Utility Checklist (Dry Sand Making Tower)",
+        "checklist_intro": "Confirm these five feed and site parameters before sizing the tower capacity, air classifier, and pulse-jet baghouse:",
+        "checklist": [
+            ("Pre-Crushed Chip Feed Size", "Confirm incoming chip gradation (typically 5–35 mm or 0–40 mm from upstream cone/impact crushing) and rock type (limestone, granite, basalt)."),
+            ("Feed Moisture & Clay Content", "Report incoming chip moisture (%) and clay content; specify if an upstream rotary drum dryer is required for damp seasonal quarry stock."),
+            ("Power Supply & Transformer kVA", "Verify 3-phase industrial power (~500–650 kVA for 100 TPH tower) covering bucket elevator, vertical shaper, air classifier fan, and baghouse."),
+            ("Silo Storage & Truck Loading", "Confirm finished sand silo capacity, dry stone-powder filler silo discharge, and optional humidifying mixer for dust-free bulk loading."),
+            ("Target Concrete Sand Standard", "Provide required fineness modulus (2.4–2.9), allowable <0.075 mm stone powder %, and local standard (ASTM C33, EN 12620, or BS 882)."),
+        ],
+        "faqs": [
+            (
+                "How does a dry sand making tower control stone powder without using any washing water?",
+                "Crushed chips are shaped inside the vertical tower impact chamber, screened into controlled fractions, and passed through an adjustable air classifier. Air velocity lifts excess <0.075 mm stone powder into a pulse-jet baghouse while keeping desired 5–10% filler in the concrete sand.",
+            ),
+            (
+                "What feed moisture limit applies to a dry sand making tower, and what if chips are damp?",
+                "Air classification operates cleanly when pre-crushed chip feed has under 3–5% moisture and low sticky clay. If quarry feed gets damp during rainy seasons, an upstream industrial rotary drum dryer stabilizes moisture before the bucket elevator.",
+            ),
+            (
+                "Can the dry stone powder collected by the baghouse be sold or reused?",
+                "Yes. Because the pulse-jet baghouse collects clean, dry mineral powder (<0.075 mm) into a dedicated filler silo, quarries regularly sell it as mineral filler for asphalt plants, dry-mix mortar, or concrete batching instead of paying for wet sludge disposal.",
+            ),
+            (
+                "What inputs do you need to configure a 60–250 TPH dry sand making tower?",
+                "Share your rock type, pre-crushed chip size (mm), feed moisture percentage, target capacity (TPH), desired concrete sand fineness modulus, power supply specs, and destination port.",
+            ),
+        ],
+    },
+    "iron-magnetic": {
+        "matrix_title": "Engineering Selection Matrix: Wet Drum Magnetite vs. Dry Pre-Concentration vs. Hematite WHIMS",
+        "matrix_intro": (
+            "Iron ore beneficiation depends on magnetic susceptibility and liberation mesh size. Strongly magnetic magnetite (Fe3O4) "
+            "separates cleanly in low-intensity CTB wet drums without chemicals, whereas weakly magnetic hematite requires high-gradient circuits."
+        ),
+        "matrix_headers": ["Engineering Factor", "Wet Drum Magnetic (CTB — Magnetite)", "Dry Magnetic Cobbing + Wet CTB", "High-Gradient / Gravity (Hematite)"],
+        "matrix_rows": [
+            ("Target Iron Mineralogy", "Strongly magnetic magnetite (Fe3O4)", "Coarse-grained low-grade magnetite (20–35% Fe)", "Weakly magnetic hematite (Fe2O3) or limonite"),
+            ("Magnetic Field Intensity", "Low intensity (1,200–3,000 Gauss) permanent drum", "Dry cobbing pulley + wet CTB rougher/cleaner", "High-gradient WHIMS (8,000–14,000 Gauss) / spirals"),
+            ("Grinding Circuit", "Closed MQG ball mill (+ optional MBS rod pre-grind)", "Rejects 20–35% waste rock BEFORE ball milling", "Staged grinding to avoid fine hematite slimes"),
+            ("Chemical Reagents", "100% chemical-free — water & magnetic force only", "100% chemical-free; cuts milling kWh per ton", "Chemical-free (WHIMS/gravity) or reverse flotation"),
+            ("Target Concentrate Output", "63–66% Fe magnetite filter cake (9–12% H2O)", "63–66% Fe concentrate with lower OPEX per ton", "60–64% Fe concentrate depending on silica locking"),
+        ],
+        "checklist_title": "Site Pre-Design & Utility Checklist (Iron Ore Magnetic Plant)",
+        "checklist_intro": "Share these five ore and site inputs so our engineers size crushing, rod/ball milling, CTB wet drums, and concentrate filtration:",
+        "checklist": [
+            ("Ore Grade & Davis Tube Assay", "Provide total Fe (%), magnetic Fe (mFe %), liberation mesh size (Davis Tube test if available), and SiO2 / P / S gangue percentages."),
+            ("ROM Lump Size & Shift Schedule", "Confirm run-of-mine lump size (≤500 mm for PE-600×900) and daily schedule (crushing 8–12 h/day; milling & magnetic separation 24 h/day)."),
+            ("Power Supply & Continuous kVA", "Verify continuous 24-hour grid or genset capacity (~650–850 kVA for 200 TPD line) covering crushing, rod/ball mill startup, and slurry pumps."),
+            ("Process Water & Tailings Loop", "Confirm freshwater supply (m³/h) and tailings dewatering requirements (NZS thickener + filter press for >80% closed-loop water reuse)."),
+            ("Concentrate Moisture & Drying", "Specify target concentrate grade (e.g., 63–66% Fe), max transport moisture limit, and whether an optional rotary drum dryer is needed."),
+        ],
+        "faqs": [
+            (
+                "Why is an optional MBS rod mill placed ahead of the MQG ball mill on coarse magnetite ores?",
+                "An MBS rod mill grinds coarse -25 mm crushed ore by line contact, producing a uniform 1–3 mm discharge with minimal over-grinding. This stabilizes downstream ball mill feed and improves magnetic liberation efficiency.",
+            ),
+            (
+                "How many CTB wet drum magnetic separation stages are needed to reach >63% Fe concentrate?",
+                "Most hard-rock magnetite plants use two to three CTB wet drum stages: a concurrent rougher drum to reject coarse barren gangue, followed by counter-current or semi-counter-current cleaner drums (often after hydrocyclone regrinding) to upgrade concentrate to 63–66% Fe.",
+            ),
+            (
+                "Can this wet CTB magnetic separation circuit process weakly magnetic hematite ore?",
+                "No. Standard CTB permanent wet drum separators (1,200–3,000 Gauss) are engineered for strongly magnetic magnetite (Fe3O4). Weakly magnetic hematite or limonite ores require lab testing and high-gradient magnetic (WHIMS), spiral gravity, or flotation stages.",
+            ),
+            (
+                "What ore data should I share for a 200–500 TPD iron ore magnetic plant layout and quote?",
+                "Provide your total Fe and magnetic Fe (mFe) grades, liberation size or Davis Tube test summary, target daily tonnage (TPD), power source, water availability, and destination port.",
             ),
         ],
     },

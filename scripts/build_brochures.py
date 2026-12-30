@@ -3,11 +3,15 @@
 Branded Engineering Flowsheet PDF Brochure Generator for DIANZAN Machinery.
 
 Reads live equipment & plant specifications from data.js (single source of truth)
-and builds 4 clean 2-page A4 technical brochures in assets/brochures/:
+and builds 8 clean 2-page A4 technical brochures in assets/brochures/:
   1. assets/brochures/dianzan-200tph-granite-crushing-plant.pdf
   2. assets/brochures/dianzan-150tph-mobile-crushing-plant.pdf
   3. assets/brochures/dianzan-150tph-sand-making-plant.pdf
   4. assets/brochures/dianzan-100tpd-gold-processing-plant.pdf
+  5. assets/brochures/dianzan-100tph-limestone-crushing-plant.pdf
+  6. assets/brochures/dianzan-300tpd-copper-flotation-plant.pdf
+  7. assets/brochures/dianzan-dry-sand-making-tower.pdf
+  8. assets/brochures/dianzan-iron-ore-magnetic-plant.pdf
 """
 
 import json
@@ -164,6 +168,22 @@ def build_styles():
             fontName="Helvetica-Bold",
             fontSize=7.9,
             leading=10.6,
+            textColor=NAVY,
+        ),
+        "td_compact": ParagraphStyle(
+            "td_compact",
+            parent=base["Normal"],
+            fontName="Helvetica",
+            fontSize=7.0,
+            leading=8.8,
+            textColor=SLATE,
+        ),
+        "td_bold_compact": ParagraphStyle(
+            "td_bold_compact",
+            parent=base["Normal"],
+            fontName="Helvetica-Bold",
+            fontSize=7.0,
+            leading=8.8,
             textColor=NAVY,
         ),
     }
@@ -410,8 +430,8 @@ def header_footer_drawer(doc_code, doc_title):
 def resolve_token(val, ui_en):
     s = loc(val, "en")
     if s.startswith("@"):
-        return ui_en.get(s[1:], s[1:])
-    return s
+        s = ui_en.get(s[1:], s[1:])
+    return s.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789"))
 
 
 def extract_equipment_rows(sol, model_map, ui_en):
@@ -607,6 +627,182 @@ BROCHURE_SPECS = [
             "Water & tailings dewatering (NZS thickener, filter press), MCC cabinets, layout drawings, and commissioning support",
         ],
     },
+    {
+        "solution_id": "limestone-100",
+        "filename": "dianzan-100tph-limestone-crushing-plant.pdf",
+        "doc_code": "DZ-FS-LS100",
+        "kicker": "TURNKEY AGGREGATE CRUSHING LINE · SOFT-TO-MEDIUM ROCK",
+        "headline": "100 TPH Limestone & Dolomite Crushing Plant",
+        "subtitle": (
+            "Two-stage closed-circuit jaw and impact crushing configuration engineered for cubical "
+            "limestone, dolomite, and calcite aggregates with low capital cost and dry dust control."
+        ),
+        "est_power": "280–360 kW (incl. PF-1214 & baghouse)",
+        "footprint": "Approx. 55 × 28 m (level quarry pad)",
+        "engineering_notes": [
+            (
+                "Jaw + Impact Circuit vs. Single-Stage Hammer Crusher",
+                "A 2-stage PE-600×900 jaw + PF-1214 impact circuit handles larger quarry feed lumps (up to 500 mm) "
+                "with lower over-crushing of fines and superior cubical shape compared to a single-stage hammer crusher, "
+                "which is best reserved for dry, low-silica cement-kiln limestone.",
+            ),
+            (
+                "Impact Crusher Advantage on Soft-to-Medium Rock",
+                "Because limestone and dolomite typically exhibit compressive strength below 150 MPa and low silica abrasion, "
+                "high-chrome blow bars in the PF-1214 impact crusher deliver excellent cubical gradation (0–5, 5–10, 10–20, 20–31.5 mm) "
+                "without requiring a separate tertiary cone or VSI shaper.",
+            ),
+            (
+                "Closed-Circuit Screening & Baghouse Dust Control",
+                "Returning +31.5 mm oversize from the 4-deck YZS vibrating screen back to the PF-1214 stabilizes product split. "
+                "Pulse-jet baghouse dust collectors at transfer points and impact discharge capture fine limestone powder cleanly.",
+            ),
+        ],
+        "checklist": [
+            ("Max Feed Lump Size", "Confirm blasted limestone lump size (≤500 mm for PE-600×900; specify PE-750×1060 if feed reaches 630 mm)."),
+            ("Silica Content & Moisture", "Report SiO2 % (confirm low abrasion for impact blow bars) and clay/rain moisture for grizzly scalping bar spacing."),
+            ("Power Supply & kVA", "Verify 3-phase grid voltage/frequency (380V/50Hz or 440V/60Hz) and transformer sizing (~450–550 kVA with MCC starters)."),
+            ("Dust Control & Enclosures", "Specify pulse-jet bag filter airflow points at crusher discharge, screen decks, and surge bin transfer chutes."),
+            ("Target Output Gradation", "Confirm required aggregate splits (e.g., 0–5, 5–10, 10–20, 20–31.5 mm) and whether 0–5 mm fines go to concrete or lime kiln."),
+        ],
+        "scope": [
+            "Primary & secondary crushing (GZD feeder, PE-600×900 jaw, surge bin, PF-1214 impact crusher)",
+            "Screening & conveying (4-deck YZS/S5X vibrating screen, B6X belt conveyors, closed-circuit return belt)",
+            "Environmental dust control (pulse-jet baghouse collector with ducting and suction hoods)",
+            "MCC electrical cabinets, civil foundation load drawings, GA layout, and commissioning wear-parts kit",
+        ],
+    },
+    {
+        "solution_id": "copper-300",
+        "filename": "dianzan-300tpd-copper-flotation-plant.pdf",
+        "doc_code": "DZ-FS-CU300",
+        "kicker": "MINERAL BENEFICIATION · COPPER SULFIDE FLOTATION",
+        "headline": "300 TPD Copper Sulfide Flotation Plant",
+        "subtitle": (
+            "Closed-circuit two-stage crushing, ball mill and hydrocyclone grinding-classification, "
+            "multi-stage SF flotation (roughing, cleaning, scavenging), and concentrate dewatering circuit."
+        ),
+        "est_power": "580–720 kW (24 h/day continuous milling)",
+        "footprint": "Approx. 65 × 38 m + tailings area",
+        "engineering_notes": [
+            (
+                "Closed-Circuit Crushing & Hydrocyclone Grinding Liberation",
+                "Crushing copper sulfide ore to ≤15–25 mm via PE-600×900 jaw and HPT cone in closed circuit minimizes ball mill "
+                "specific energy. Pairing the MQG-2400×3600 ball mill with a hydrocyclone cluster delivers sharp liberation (typically 75–85% -200 mesh).",
+            ),
+            (
+                "Rougher–Cleaner–Scavenger Flotation Staging",
+                "Conditioning slurry density and pH (lime, xanthate collector, pine-oil/MIBC frother) before SF-4 flotation banks "
+                "maximizes chalcopyrite recovery while depressing pyrite. Multi-stage cleaning upgrades final copper concentrate grade.",
+            ),
+            (
+                "Concentrate Dewatering & Process Water Recycling",
+                "NZS thickener underflow feeds a recessed plate filter press to produce low-moisture, transport-ready copper filter cake "
+                "(10–14% H2O), while clarified thickener overflow recirculates back to grinding and flotation.",
+            ),
+        ],
+        "checklist": [
+            ("Ore Mineralogy & Assay", "Provide Cu head grade (%), sulfide vs. oxide ratio (chalcopyrite/bornite vs. malachite), pyrite content, and lab flotation test report."),
+            ("Crushing & Milling Schedule", "Confirm ROM lump size (≤500 mm) and shift plan (e.g., crushing 8–12 h/day into fine-ore surge bin; milling/flotation 24 h/day)."),
+            ("Power Supply & kVA", "Verify continuous 24-hour grid or heavy-duty genset capacity (~850–1,000 kVA) for MQG-2400×3600 mill startup and flotation blowers."),
+            ("Water Quality & Reagents", "Confirm freshwater supply (m³/h), pH/salinity, reagent storage requirements, and tailings thickener + dry-stack filter press needs."),
+            ("Concentrate Smelter Spec", "Specify target copper concentrate grade (e.g., 20–26% Cu), max moisture limit for shipping, and penalty element thresholds."),
+        ],
+        "scope": [
+            "Crushing & fine-ore storage (GZD feeder, PE-600×900 jaw, HPT cone, YZS screen, conveyors, surge bin, dosing feeder)",
+            "Grinding & classification (MQG-2400×3600 ball mill, heavy-duty slurry pumps, hydrocyclone cluster)",
+            "Conditioning & flotation (conditioning tanks, SF-4 rougher/cleaner/scavenger flotation banks, reagent dosing)",
+            "Dewatering & controls (NZS thickener, recessed plate filter press, MCC panels, GA drawings, commissioning support)",
+        ],
+    },
+    {
+        "solution_id": "dry-sand",
+        "filename": "dianzan-dry-sand-making-tower.pdf",
+        "doc_code": "DZ-FS-DS100",
+        "capacity_override": "60–250 TPH (100 TPH ref.)",
+        "kicker": "ZERO-WATER MANUFACTURED SAND · AIR CLASSIFICATION",
+        "headline": "100 TPH Dry Sand Making Tower System",
+        "subtitle": (
+            "Closed vertical-tower impact shaping, vibrating screening, air classification, and pulse-jet "
+            "baghouse dust collection producing specification-grade concrete sand without process water."
+        ),
+        "est_power": "340–460 kW (excl. optional rotary dryer)",
+        "footprint": "Compact vertical tower (~22 × 18 m)",
+        "engineering_notes": [
+            (
+                "Zero-Water Air Classification for Arid & Urban Sites",
+                "Unlike wet wheel-washing circuits that require 80–150 m³/h water loops and settling ponds, the vertical dry sand tower "
+                "uses precision air classification to separate excess <0.075 mm stone powder dry — ideal for GCC desert and cold-climate quarries.",
+            ),
+            (
+                "Adjustable Fineness Modulus & Marketable Stone Filler",
+                "Independent air-classifier vanes and multi-deck tower screens hold concrete sand fineness modulus within 2.5–2.9 "
+                "and stone powder at 5–10% per ASTM C33 / EN 12620, while collecting dry mineral filler for asphalt or dry-mortar sale.",
+            ),
+            (
+                "Feed Moisture Control & Baghouse Dust Sizing",
+                "Dry air-classification performs best when crushed chip feed (≤40 mm) has <3–5% moisture. For seasonal wet quarry chips, "
+                "an upstream rotary drum dryer stabilizes moisture, while the matched pulse-jet baghouse maintains zero fugitive dust.",
+            ),
+        ],
+        "checklist": [
+            ("Pre-Crushed Chip Feed Size", "Confirm incoming quarry chip gradation (typically 5–35 mm or 0–40 mm from upstream cone/impact crushing) and rock hardness."),
+            ("Feed Moisture & Clay Level", "Report feed moisture (%) and clay content; specify whether an optional rotary drum dryer is needed for damp seasonal feed."),
+            ("Power Supply & kVA", "Verify 3-phase industrial supply (~500–650 kVA transformer) for bucket elevator, VSI tower rotor, air classifier fan, and baghouse."),
+            ("Silo & Bulk Loading Layout", "Confirm finished sand silo capacity, dry stone-powder filler silo discharge, and optional humidifying mixer for dust-free truck loading."),
+            ("Target Concrete Sand Spec", "Provide required fineness modulus (2.4–2.9), max <0.075 mm powder %, and local ready-mix / dry-mortar grading standard."),
+        ],
+        "scope": [
+            "Feed handling (NE plate-chain bucket elevator, surge buffer bin, optional rotary drum dryer for wet chips)",
+            "Integrated vertical dry sand tower (high-efficiency impact shaper, multi-deck screen, adjustable air classifier)",
+            "Closed dust & filler recovery (pulse-jet baghouse filter, induced-draft fan, dry filler silo & optional humidifying mixer)",
+            "PLC central automation cabinet, structural tower steelwork drawings, foundation loads, and commissioning spares kit",
+        ],
+    },
+    {
+        "solution_id": "iron-magnetic",
+        "filename": "dianzan-iron-ore-magnetic-plant.pdf",
+        "doc_code": "DZ-FS-FE200",
+        "capacity_override": "200–500 TPD (200 TPD ref.)",
+        "kicker": "MINERAL BENEFICIATION · WET MAGNETITE CONCENTRATION",
+        "headline": "200 TPD Iron Ore Wet Magnetic Separation Plant",
+        "subtitle": (
+            "Two-stage closed crushing, rod/ball mill closed-circuit grinding, multi-stage CTB wet drum "
+            "magnetic separation, and concentrate dewatering for high-grade magnetite iron ore."
+        ),
+        "est_power": "460–620 kW (24 h/day continuous)",
+        "footprint": "Approx. 60 × 35 m + tailings area",
+        "engineering_notes": [
+            (
+                "Magnetite vs. Weakly Magnetic Hematite Flowsheet",
+                "Low-intensity CTB wet drum magnetic separators (1,200–3,000 Gauss) efficiently recover strongly magnetic magnetite (Fe3O4) "
+                "with zero chemical reagents. Weakly magnetic hematite/limonite ores require high-gradient magnetic (WHIMS) or gravity/flotation circuits.",
+            ),
+            (
+                "Optional Rod Mill Pre-Grinding & Cyclone Liberation",
+                "Adding an MBS rod mill ahead of the MQG ball mill prevents over-grinding of coarse magnetite grains, while "
+                "hydrocyclone closed-circuit classification achieves clean liberation (typically 80–90% -200 mesh) for >62–65% Fe concentrate.",
+            ),
+            (
+                "Multi-Stage Wet Drum Cleaning & Dry-Stack Dewatering",
+                "Running rougher + cleaner CTB wet drums rejects silica gangue early and maximizes iron recovery. "
+                "NZS thickener + recessed filter press (plus optional rotary dryer) yield transport-ready iron concentrate filter cake.",
+            ),
+        ],
+        "checklist": [
+            ("Ore Grade & Magnetic Assay", "Provide total Fe (%), magnetic Fe (mFe %), liberation mesh size (Davis Tube test if available), and gangue silica/phosphorus/sulfur levels."),
+            ("ROM Lump Size & Shift Plan", "Confirm run-of-mine lump size (≤500 mm for PE-600×900) and daily schedule (e.g., crushing 8–12 h/day; milling & magnetic separation 24 h/day)."),
+            ("Power Supply & Continuous kVA", "Verify stable 24-hour grid or genset capacity (~650–850 kVA) for crushing, ball/rod mill starting load, and slurry pumps."),
+            ("Water Recycling & Tailings", "Confirm freshwater supply (m³/h) and tailings dewatering requirement (NZS thickener + filter press for >80% closed-loop water reuse)."),
+            ("Concentrate Moisture & Grade", "Specify target iron concentrate grade (e.g., 63–66% Fe), max cake moisture for port shipping, and whether a rotary dryer is required."),
+        ],
+        "scope": [
+            "Crushing & fine-ore storage (GZD feeder, PE-600×900 jaw, HPT cone, YZS screen, B6X conveyors, surge bin, dosing feeder)",
+            "Grinding & classification (optional MBS rod mill, MQG ball mill, heavy-duty slurry pumps, hydrocyclone cluster)",
+            "Wet magnetic concentration (multi-stage CTB wet drum magnetic separators — concurrent/counter-current tank designs)",
+            "Dewatering & controls (NZS thickener, recessed plate filter press, optional rotary dryer, MCC panels, GA layout drawings)",
+        ],
+    },
 ]
 
 
@@ -629,10 +825,14 @@ def build_brochure(spec, data, model_map, styles):
     )
     content_w = A4[0] - 2 * margin
 
-    cap = loc(sol.get("capacity"), "en") or "Custom"
+    cap = spec.get("capacity_override") or loc(sol.get("capacity"), "en") or "Custom"
     mats = loc(sol.get("materials"), "en")
     out_sizes = loc(sol.get("outputSizes"), "en")
     flow_steps = (sol.get("flowsheet") or {}).get("en") or []
+
+    ui_en = (data.get("UI_TEXT") or {}).get("en") or {}
+    eq_rows = extract_equipment_rows(sol, model_map, ui_en)
+    compact_tbl = len(eq_rows) >= 11
 
     story = []
 
@@ -664,10 +864,10 @@ def build_brochure(spec, data, model_map, styles):
                 ("BOX", (0, 0), (-1, -1), 0.75, BORDER),
                 ("LINEBEFORE", (1, 0), (-1, -1), 0.6, BORDER),
                 ("LINEABOVE", (0, 0), (-1, 0), 2.2, ACCENT),
-                ("TOPPADDING", (0, 0), (-1, 0), 6),
+                ("TOPPADDING", (0, 0), (-1, 0), 5 if compact_tbl else 6),
                 ("BOTTOMPADDING", (0, 0), (-1, 0), 2),
                 ("TOPPADDING", (0, 1), (-1, 1), 1),
-                ("BOTTOMPADDING", (0, 1), (-1, 1), 7),
+                ("BOTTOMPADDING", (0, 1), (-1, 1), 5 if compact_tbl else 7),
                 ("LEFTPADDING", (0, 0), (-1, -1), 7),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 7),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -675,25 +875,25 @@ def build_brochure(spec, data, model_map, styles):
         )
     )
     story.append(kpi_tbl)
-    story.append(Spacer(1, 5 * mm))
+    story.append(Spacer(1, (2.5 if compact_tbl else 5) * mm))
 
     # Vector Process Flowsheet Diagram
     story.append(Paragraph("1. Reference Process Flowsheet Diagram", styles["h2"]))
     story.append(make_flowsheet_drawing(flow_steps, content_w))
-    story.append(Spacer(1, 2.5 * mm))
+    story.append(Spacer(1, (1.8 if compact_tbl else 2.5) * mm))
     story.append(
         Paragraph(
             f"<b>Process Routing Note:</b> {loc(sol.get('note'), 'en')} Reference footprint: {spec['footprint']}.",
             styles["small"],
         )
     )
-    story.append(Spacer(1, 4 * mm))
+    story.append(Spacer(1, (2.0 if compact_tbl else 4) * mm))
 
     # Core Equipment Table pulled from data.js
-    ui_en = (data.get("UI_TEXT") or {}).get("en") or {}
-    eq_rows = extract_equipment_rows(sol, model_map, ui_en)
     story.append(Paragraph(f"2. Core Equipment Configuration ({len(eq_rows)} Reference Units)", styles["h2"]))
 
+    td_style = styles["td_compact"] if compact_tbl else styles["td"]
+    td_bold_style = styles["td_bold_compact"] if compact_tbl else styles["td_bold"]
     tbl_data = [
         [
             Paragraph("#", styles["th"]),
@@ -707,12 +907,12 @@ def build_brochure(spec, data, model_map, styles):
     for r in eq_rows:
         tbl_data.append(
             [
-                Paragraph(r[0], styles["td_bold"]),
-                Paragraph(r[1], styles["td_bold"]),
-                Paragraph(r[2], styles["td"]),
-                Paragraph(r[3], styles["td"]),
-                Paragraph(r[4], styles["td"]),
-                Paragraph(r[5], styles["td"]),
+                Paragraph(r[0], td_bold_style),
+                Paragraph(r[1], td_bold_style),
+                Paragraph(r[2], td_style),
+                Paragraph(r[3], td_style),
+                Paragraph(r[4], td_style),
+                Paragraph(r[5], td_style),
             ]
         )
 
@@ -725,13 +925,14 @@ def build_brochure(spec, data, model_map, styles):
         content_w * 0.15,
     ]
     eq_tbl = Table(tbl_data, colWidths=col_w, repeatRows=1)
+    cell_vpad = 2.1 if compact_tbl else 4.2
     row_styles = [
         ("BACKGROUND", (0, 0), (-1, 0), STEEL),
         ("GRID", (0, 0), (-1, -1), 0.45, BORDER),
-        ("TOPPADDING", (0, 0), (-1, -1), 4.2),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4.2),
-        ("LEFTPADDING", (0, 0), (-1, -1), 5),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), cell_vpad),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), cell_vpad),
+        ("LEFTPADDING", (0, 0), (-1, -1), 4.5),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4.5),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]
     for i in range(1, len(tbl_data)):
